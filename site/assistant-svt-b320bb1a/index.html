@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Un assistant pour ton travail de prof</title>
+<style>
+:root {
+  --bg: #f7f6f2; --surface: #ffffff; --fg: #1c2420; --muted: #5c6862; --line: #dcdfd8;
+  --accent: #2f7d4f; --accent-soft: #e3f0e7; --warn: #b4530a; --warn-soft: #fbeedd; --code-bg: #eef1ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131815; --surface: #1b221e; --fg: #e6ebe7; --muted: #9daaa2; --line: #2e3832;
+    --accent: #8fd3a8; --accent-soft: #20362a; --warn: #f1b06b; --warn-soft: #3a2a17; --code-bg: #222b26; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font-family: Georgia, "Times New Roman", serif; font-size: 19px; line-height: 1.6; }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 3rem max(16px, env(safe-area-inset-left, 0px)) 5rem;
+  display: flex; flex-direction: column; gap: 3rem; }
+h1, h2, h3, .eyebrow, button, .num { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1 { font-size: clamp(2rem, 6.5vw, 3rem); line-height: 1.12; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
+h3 { font-size: 1.05rem; margin: 0; }
+p { margin: 0; }
+header, section { display: flex; flex-direction: column; gap: 1rem; }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lead { font-size: 1.2rem; }
+.muted { color: var(--muted); font-size: 0.95rem; }
+ol.start { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+ol.start > li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem;
+  display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.2rem 0.9rem; }
+.num { width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-weight: 700; grid-row: span 3; }
+ol.start li > div { min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.prompt { background: var(--code-bg); border-radius: 8px; padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.prompt p { font-family: "Segoe UI", system-ui, sans-serif; font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; }
+button, a.btn { align-self: flex-start; font-size: 0.95rem; font-weight: 600; background: var(--accent); color: var(--bg);
+  border: 0; border-radius: 8px; padding: 0.55rem 1.1rem; cursor: pointer; text-decoration: none; }
+a.btn.quiet { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--warn); outline-offset: 3px; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.steps .k { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; color: var(--accent); padding-top: 0.1rem; }
+.steps div { min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; }
+.steps p { font-size: 0.98rem; }
+.rule { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 0 8px 8px 0; padding: 1rem 1.1rem;
+  display: flex; flex-direction: column; gap: 0.5rem; }
+details { border-bottom: 1px solid var(--line); padding: 0.8rem 0; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-family: "Segoe UI", system-ui, sans-serif; font-weight: 600; font-size: 1.02rem; }
+details > div { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.98rem; }
+ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.2rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Pour Sophie, de la part de Mathieu</span>
+  <h1>Un assistant pour ton travail de prof</h1>
+  <p class="lead">Claude peut faire plus que discuter : il peut travailler directement dans tes dossiers de cours, et se souvenir de tes classes, de tes habitudes et de là où tu en es.</p>
+  <p>Tu n'as rien à installer de plus, rien à programmer et rien à lire d'autre que cette page. Tu fais trois gestes, puis tout se passe dans une conversation avec Claude, qui te guide une étape à la fois.</p>
+</header>
+
+<section>
+  <span class="eyebrow">Pour commencer</span>
+  <h2>Trois gestes, cinq minutes</h2>
+  <ol class="start">
+    <li><span class="num">1</span><div>
+      <h3>Crée un dossier vide</h3>
+      <p>Dans tes documents, crée un nouveau dossier et appelle-le <strong>Assistant SVT</strong>. Ce sera la maison de ton assistant : tu ouvriras toujours celui-là.</p>
+    </div></li>
+    <li><span class="num">2</span><div>
+      <h3>Ouvre ce dossier dans Claude</h3>
+      <p>Ouvre l'application Claude sur ton ordinateur (accepte la mise à jour si elle en propose une). Va dans l'onglet <strong>Code</strong> et choisis le dossier <strong>Assistant SVT</strong>.</p>
+      <p class="muted">Le nom de l'onglet est trompeur : tu ne vas pas écrire de code. C'est simplement l'endroit où Claude peut travailler dans un dossier de ton ordinateur.</p>
+    </div></li>
+    <li><span class="num">3</span><div>
+      <h3>Envoie-lui ce message</h3>
+      <div class="prompt">
+        <p id="msg">Mon ami Mathieu Léonardon m'a préparé un kit pour me construire un assistant. Télécharge le fichier https://bonben.github.io/partage/assistant-svt-b320bb1a/kit.zip et décompresse-le directement dans ce dossier, de sorte que le fichier CLAUDE.md se retrouve à la racine. Lis ensuite CLAUDE.md et kit/PARCOURS.md, suis leurs consignes et accompagne-moi à partir du début. Je ne suis pas informaticienne : fais toi-même toutes les manipulations techniques.</p>
+        <button type="button" id="copy">Copier le message</button>
+      </div>
+      <p>Claude va te demander l'autorisation de télécharger et d'enregistrer des fichiers : accepte. Ensuite il se présente, te pose quatre questions, et c'est parti.</p>
+    </div></li>
+  </ol>
+  <p class="muted">Les fois suivantes : ouvre Claude, onglet Code, dossier Assistant SVT, et écris « On reprend ». Il tient un journal et sait où vous en étiez.</p>
+</section>
+
+<section>
+  <div class="rule">
+    <h3>La seule règle à connaître</h3>
+    <p><strong>Rien de nominatif sur les élèves ne passe par l'assistant</strong> : ni notes avec les noms, ni copies, ni appréciations, ni documents de santé ou d'aménagement (PAP, PAI, PPS), ni échanges avec les familles.</p>
+    <p>Il travaille sur tes cours, tes sujets, tes progressions, ton organisation. Il connaît cette règle et te le rappellera, mais c'est toi qui choisis ce que tu mets dans son dossier.</p>
+  </div>
+</section>
+
+<section>
+  <span class="eyebrow">Ce qui va se passer</span>
+  <h2>Sept étapes, à ton rythme</h2>
+  <p>Chacune sert toute seule. Si tu t'arrêtes après la deuxième, tu as déjà l'essentiel. Tu peux faire une étape par semaine, ou tout arrêter quand tu veux.</p>
+  <ol class="steps">
+    <li><span class="k">0</span><div><h3>Le voir travailler</h3><p>Sur la copie d'un chapitre que tu connais bien : il t'explique ce qu'il y trouve, fabrique un QCM de révision avec son corrigé, réécrit une fiche de TP en consignes courtes. Tu relis, et tu vois ce qu'il vaut.</p></div></li>
+    <li><span class="k">1</span><div><h3>Tes règles</h3><p>Il t'interroge sur ta façon de faire (tes niveaux, la mise en page de tes documents, le ton de tes consignes, ce qu'il n'a pas le droit de faire) et l'écrit une fois pour toutes. Tu ne répètes plus tes préférences.</p></div></li>
+    <li><span class="k">2</span><div><h3>Ta carte</h3><p>Une fiche par niveau, par projet, pour le labo, pour les examens : où tu en es, ce qui est prévu, ce qui a marché ou pas. Il la tient à jour en fin de séance, comme un cahier de laboratoire.</p></div></li>
+    <li><span class="k">3</span><div><h3>Un grand rangement</h3><p>Il fait l'inventaire de tes années de cours, te propose un classement, et range lot par lot, seulement après ton accord, et après une sauvegarde.</p></div></li>
+    <li><span class="k">4</span><div><h3>Ta première routine</h3><p>Une tâche qui revient, écrite une fois comme un protocole : par exemple, à partir d'un chapitre, le sujet d'évaluation, le barème, le corrigé et la version aménagée, à ta façon.</p></div></li>
+    <li><span class="k">5</span><div><h3>Le point de la semaine</h3><p>Chaque semaine, une page : où en est chaque niveau, les TP à préparer, les échéances. Et des brouillons de messages qu'il prépare, que tu relis et que tu envoies toi-même.</p></div></li>
+    <li><span class="k">6</span><div><h3>Pour aller plus loin</h3><p>Si tu y prends goût : un petit outil sur mesure, ou partager tes routines avec l'équipe de SVT. Rien d'obligatoire.</p></div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="eyebrow">Bon à savoir</span>
+  <h2>Quatre choses avant de te lancer</h2>
+  <ul>
+    <li><strong>Il demande avant d'agir.</strong> Quand il veut créer ou modifier un fichier, il te le dit. Tu peux toujours refuser, et l'arrêter à tout moment avec le bouton stop. Rien n'est cassé par un arrêt.</li>
+    <li><strong>Il se trompe avec aplomb.</strong> Ce qu'il écrit est souvent juste, parfois faux, et il ne fait pas la différence de lui-même. Relis ce qu'il produit comme la copie d'un bon stagiaire, surtout avant de le donner à une classe.</li>
+    <li><strong>Rien ne part tout seul.</strong> Il prépare, tu envoies. Il n'a accès ni à ta messagerie, ni à l'ENT, ni à Pronote, et il ne te demandera jamais un mot de passe.</li>
+    <li><strong>Ton abonnement suffit.</strong> Il a une limite d'utilisation qui se recharge en quelques heures. Si Claude dit qu'elle est atteinte, ce n'est pas une panne : reviens plus tard et écris « On reprend ».</li>
+  </ul>
+</section>
+
+<section>
+  <span class="eyebrow">Si ça coince</span>
+  <h2>Les blocages possibles au démarrage</h2>
+  <details><summary>Je ne trouve pas l'onglet Code</summary><div>
+    <p>L'application change souvent d'aspect. Mets-la à jour, puis fais une capture d'écran et demande dans une conversation ordinaire de Claude : « Je veux ouvrir un dossier de mon ordinateur avec Claude Code dans cette application, où est-ce ? »</p>
+  </div></details>
+  <details><summary>Il n'arrive pas à télécharger le kit</summary><div>
+    <p>Télécharge-le toi-même avec le bouton ci-dessous, décompresse-le, et glisse son contenu (un fichier <strong>CLAUDE</strong> et un dossier <strong>kit</strong>) dans ton dossier Assistant SVT. Puis écris à Claude : « Lis CLAUDE.md et kit/PARCOURS.md et accompagne-moi à partir du début. »</p>
+    <a class="btn quiet" href="kit.zip" download>Télécharger le kit</a>
+  </div></details>
+  <details><summary>Il n'arrive pas à ouvrir un de mes fichiers Word ou PowerPoint</summary><div>
+    <p>Dis-le-lui tel quel. Il t'explique ce qui manque et te propose une solution avant de rien installer. En attendant, vous pouvez avancer sur les étapes 1 et 2, qui se font en discutant.</p>
+  </div></details>
+  <details><summary>Je ne comprends pas ce qu'il fait</summary><div>
+    <p>Arrête-le et demande : « Explique-moi simplement ce que tu étais en train de faire. » Si une demande d'autorisation te laisse un doute, refuse : il proposera autre chose.</p>
+  </div></details>
+  <details><summary>Je veux l'avis de Mathieu</summary><div>
+    <p>Demande à Claude : « Fais-moi un résumé de ce qui a marché et de ce qui a coincé, à envoyer à Mathieu. » Et envoie-lui le texte.</p>
+  </div></details>
+</section>
+
+<footer>Page préparée par Mathieu, avec Claude. Elle n'est pas référencée par les moteurs de recherche, mais quiconque a le lien peut la lire.</footer>
+
+</div>
+<script>
+document.getElementById("copy").addEventListener("click", function () {
+  var b = this, el = document.getElementById("msg");
+  function done() { b.textContent = "Copié"; setTimeout(function () { b.textContent = "Copier le message"; }, 1800); }
+  function fallback() { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Sélectionné : copie avec Ctrl+C"; }
+  try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
+});
+</script>
+</body>
+</html>
