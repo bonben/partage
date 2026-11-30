@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>De zéro à Roustam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout : une colonne de lecture, un schéma bloc façon chemin de données, palette Paired (charte de Mathieu) */
+:root {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #16202a;
+  --muted: #55626f;
+  --line: #d6dee6;
+  --blue: rgb(31,120,180);
+  --blue-soft: rgb(166,206,227);
+  --green: rgb(51,160,44);
+  --green-soft: rgb(178,223,138);
+  --red: rgb(227,26,28);
+  --orange: rgb(255,127,0);
+  --orange-soft: rgb(253,191,111);
+  --violet: rgb(106,61,154);
+  --violet-soft: rgb(202,178,214);
+  --code-bg: #eef2f6;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --surface: #161e26; --fg: #e4eaf0; --muted: #9aa8b5; --line: #2a3640;
+    --blue: rgb(166,206,227); --blue-soft: rgb(31,120,180);
+    --green: rgb(178,223,138); --green-soft: rgb(51,160,44);
+    --red: rgb(251,154,153); --orange: rgb(253,191,111); --orange-soft: rgb(255,127,0);
+    --violet: rgb(202,178,214); --violet-soft: rgb(106,61,154);
+    --code-bg: #1d2731; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --surface: #161e26; --fg: #e4eaf0; --muted: #9aa8b5; --line: #2a3640;
+  --blue: rgb(166,206,227); --blue-soft: rgb(31,120,180);
+  --green: rgb(178,223,138); --green-soft: rgb(51,160,44);
+  --red: rgb(251,154,153); --orange: rgb(253,191,111); --orange-soft: rgb(255,127,0);
+  --violet: rgb(202,178,214); --violet-soft: rgb(106,61,154);
+  --code-bg: #1d2731; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 18px; line-height: 1.6;
+}
+.wrap {
+  max-width: 50rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3rem 5rem;
+  display: flex; flex-direction: column; gap: 3.5rem;
+}
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.3rem, 7vw, 3.6rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 1.1rem; }
+.eyebrow {
+  font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--blue);
+}
+.lead { font-size: 1.25rem; color: var(--fg); max-width: 40rem; }
+.muted { color: var(--muted); }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+code, .mono { font-family: var(--f-mono); font-size: 0.85em; }
+code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; }
+ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.4rem; }
+
+header { display: flex; flex-direction: column; gap: 1.2rem; }
+.figures {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+}
+.figures div { background: var(--surface); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.figures b { font-family: var(--f-display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.figures span { font-size: 0.85rem; color: var(--muted); line-height: 1.35; }
+
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; }
+.diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.diagram text { font-family: var(--f-mono); font-size: 12px; fill: var(--fg); }
+.diagram .t-h { font-family: var(--f-display); font-size: 14px; font-weight: 700; }
+.diagram .t-m { fill: var(--muted); font-size: 11px; }
+.diagram .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.diagram .b-blue { stroke: var(--blue); }
+.diagram .b-green { stroke: var(--green); }
+.diagram .b-orange { stroke: var(--orange); }
+.diagram .b-violet { stroke: var(--violet); }
+.diagram .b-red { stroke: var(--red); stroke-dasharray: 5 4; }
+.diagram .wire { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.diagram .wire-red { stroke: var(--red); stroke-width: 1.5; fill: none; }
+.diagram .head { fill: var(--muted); }
+.diagram .head-red { fill: var(--red); }
+.caption { font-size: 0.9rem; color: var(--muted); }
+
+.layers { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line); }
+.layer {
+  display: grid; grid-template-columns: 3rem 1fr; gap: 1rem;
+  padding-block: 1.2rem; border-bottom: 1px solid var(--line);
+}
+.layer .n {
+  font-family: var(--f-mono); font-weight: 600; font-size: 0.85rem;
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+  border: 2px solid currentColor;
+}
+.layer > div { min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.95rem; }
+.pair p { min-width: 0; }
+.pair b { font-family: var(--f-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); display: block; font-weight: 600; }
+
+.day { display: flex; flex-direction: column; gap: 0; }
+.day li { list-style: none; }
+.day ol { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.slot { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding-block: 0.8rem; border-left: 2px solid var(--line); padding-left: 1rem; position: relative; }
+.slot::before { content: ""; position: absolute; left: -6px; top: 1.15rem; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+.slot time { font-family: var(--f-mono); font-size: 0.85rem; color: var(--blue); padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
+.slot p { min-width: 0; }
+
+.steps { display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 0; counter-reset: s; }
+.step {
+  list-style: none; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 1rem 1.1rem; display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem;
+}
+.step .k { font-family: var(--f-mono); font-weight: 600; color: var(--blue); font-size: 0.95rem; grid-row: span 3; padding-top: 0.15rem; }
+.step h3 { min-width: 0; }
+.step p { min-width: 0; font-size: 0.97rem; }
+.step .out { font-size: 0.88rem; color: var(--muted); }
+.step .out em { font-style: normal; color: var(--green); font-family: var(--f-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 0.4rem; }
+
+.prompt {
+  background: var(--code-bg); border-radius: 8px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.6rem;
+}
+.prompt pre { margin: 0; white-space: pre-wrap; font-family: var(--f-mono); font-size: 0.88rem; line-height: 1.55; }
+.prompt .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.prompt .row span { font-family: var(--f-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+button.copy {
+  font-family: var(--f-mono); font-size: 0.78rem; background: var(--surface); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.7rem; cursor: pointer;
+}
+button.copy:hover { border-color: var(--blue); }
+
+.habits { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.4rem 2rem; }
+.habits div { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.habits h3 { font-size: 1.02rem; }
+.habits p { font-size: 0.95rem; }
+
+.traps { display: flex; flex-direction: column; gap: 0.9rem; }
+.trap { border-left: 3px solid var(--orange); padding-left: 1rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.trap p { font-size: 0.97rem; }
+
+details { border-bottom: 1px solid var(--line); padding-block: 0.7rem; }
+details:first-of-type { border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-family: var(--f-display); font-weight: 500; font-size: 1.05rem; }
+details p { margin-top: 0.5rem; font-size: 0.97rem; }
+
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; display: flex; flex-direction: column; gap: 0.9rem; }
+.plan ol { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; }
+
+footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.2rem; }
+
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .pair { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 2.4rem 1fr; gap: 0.7rem; }
+  .slot { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Pour Giulia, de la part de Mathieu · novembre 2026</span>
+  <h1>De zéro à Roustam</h1>
+  <p class="lead">Comment je m'organise avec des agents, ce qu'il y a vraiment sous le capot, et un parcours en six étapes pour que tu construises le tien, à ta façon.</p>
+  <p>L'essentiel tient en une idée : <strong>je ne demande pas aux agents de se souvenir, je leur donne une mémoire écrite</strong>. Mes règles, mes activités, l'historique de chaque dossier sont des fichiers texte que tous les agents lisent. Roustam, mon assistant, n'est que la partie visible : une interface et une commande construites par-dessus cette mémoire.</p>
+  <div class="figures" aria-label="Quelques ordres de grandeur">
+    <div><b>10 jours</b><span>du premier commit de Roustam (23/10) à la première version complète (2/11)</span></div>
+    <div><b>≈ 140</b><span>commits, presque tous faits par des agents à ma demande</span></div>
+    <div><b>≈ 17 000</b><span>lignes de Python et de JavaScript, 199 tests</span></div>
+    <div><b>≈ 40</b><span>fiches d'activité dans la Carte, la mémoire commune</span></div>
+  </div>
+</header>
+
+<section id="schema">
+  <span class="eyebrow">Vue d'ensemble</span>
+  <h2>Le chemin de données</h2>
+  <p>Quatre éléments : des agents interchangeables, une mémoire partagée (les fichiers), une porte unique vers les outils (la commande <code>roustam</code>), et une étape de validation avant toute sortie.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 400" role="img" aria-labelledby="dg-t">
+      <title id="dg-t">Architecture : les agents lisent les règles et la Carte, agissent par la commande roustam sur le cœur de Roustam ; tout message sortant passe par la file À envoyer et par Mathieu.</title>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-red"/></marker>
+      </defs>
+
+      <!-- mémoire -->
+      <rect x="20" y="20" width="230" height="150" rx="8" class="box b-violet"/>
+      <text x="36" y="46" class="t-h">Mémoire écrite</text>
+      <text x="36" y="72">règles.md</text>
+      <text x="36" y="88" class="t-m">qui je suis, interdits, style</text>
+      <text x="36" y="114">Carte/fiches/*.md</text>
+      <text x="36" y="130" class="t-m">une fiche par activité,</text>
+      <text x="36" y="145" class="t-m">journal daté, confidentialité</text>
+
+      <!-- agents -->
+      <rect x="20" y="210" width="230" height="170" rx="8" class="box b-blue"/>
+      <text x="36" y="236" class="t-h">Agents</text>
+      <text x="36" y="262">Claude Code</text>
+      <text x="36" y="278" class="t-m">code, rangement, rédaction</text>
+      <text x="36" y="304">Antigravity (Gemini)</text>
+      <text x="36" y="320" class="t-m">deuxième avis, relais de quota</text>
+      <text x="36" y="346">Gemma, local (GPU)</text>
+      <text x="36" y="362" class="t-m">tri des mails, données locales</text>
+
+      <path d="M135,206 L135,174" class="wire" marker-end="url(#ar)"/>
+      <text x="142" y="194" class="t-m">lisent au démarrage</text>
+
+      <!-- commande -->
+      <rect x="300" y="262" width="150" height="66" rx="8" class="box b-orange"/>
+      <text x="316" y="288" class="t-h">roustam …</text>
+      <text x="316" y="308" class="t-m">la seule porte</text>
+      <text x="316" y="321" class="t-m">pour les agents</text>
+      <path d="M252,295 L296,295" class="wire" marker-end="url(#ar)"/>
+
+      <!-- cœur -->
+      <rect x="500" y="20" width="240" height="250" rx="8" class="box b-green"/>
+      <text x="516" y="46" class="t-h">Roustam (serveur)</text>
+      <text x="516" y="74">matrice des sujets</text>
+      <text x="516" y="98">mails pro et perso</text>
+      <text x="516" y="114" class="t-m">tri IA, liens vers les fiches</text>
+      <text x="516" y="138">agenda, créneaux libres</text>
+      <text x="516" y="162">briefs</text>
+      <text x="516" y="178" class="t-m">comptes rendus d'agents</text>
+      <text x="516" y="202">sessions d'agents</text>
+      <text x="516" y="218" class="t-m">lancées depuis un sujet ou un mail</text>
+      <text x="516" y="242">historique, annulation</text>
+      <path d="M452,280 L496,240" class="wire" marker-end="url(#ar)"/>
+
+      <!-- file à envoyer -->
+      <rect x="500" y="300" width="240" height="44" rx="8" class="box b-red"/>
+      <text x="516" y="327" class="t-h">File « À envoyer »</text>
+      <path d="M452,315 L496,320" class="wire-red" marker-end="url(#arr)"/>
+      <text x="458" y="352" class="t-m">un agent prépare</text>
+
+      <!-- moi -->
+      <text x="516" y="384" class="t-h">Moi</text>
+      <text x="556" y="384" class="t-m">relis, corrige, envoie</text>
+      <path d="M620,346 L620,368" class="wire-red" marker-end="url(#arr)"/>
+
+      <!-- interface -->
+      <path d="M740,180 C760,180 760,384 700,384" class="wire" marker-end="url(#ar)"/>
+      <text x="690" y="290" class="t-m" transform="rotate(90 690 290)">interface web, téléphone</text>
+    </svg>
+  </div>
+  <p class="caption">Les agents ne touchent jamais directement à la base ni aux boîtes mail : ils passent par la commande, chaque action est notée « agent » dans l'historique et s'annule depuis l'interface. Aucun message ne part sans moi.</p>
+</section>
+
+<section id="couches">
+  <span class="eyebrow">Ce qu'il y a dedans</span>
+  <h2>Cinq couches, de la plus utile à la plus spectaculaire</h2>
+  <p>Ce qui m'a le plus servi n'est pas l'interface. C'est l'ordre inverse de ce qu'on voit : les deux premières couches font déjà 80 % de la différence, et elles ne demandent aucun code.</p>
+  <div class="layers">
+    <div class="layer">
+      <span class="n" style="color: var(--blue)">1</span>
+      <div>
+        <h3>Un agent qui travaille dans tes fichiers</h3>
+        <p>Pas un chat où l'on copie-colle : un agent qui lit tes fichiers, lance des commandes, modifie, teste, et te demande la permission avant d'écrire. Claude Code est le principal, dans l'onglet Code de Claude Desktop (on y voit bien toutes ses conversations) ou dans un terminal, au choix ; Antigravity (Google) prend le relais quand le quota est épuisé ou pour un deuxième avis.</p>
+        <div class="pair">
+          <p><b>Chez moi</b>Plusieurs sessions en parallèle sur des sujets différents, certaines lancées depuis le téléphone.</p>
+          <p><b>Pour toi</b>Claude Desktop (onglet Code) ouvert sur un vieux dépôt, et trois demandes concrètes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="layer">
+      <span class="n" style="color: var(--violet)">2</span>
+      <div>
+        <h3>Un fichier de règles lu par tous</h3>
+        <p>Un agent repart de zéro à chaque session. Un seul fichier texte, relié là où chaque outil le cherche (<code>CLAUDE.md</code>, <code>GEMINI.md</code>), lui dit qui je suis, comment j'écris, ce qu'il n'a jamais le droit de faire, comment marchent mes clusters.</p>
+        <div class="pair">
+          <p><b>Chez moi</b>« Aucun envoi sans validation », « jamais de tiret cadratin », « figures en pgfplots, une seule palette de couleurs », la recette pour lancer un job sur le cluster.</p>
+          <p><b>Pour toi</b>L'agent t'interviewe et remplit le modèle du kit. Tu le corriges chaque fois qu'il se trompe.</p>
+        </div>
+      </div>
+    </div>
+    <div class="layer">
+      <span class="n" style="color: var(--violet)">3</span>
+      <div>
+        <h3>La Carte : une fiche par activité</h3>
+        <p>Un dépôt git de fichiers Markdown : une fiche par thèse encadrée, cours, contrat, article, responsabilité. En tête : état, prochaine étape, lieux des fichiers, niveau de confidentialité. En bas : un journal daté que chaque agent complète en fin de travail.</p>
+        <div class="pair">
+          <p><b>Chez moi</b>N'importe quel modèle reprend un dossier au milieu sans que je réexplique. Changer de modèle ne coûte rien.</p>
+          <p><b>Pour toi</b>Une demi-journée d'interview avec l'agent pour créer les fiches de tes activités.</p>
+        </div>
+      </div>
+    </div>
+    <div class="layer">
+      <span class="n" style="color: var(--orange)">4</span>
+      <div>
+        <h3>Un outil maison, construit par spécification</h3>
+        <p>Roustam a commencé par un seul besoin : remplacer ma feuille papier de sujets par une matrice importance × urgence. J'ai écrit la spécification avec un agent, puis il a codé le cœur, les tests, une commande et une page web. Les mails, l'agenda, les briefs sont venus ensuite, un module à la fois.</p>
+        <div class="pair">
+          <p><b>Chez moi</b>Une interface sur ordinateur et téléphone, une commande <code>roustam</code> que tous les agents savent utiliser.</p>
+          <p><b>Pour toi</b>Un petit besoin réel, une spécification d'abord, pas une ligne de code avant qu'elle te convienne.</p>
+        </div>
+      </div>
+    </div>
+    <div class="layer">
+      <span class="n" style="color: var(--red)">5</span>
+      <div>
+        <h3>Des garde-fous</h3>
+        <p>Ce qui permet de déléguer sans angoisse : rien ne part tout seul, rien n'est supprimé sans confirmation, aucun mot de passe donné aux agents (ils vivent dans le trousseau du système), des niveaux de confidentialité par dossier, un accès distant par réseau privé seulement.</p>
+        <div class="pair">
+          <p><b>Chez moi</b>Les données marquées <code>local</code> ne sont lues que par le modèle qui tourne sur ma carte graphique.</p>
+          <p><b>Pour toi</b>Les règles de base sont déjà dans le modèle du kit. Vérifie la politique de ton établissement sur les données d'étudiants.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journee">
+  <span class="eyebrow">Concrètement</span>
+  <h2>Une journée avec ce système</h2>
+  <div class="day"><ol>
+    <li class="slot"><time>8 h</time><p>Un brief m'attend : les mails « pour information » de la nuit, résumés en quelques lignes et déjà marqués lus. Deux modèles (Gemma en local, Gemini) ont trié chaque mail en réponse, action, rendez-vous ou info, et l'ont rattaché à la bonne fiche.</p></li>
+    <li class="slot"><time>9 h 30</time><p>Un mail demande un rapport de thèse. Bouton « Session Claude » sur le mail : l'agent s'ouvre avec le mail, la fiche de l'activité et le bon dossier. Il prépare une réponse, qui arrive dans la file « À envoyer ».</p></li>
+    <li class="slot"><time>10 h</time><p>Je relis la réponse sur le téléphone, je corrige deux mots, j'envoie. Le sujet correspondant est créé dans la matrice, en haut à droite.</p></li>
+    <li class="slot"><time>14 h</time><p>« Lance cette expérience sur le cluster avec une 3090 et préviens-moi. » L'agent connaît la recette (elle est dans mes règles), soumet le job, et dépose un brief quand c'est fini.</p></li>
+    <li class="slot"><time>18 h</time><p>En fin de session, chaque agent a ajouté une ligne datée au journal des fiches touchées. Demain, n'importe lequel reprendra là où on s'est arrêté.</p></li>
+  </ol></div>
+</section>
+
+<section id="parcours">
+  <span class="eyebrow">Le parcours</span>
+  <h2>Six étapes, chacune utile seule</h2>
+  <p>L'ordre compte : chaque étape s'appuie sur la mémoire écrite des précédentes. Si tu t'arrêtes après la 2, tu as déjà l'essentiel.</p>
+  <ol class="steps">
+    <li class="step"><span class="k">0</span><h3>Installer un agent et le voir travailler</h3><p>Claude Code sur un vieux dépôt à toi : lui faire expliquer le code, ajouter un test, tracer une figure. Observer les demandes de permission.</p><p class="out"><em>Acquis</em>la différence entre un chat et un agent.</p></li>
+    <li class="step"><span class="k">1</span><h3>Ton fichier de règles</h3><p>L'agent t'interviewe et remplit le modèle. Un seul fichier dans un dépôt git, relié pour Claude et pour Antigravity.</p><p class="out"><em>Acquis</em>tu ne répètes plus jamais tes préférences.</p></li>
+    <li class="step"><span class="k">2</span><h3>Ta Carte</h3><p>Une fiche par activité, avec confidentialité et journal. L'agent propose à partir de tes dossiers, tu valides ; ce qu'il devine porte « à confirmer ».</p><p class="out"><em>Acquis</em>n'importe quel agent reprend un dossier sans explication.</p></li>
+    <li class="step"><span class="k">3</span><h3>Un grand rangement</h3><p>Inventaire de tes fichiers, puis propositions, puis exécution lot par lot, chaque déplacement tracé dans la fiche.</p><p class="out"><em>Acquis</em>le schéma de toute délégation : inventaire, proposition, validation, exécution, trace.</p></li>
+    <li class="step"><span class="k">4</span><h3>Ton premier outil, par une spécification</h3><p>Un petit besoin réel. Spécification avec l'agent, puis un cœur testé, une commande pour les agents, une page pour toi.</p><p class="out"><em>Acquis</em>faire construire un logiciel que tu comprends.</p></li>
+    <li class="step"><span class="k">5</span><h3>Mail, agenda, briefs</h3><p>Lecture des mails sans les marquer lus, tri par IA d'abord en simple affichage, briefs, file « À envoyer ». Secrets dans le trousseau.</p><p class="out"><em>Acquis</em>l'outil travaille pendant que tu fais autre chose.</p></li>
+    <li class="step"><span class="k">6</span><h3>Plusieurs modèles et des passations</h3><p>Un deuxième agent, éventuellement un modèle local. Tous lisent la même mémoire ; celui qui s'arrête écrit une passation pour le suivant.</p><p class="out"><em>Acquis</em>tu ne dépends d'aucun fournisseur.</p></li>
+  </ol>
+
+  <h3>Pour démarrer</h3>
+  <ol class="steps">
+    <li class="step"><span class="k">a</span><h3>Crée un dossier vide</h3><p>Par exemple <code>kit-assistant</code>, là où tu ranges tes projets.</p></li>
+    <li class="step"><span class="k">b</span><h3>Ouvre-le avec un agent</h3><p>Claude Desktop, onglet Code, en choisissant ce dossier ; ou <code>claude</code> dans un terminal, depuis ce dossier.</p></li>
+    <li class="step"><span class="k">c</span><h3>Envoie le message ci-dessous</h3><p>L'agent télécharge le kit, le lit, te pose quelques questions sur ta machine et tes activités, puis te guide une étape à la fois.</p></li>
+  </ol>
+  <div class="prompt">
+    <div class="row"><span>Message de démarrage</span><button class="copy" type="button" data-copy="p1">Copier</button></div>
+    <pre id="p1">Mathieu Léonardon m'a préparé un kit pour me construire un assistant. Télécharge https://bonben.github.io/partage/de-zero-a-roustam-d872cc50/kit.zip et décompresse-le directement dans ce dossier, de sorte que AGENTS.md et CLAUDE.md se retrouvent à la racine. Lis AGENTS.md et PARCOURS.md, suis leurs consignes et accompagne-moi à partir de l'étape 0.</pre>
+  </div>
+  <p>Les fois suivantes : rouvre le même dossier et écris « On reprend ». L'agent tient un journal de ta progression. Si le téléchargement échoue, <a href="kit.zip" download>récupère le kit ici</a> et décompresse-le toi-même dans le dossier.</p>
+  <p>Le kit est un petit dossier de fichiers texte : le parcours détaillé, des modèles (règles, fiche, spécification, passation), et surtout des consignes qui font de <strong>ton agent ton tuteur</strong>. Il explique ce qu'il fait et te demande ton accord avant de toucher à quoi que ce soit. Tu apprends la méthode en t'en servant.</p>
+</section>
+
+<section id="habitudes">
+  <span class="eyebrow">Ce que j'ai appris</span>
+  <h2>Les habitudes qui font que ça marche</h2>
+  <div class="habits">
+    <div><h3>Écrire plutôt que répéter</h3><p>Chaque fois que je réexplique quelque chose à un agent, c'est une ligne qui manque dans les règles ou dans une fiche. Je la fais ajouter tout de suite.</p></div>
+    <div><h3>Le journal en fin de session</h3><p>Une ligne datée : fait, en cours, reste à faire. C'est ce qui rend les agents interchangeables.</p></div>
+    <div><h3>Proposer avant d'exécuter</h3><p>Sur tout ce qui compte, je demande un plan ou un inventaire d'abord. Corriger un plan coûte une phrase ; défaire un rangement coûte une soirée.</p></div>
+    <div><h3>Une seule porte pour les agents</h3><p>Une commande documentée plutôt qu'un accès direct aux données : les règles sont respectées, tout est tracé, tout s'annule.</p></div>
+    <div><h3>Spécification et tests</h3><p>L'agent code plus vite que moi. Ce qui garantit que c'est ce que je voulais, ce sont la spécification que j'ai tranchée et les tests qu'il lance après chaque modification.</p></div>
+    <div><h3>Parler plutôt que taper</h3><p>Je dicte beaucoup de mes demandes. Une demande longue et précise, avec le contexte, vaut mieux que trois aller-retours.</p></div>
+  </div>
+</section>
+
+<section id="pieges">
+  <span class="eyebrow">À savoir avant de commencer</span>
+  <h2>Les pièges</h2>
+  <div class="traps">
+    <div class="trap"><h3>L'aplomb</h3><p>Un agent se trompe avec la même assurance que quand il a raison. Relire ce qui part, vérifier ce qui compte, exiger qu'il montre comment il a vérifié.</p></div>
+    <div class="trap"><h3>La confidentialité</h3><p>Données d'étudiants, dossiers RH, documents sous contrat : décider avant, dossier par dossier, ce qu'un modèle externe peut lire. Ce n'est pas à l'agent de le deviner.</p></div>
+    <div class="trap"><h3>Les quotas</h3><p>Un abonnement a des quotas, qui se rechargent en quelques heures. Garder un deuxième fournisseur (Antigravity, gratuit pour essayer) évite d'être bloqué quand on les atteint.</p></div>
+    <div class="trap"><h3>La sur-construction</h3><p>C'est très amusant, et c'est le vrai risque. Mon interface a un thème Premier Empire décliné en onze époques. Ce n'était pas indispensable.</p></div>
+  </div>
+</section>
+
+<section id="lexique">
+  <span class="eyebrow">Lexique</span>
+  <h2>Les mots qui reviennent</h2>
+  <div>
+    <details><summary>Agent</summary><p>Un modèle de langage qui a des outils (lire et écrire des fichiers, lancer des commandes) et qui enchaîne les actions seul pour atteindre un but, en te demandant la permission selon les réglages.</p></details>
+    <details><summary>Contexte</summary><p>Tout ce que le modèle « voit » pendant une session : ta conversation, les fichiers lus, les sorties de commandes. Il est limité, et il disparaît à la fin de la session. D'où la mémoire écrite.</p></details>
+    <details><summary>Fichier de règles (CLAUDE.md, AGENTS.md, GEMINI.md)</summary><p>Un fichier Markdown lu automatiquement au début de chaque session. Il existe à plusieurs niveaux : global (toi), par projet (un dépôt), et on peut en inclure d'autres avec <code>@chemin</code>.</p></details>
+    <details><summary>Sous-agent</summary><p>Un agent lancé par un autre pour une tâche délimitée (chercher dans un gros dépôt, faire une revue), qui ne lui rend que la conclusion. Utile pour paralléliser et pour ne pas encombrer le contexte.</p></details>
+    <details><summary>Remote Control</summary><p>Une session Claude Code qui tourne sur ta machine et que tu pilotes depuis le téléphone ou un autre ordinateur, par claude.ai.</p></details>
+    <details><summary>Modèle local</summary><p>Un modèle ouvert (Gemma, par exemple) qui tourne sur ta propre carte graphique avec Ollama. Moins bon que les grands modèles, mais rien ne sort de ta machine.</p></details>
+    <details><summary>Tailscale</summary><p>Un réseau privé entre tes appareils. Roustam y est accessible depuis mon téléphone sans être exposé sur internet.</p></details>
+  </div>
+</section>
+
+<section id="suite">
+  <span class="eyebrow">Et après</span>
+  <h2>La suite t'appartient</h2>
+  <p>Ce guide et le kit sont un pied à l'étrier, taillé pour quelqu'un dont le métier et les besoins ressemblent aux miens. Prends ce qui te sert, laisse le reste, avance à ton rythme. Ton agent, ta Carte et tes outils seront vite différents des miens, et c'est très bien ainsi.</p>
+</section>
+
+<footer>
+  Guide préparé avec Claude à partir de l'organisation réelle de Mathieu Léonardon (IMT Atlantique). Les chiffres sont ceux du 2 novembre 2026. Page non référencée, lisible par qui a le lien.
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll("button.copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var el = document.getElementById(b.dataset.copy);
+    var txt = el.textContent;
+    function done() { b.textContent = "Copié"; setTimeout(function () { b.textContent = "Copier"; }, 1600); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = "Sélectionné";
+    }
+    try {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
