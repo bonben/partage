@@ -186,12 +186,12 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
   <span class="eyebrow">Pour Giulia, de la part de Mathieu · novembre 2026</span>
   <h1>De zéro à Roustam</h1>
   <p class="lead">Comment je m'organise avec des agents, ce qu'il y a vraiment sous le capot, et un parcours en six étapes pour que tu construises le tien, à ta façon.</p>
-  <p>L'essentiel tient en une idée : <strong>je ne demande pas aux agents de se souvenir, je leur donne une mémoire écrite</strong>. Mes règles, mes activités, l'historique de chaque dossier sont des fichiers texte que tous les agents lisent. Roustam, mon assistant, n'est que la partie visible : une interface et une commande construites par-dessus cette mémoire.</p>
+  <p>L'essentiel tient en une idée : <strong>je ne demande pas aux agents de se souvenir, je leur donne une mémoire écrite</strong>. Mes règles, mes activités, l'historique de chaque dossier sont des fichiers texte que tous les agents lisent. Roustam, mon assistant, n'est que la partie visible : une interface et une commande construites par-dessus cette mémoire. Il a un mois ; ce guide dit où il en est fin novembre, et ce que j'ai défait en route.</p>
   <div class="figures" aria-label="Quelques ordres de grandeur">
-    <div><b>10 jours</b><span>du premier commit de Roustam (23/10) à la première version complète (2/11)</span></div>
-    <div><b>≈ 140</b><span>commits, presque tous faits par des agents à ma demande</span></div>
-    <div><b>≈ 17 000</b><span>lignes de Python et de JavaScript, 199 tests</span></div>
-    <div><b>≈ 40</b><span>fiches d'activité dans la Carte, la mémoire commune</span></div>
+    <div><b>5 semaines</b><span>depuis le premier commit de Roustam, fin octobre</span></div>
+    <div><b>≈ 240</b><span>commits, presque tous faits par des agents à ma demande</span></div>
+    <div><b>≈ 24 000</b><span>lignes de Python et de JavaScript, près de 280 tests</span></div>
+    <div><b>43</b><span>fiches d'activité en cours dans la Carte, la mémoire commune</span></div>
   </div>
 </header>
 
@@ -239,10 +239,10 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <!-- cœur -->
       <rect x="500" y="20" width="240" height="250" rx="8" class="box b-green"/>
       <text x="516" y="46" class="t-h">Roustam (serveur)</text>
-      <text x="516" y="74">matrice des sujets</text>
+      <text x="516" y="74">matrice des sujets, tâches</text>
       <text x="516" y="98">mails pro et perso</text>
       <text x="516" y="114" class="t-m">tri IA, liens vers les fiches</text>
-      <text x="516" y="138">agenda, créneaux libres</text>
+      <text x="516" y="138">agenda, créneaux, missions</text>
       <text x="516" y="162">briefs</text>
       <text x="516" y="178" class="t-m">comptes rendus d'agents</text>
       <text x="516" y="202">sessions d'agents</text>
@@ -266,7 +266,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <text x="776" y="185" class="t-m" transform="rotate(90 776 185)">interface web, téléphone</text>
     </svg>
   </div>
-  <p class="caption">Les agents ne touchent jamais directement à la base ni aux boîtes mail : ils passent par la commande, chaque action est notée « agent » dans l'historique et s'annule depuis l'interface. Aucun message ne part sans moi.</p>
+  <p class="caption">Les agents ne touchent jamais directement à la base ni aux boîtes mail : ils passent par la commande, chaque action est notée « agent » dans l'historique et s'annule depuis l'interface. Le serveur lui-même refuse à un agent tout ce qui envoie, publie ou supprime : aucun message ne part sans moi.</p>
 </section>
 
 <section id="couches">
@@ -300,7 +300,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <span class="n" style="color: var(--violet)">3</span>
       <div>
         <h3>La Carte : une fiche par activité</h3>
-        <p>Un dépôt git de fichiers Markdown : une fiche par thèse encadrée, cours, contrat, article, responsabilité. En tête : état, prochaine étape, lieux des fichiers, niveau de confidentialité. En bas : un journal daté que chaque agent complète en fin de travail.</p>
+        <p>Un dépôt git de fichiers Markdown : une fiche par thèse encadrée, cours, contrat, article, responsabilité. En tête : état, prochaine étape, lieux des fichiers, niveau de confidentialité. Une ligne « reprise » dit où le travail s'est arrêté. En bas : un journal daté que chaque agent complète en fin de travail, une entrée courte par session.</p>
         <div class="pair">
           <p><b>Chez moi</b>N'importe quel modèle reprend un dossier au milieu sans que je réexplique. Changer de modèle ne coûte rien.</p>
           <p><b>Pour toi</b>Une demi-journée d'interview avec l'agent pour créer les fiches de tes activités.</p>
@@ -311,9 +311,9 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <span class="n" style="color: var(--orange)">4</span>
       <div>
         <h3>Un outil maison, construit par spécification</h3>
-        <p>Roustam a commencé par un seul besoin : remplacer ma feuille papier de sujets par une matrice importance × urgence. J'ai écrit la spécification avec un agent, puis il a codé le cœur, les tests, une commande et une page web. Les mails, l'agenda, les briefs sont venus ensuite, un module à la fois.</p>
+        <p>Roustam a commencé par un seul besoin : remplacer ma feuille papier de sujets par une matrice importance × urgence. J'ai écrit la spécification avec un agent, puis il a codé le cœur, les tests, une commande et une page web. Les mails, l'agenda, les briefs, puis les tâches à cocher et les missions (billets, hôtel et adresses d'un déplacement, lisibles hors ligne sur le téléphone) sont venus ensuite, un module à la fois, chacun parce que j'en avais besoin cette semaine-là.</p>
         <div class="pair">
-          <p><b>Chez moi</b>Une interface sur ordinateur et téléphone, une commande <code>roustam</code> que tous les agents savent utiliser.</p>
+          <p><b>Chez moi</b>Une appli sur ordinateur et téléphone, une commande <code>roustam</code> que tous les agents savent utiliser, et des sessions d'agents lancées d'un clic depuis un sujet.</p>
           <p><b>Pour toi</b>Un petit besoin réel, une spécification d'abord, pas une ligne de code avant qu'elle te convienne.</p>
         </div>
       </div>
@@ -322,7 +322,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <span class="n" style="color: var(--red)">5</span>
       <div>
         <h3>Des garde-fous</h3>
-        <p>Ce qui permet de déléguer sans angoisse : rien ne part tout seul, rien n'est supprimé sans confirmation, aucun mot de passe donné aux agents (ils vivent dans le trousseau du système), des niveaux de confidentialité par dossier, un accès distant par réseau privé seulement.</p>
+        <p>Ce qui permet de déléguer sans angoisse : rien ne part tout seul, rien n'est supprimé sans confirmation, aucun mot de passe donné aux agents (ils vivent dans le trousseau du système), des niveaux de confidentialité par dossier, un accès distant par réseau privé seulement. Au début ces règles n'étaient que des consignes écrites ; depuis un audit, c'est le serveur qui les applique.</p>
         <div class="pair">
           <p><b>Chez moi</b>Les données marquées <code>local</code> ne sont lues que par le modèle qui tourne sur ma carte graphique.</p>
           <p><b>Pour toi</b>Les règles de base sont déjà dans le modèle du kit. Vérifie la politique de ton établissement sur les données d'étudiants.</p>
@@ -337,10 +337,12 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
   <h2>Une journée avec ce système</h2>
   <div class="day"><ol>
     <li class="slot"><time>8 h</time><p>Un brief m'attend : les mails « pour information » de la nuit, résumés en quelques lignes et déjà marqués lus. Deux modèles (Gemma en local, Gemini) ont trié chaque mail en réponse, action, rendez-vous ou info, et l'ont rattaché à la bonne fiche.</p></li>
-    <li class="slot"><time>9 h 30</time><p>Un mail demande un rapport de thèse. Bouton « Session Claude » sur le mail : l'agent s'ouvre avec le mail, la fiche de l'activité et le bon dossier. Il prépare une réponse, qui arrive dans la file « À envoyer ».</p></li>
+    <li class="slot"><time>9 h 30</time><p>Un mail demande un rapport de thèse. Bouton « Session Claude » sur le mail : l'agent s'ouvre avec la fiche de l'activité et le bon dossier, et va lire le mail lui-même par la commande. Il prépare une réponse, qui arrive dans la file « À envoyer ».</p></li>
     <li class="slot"><time>10 h</time><p>Je relis la réponse sur le téléphone, je corrige deux mots, j'envoie. Le sujet correspondant est créé dans la matrice, en haut à droite.</p></li>
     <li class="slot"><time>14 h</time><p>« Lance cette expérience sur le cluster avec une 3090 et préviens-moi. » L'agent connaît la recette (elle est dans mes règles), soumet le job, et dépose un brief quand c'est fini.</p></li>
+    <li class="slot"><time>16 h</time><p>Le rapport demandé ce matin est prêt : l'agent l'a déposé dans le dossier de l'activité sur mon Drive et m'en donne le chemin dans un brief. Je n'ai pas à chercher où il l'a rangé.</p></li>
     <li class="slot"><time>18 h</time><p>En fin de session, chaque agent a ajouté une ligne datée au journal des fiches touchées. Demain, n'importe lequel reprendra là où on s'est arrêté.</p></li>
+    <li class="slot"><time>En mission</time><p>Dans le train, sans réseau : l'onglet Missions me donne le billet, la place, l'adresse de l'hôtel. C'est une fiche qu'un agent pose par la commande, à partir des pièces que je lui indique.</p></li>
   </ol></div>
 </section>
 
@@ -381,6 +383,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
     <div><h3>Proposer avant d'exécuter</h3><p>Sur tout ce qui compte, je demande un plan ou un inventaire d'abord. Corriger un plan coûte une phrase ; défaire un rangement coûte une soirée.</p></div>
     <div><h3>Une seule porte pour les agents</h3><p>Une commande documentée plutôt qu'un accès direct aux données : les règles sont respectées, tout est tracé, tout s'annule.</p></div>
     <div><h3>Spécification et tests</h3><p>L'agent code plus vite que moi. Ce qui garantit que c'est ce que je voulais, ce sont la spécification que j'ai tranchée et les tests qu'il lance après chaque modification.</p></div>
+    <div><h3>Faire auditer, puis élaguer</h3><p>Au bout de trois semaines, j'ai demandé à un agent un audit complet : sécurité, consignes devenues trop longues, interface. J'en ai tiré sept lots de corrections, et j'ai supprimé des choses. Les fichiers de règles grossissent tout seuls ; il faut les tailler.</p></div>
     <div><h3>Parler plutôt que taper</h3><p>Je dicte beaucoup de mes demandes. Une demande longue et précise, avec le contexte, vaut mieux que trois aller-retours.</p></div>
   </div>
 </section>
@@ -391,8 +394,9 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
   <div class="traps">
     <div class="trap"><h3>L'aplomb</h3><p>Un agent se trompe avec la même assurance que quand il a raison. Relire ce qui part, vérifier ce qui compte, exiger qu'il montre comment il a vérifié.</p></div>
     <div class="trap"><h3>La confidentialité</h3><p>Données d'étudiants, dossiers RH, documents sous contrat : décider avant, dossier par dossier, ce qu'un modèle externe peut lire. Ce n'est pas à l'agent de le deviner.</p></div>
+    <div class="trap"><h3>L'injection</h3><p>Dès qu'un agent lit tes mails ou une page web, il lit du texte écrit par d'autres, qui peut contenir des instructions à son intention. Chez moi, le tri se fait par deux modèles sans aucun outil, rien d'automatique ne se passe sans leur accord, et une session lancée depuis un mail n'en reçoit pas le contenu d'office.</p></div>
     <div class="trap"><h3>Les quotas</h3><p>Un abonnement a des quotas, qui se rechargent en quelques heures. Garder un deuxième fournisseur (Antigravity, gratuit pour essayer) évite d'être bloqué quand on les atteint.</p></div>
-    <div class="trap"><h3>La sur-construction</h3><p>C'est très amusant, et c'est le vrai risque. Mon interface a un thème Premier Empire décliné en onze époques. Ce n'était pas indispensable.</p></div>
+    <div class="trap"><h3>La sur-construction</h3><p>C'est très amusant, et c'est le vrai risque. Mon interface a eu un thème Premier Empire décliné en onze époques. Je l'ai supprimé à l'audit : ce n'était pas indispensable.</p></div>
   </div>
 </section>
 
@@ -417,7 +421,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
 </section>
 
 <footer>
-  Guide préparé avec Claude à partir de l'organisation réelle de Mathieu Léonardon (IMT Atlantique). Les chiffres sont ceux du 2 novembre 2026. Page non référencée, lisible par qui a le lien.
+  Guide préparé avec Claude à partir de l'organisation réelle de Mathieu Léonardon (IMT Atlantique). Les chiffres sont ceux du 30 novembre 2026. Page non référencée, lisible par qui a le lien.
 </footer>
 
 </div>
