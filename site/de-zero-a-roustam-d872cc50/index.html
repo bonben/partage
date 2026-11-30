@@ -200,7 +200,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
   <h2>Le chemin de données</h2>
   <p>Quatre éléments : des agents interchangeables, une mémoire partagée (les fichiers), une porte unique vers les outils (la commande <code>roustam</code>), et une étape de validation avant toute sortie.</p>
   <div class="diagram">
-    <svg viewBox="0 0 760 400" role="img" aria-labelledby="dg-t">
+    <svg viewBox="0 0 800 400" role="img" aria-labelledby="dg-t">
       <title id="dg-t">Architecture : les agents lisent les règles et la Carte, agissent par la commande roustam sur le cœur de Roustam ; tout message sortant passe par la file À envoyer et par Mathieu.</title>
       <defs>
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
@@ -246,7 +246,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <text x="516" y="162">briefs</text>
       <text x="516" y="178" class="t-m">comptes rendus d'agents</text>
       <text x="516" y="202">sessions d'agents</text>
-      <text x="516" y="218" class="t-m">lancées depuis un sujet ou un mail</text>
+      <text x="516" y="218" class="t-m">depuis un sujet ou un mail</text>
       <text x="516" y="242">historique, annulation</text>
       <path d="M452,280 L496,240" class="wire" marker-end="url(#ar)"/>
 
@@ -254,7 +254,7 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <rect x="500" y="300" width="240" height="44" rx="8" class="box b-red"/>
       <text x="516" y="327" class="t-h">File « À envoyer »</text>
       <path d="M452,315 L496,320" class="wire-red" marker-end="url(#arr)"/>
-      <text x="458" y="352" class="t-m">un agent prépare</text>
+      <text x="300" y="350" class="t-m">un agent prépare</text>
 
       <!-- moi -->
       <text x="516" y="384" class="t-h">Moi</text>
@@ -262,8 +262,8 @@ footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--li
       <path d="M620,346 L620,368" class="wire-red" marker-end="url(#arr)"/>
 
       <!-- interface -->
-      <path d="M740,180 C760,180 760,384 700,384" class="wire" marker-end="url(#ar)"/>
-      <text x="690" y="290" class="t-m" transform="rotate(90 690 290)">interface web, téléphone</text>
+      <path d="M740,150 H764 V380 H712" class="wire" marker-end="url(#ar)"/>
+      <text x="776" y="185" class="t-m" transform="rotate(90 776 185)">interface web, téléphone</text>
     </svg>
   </div>
   <p class="caption">Les agents ne touchent jamais directement à la base ni aux boîtes mail : ils passent par la commande, chaque action est notée « agent » dans l'historique et s'annule depuis l'interface. Aucun message ne part sans moi.</p>
