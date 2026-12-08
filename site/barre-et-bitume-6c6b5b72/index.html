@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Barre et bitume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --fg: #17202a; --muted: #5b6875; --line: #dde3e9;
+  --force: #1f63b8; --force-soft: #e3eefb;
+  --combo: #1f8a4c; --combo-soft: #e1f4e8;
+  --run: #e06a12; --run-soft: #fdeedf;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f151b; --surface: #18212a; --fg: #e8edf2; --muted: #9aa8b5; --line: #2a3642;
+  --force: #6ea8f0; --force-soft: #16283d; --combo: #5cc98a; --combo-soft: #13301f;
+  --run: #f59a52; --run-soft: #352010; color-scheme: dark } }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 48px; display: grid; gap: 32px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; margin: 0; letter-spacing: .01em; }
+h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); line-height: 1; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.4rem; }
+p { margin: 0; }
+section { display: grid; gap: 12px; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.lede { color: var(--muted); margin-top: 8px; max-width: 62ch; }
+.hint { color: var(--muted); font-size: .92rem; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; }
+.card header { padding: 14px 16px 12px; display: grid; gap: 2px; }
+.card .where { font-size: .85rem; color: var(--muted); font-weight: 600; }
+.card ol { list-style: none; margin: 0; padding: 0 16px 14px; display: grid; gap: 8px; }
+.card li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.card .ex { font-weight: 700; }
+.card .dose { font-family: var(--display); font-weight: 800; font-size: 1.2rem; white-space: nowrap; }
+.card .note { grid-column: 1 / -1; color: var(--muted); font-size: .88rem; }
+.force header { background: var(--force-soft); } .force h3, .force .dose { color: var(--force); }
+.run header { background: var(--run-soft); } .run h3, .run .dose { color: var(--run); }
+.combo header { background: var(--combo-soft); } .combo h3, .combo .dose { color: var(--combo); }
+
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+td.k { font-weight: 700; white-space: nowrap; }
+td.dur { font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--run); white-space: nowrap; }
+tr.hl td { background: var(--run-soft); }
+
+.ladder { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rung { padding: 3px 9px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-weight: 600; font-size: .88rem; }
+.rung.now { background: var(--force); border-color: var(--force); color: var(--surface); font-weight: 700; }
+.arrow { color: var(--muted); }
+
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+.rule p { color: var(--muted); font-size: .93rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Mis à jour le 8 décembre 2026</div>
+    <h1>Barre et bitume</h1>
+    <p class="lede">Prise de muscle jusqu'à mi-avril (dos, pectoraux), sèche ensuite. Le trail du 3 avril, pour le finir. Trois séances garanties par semaine : Force 1, Force 2, Longue.</p>
+  </header>
+
+  <section>
+    <h2>Les séances</h2>
+    <p class="hint">Chaque série s'arrête à 1 ou 2 reps de l'échec. Alternances : 1 min 30 entre deux exercices.</p>
+    <div class="cards">
+      <article class="card force">
+        <header><h3>Force 1</h3><span class="where">Mardi midi · campus · 45 min</span></header>
+        <ol>
+          <li><span class="ex">Tractions</span><span class="dose">4 × 7 + 1</span><span class="note">En alternance avec les dips. Menton au-dessus de la barre, sans balancement. 5e série : ce qui vient.</span></li>
+          <li><span class="ex">Dips</span><span class="dose">4 × 12</span><span class="note">Buste penché. Lest dès que 4 × 12 passe.</span></li>
+          <li><span class="ex">Fentes bulgares</span><span class="dose">3 × 8</span><span class="note">Par jambe, 2 × 16 kg.</span></li>
+          <li><span class="ex">Relevés de jambes</span><span class="dose">3 × 8</span><span class="note">Au poste de dips, jamais suspendu.</span></li>
+          <li><span class="ex">Ab wheel</span><span class="dose">3 × 8</span><span class="note">À genoux, pause 2 s en bas.</span></li>
+        </ol>
+      </article>
+      <article class="card force">
+        <header><h3>Force 2</h3><span class="where">Jeudi ou vendredi midi · campus · 45 min</span></header>
+        <ol>
+          <li><span class="ex">Tractions supination</span><span class="dose">4 séries</span><span class="note">En alternance avec le développé.</span></li>
+          <li><span class="ex">Développé incliné 30°</span><span class="dose">4 × 8 à 12</span><span class="note">Départ 16 kg par main (échauffement à 10 kg).</span></li>
+          <li><span class="ex">Rowing un bras</span><span class="dose">3 × 10 à 12</span><span class="note">Départ 20 kg. En alternance avec les pompes. Buste immobile.</span></li>
+          <li><span class="ex">Pompes pieds surélevés</span><span class="dose">3 séries</span><span class="note">Descente 3 s, pause 1 s en bas.</span></li>
+          <li><span class="ex">Ab wheel</span><span class="dose">3 × 8</span></li>
+          <li><span class="ex">Élévations latérales</span><span class="dose">3 × 12 à 15</span><span class="note">S'il reste 5 min.</span></li>
+        </ol>
+      </article>
+      <article class="card run">
+        <header><h3>Longue</h3><span class="where">Week-end · sentier</span></header>
+        <ol>
+          <li><span class="ex">Sortie trail</span><span class="dose">1 h 45 → 3 h 30</span><span class="note">FC 140 à 150. Durée : voir le calendrier.</span></li>
+          <li><span class="ex">Au-delà de 2 h</span><span class="dose">manger</span><span class="note">Comme le jour de la course.</span></li>
+        </ol>
+      </article>
+      <article class="card combo">
+        <header><h3>Bonus</h3><span class="where">4e séance, un autre jour</span></header>
+        <ol>
+          <li><span class="ex">Footing facile</span><span class="dose">45 min</span></li>
+          <li><span class="ex">Ou Mixte</span><span class="dose">50 min</span><span class="note">Course dont 15 min soutenues, puis tractions, dips, pompes, 3 séries chacun.</span></li>
+          <li><span class="ex">Sans salle</span><span class="dose">15 min</span><span class="note">Pompes pieds surélevés 3 séries, relevés de bassin 3 × 10.</span></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Progression</h2>
+    <p class="hint">Palier suivant quand toutes les séries passent avec une rep de marge. En bleu : le niveau actuel.</p>
+    <div class="box"><table>
+      <tbody>
+        <tr><td class="k">Tractions</td><td><div class="ladder"><span class="rung now">4 × 7</span><span class="arrow">→</span><span class="rung">4 × 8</span><span class="arrow">→</span><span class="rung">4 × 6 à +2,5 kg</span><span class="arrow">→</span><span class="rung">4 × 6 à +5 kg</span></div></td></tr>
+        <tr><td class="k">Dips</td><td><div class="ladder"><span class="rung now">4 × 12</span><span class="arrow">→</span><span class="rung">4 × 8 à +5 kg</span><span class="arrow">→</span><span class="rung">4 × 8 à +10 kg</span></div></td></tr>
+        <tr><td class="k">Développé</td><td><div class="ladder"><span class="rung now">16 kg</span><span class="arrow">→</span><span class="rung">18 kg</span><span class="arrow">→</span><span class="rung">20 kg</span></div></td></tr>
+        <tr><td class="k">Rowing</td><td><div class="ladder"><span class="rung now">20 kg</span><span class="arrow">→</span><span class="rung">22 kg</span><span class="arrow">→</span><span class="rung">24 kg</span></div></td></tr>
+        <tr><td class="k">Bulgares</td><td><div class="ladder"><span class="rung now">2 × 16 kg</span><span class="arrow">→</span><span class="rung">2 × 18 kg</span></div></td></tr>
+        <tr><td class="k">Ab wheel</td><td><div class="ladder"><span class="rung now">Genoux, pause 2 s</span><span class="arrow">→</span><span class="rung">Debout contre un mur, 3 × 5</span><span class="arrow">→</span><span class="rung">Debout</span></div></td></tr>
+        <tr><td class="k">Relevés</td><td><div class="ladder"><span class="rung now">Presque tendues</span><span class="arrow">→</span><span class="rung">Tendues</span></div></td></tr>
+        <tr><td class="k">Pompes</td><td><div class="ladder"><span class="rung now">Pieds surélevés</span><span class="arrow">→</span><span class="rung">3 × 15</span><span class="arrow">→</span><span class="rung">Lestées</span></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Développé et rowing : charges de départ estimées, à confirmer à la première Force 2 (10 reps avec 2 de marge). +2 kg quand toutes les séries atteignent 12.</p>
+  </section>
+
+  <section>
+    <h2>La semaine</h2>
+    <div class="rules">
+      <div class="rule"><strong>Normale</strong><p>Force 1 mardi, Force 2 jeudi ou vendredi (48 h entre les deux), Longue le week-end. Pas de Force 1 la veille d'une Longue de plus de 2 h.</p></div>
+      <div class="rule"><strong>Si tout ne rentre pas</strong><p>Force 1 et Longue, plus 15 min de pompes et abdos à la maison.</p></div>
+      <div class="rule"><strong>Fêtes, sans salle</strong><p>2 fois par semaine : tractions, dips ou pompes, pompes pieds surélevés, relevés de bassin. Une sortie si possible.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Manger et se peser</h2>
+    <div class="rules">
+      <div class="rule"><strong>Chaque jour</strong><p>Aucun repas sauté. Collation : 50 g d'avoine et 2 petits-suisses. Au moins 130 g de protéines.</p></div>
+      <div class="rule"><strong>Pesée</strong><p>3 matins par semaine, à jeun. Cible : +0,15 à +0,2 kg par semaine en moyenne.</p></div>
+      <div class="rule"><strong>Ajuster</strong><p>Stable 2 semaines : +200 kcal par jour. Plus de +0,3 kg par semaine : retirer les extras.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sorties longues</h2>
+    <div class="box"><table>
+      <tbody>
+        <tr><td>Jusqu'à Noël</td><td class="dur">1 h 45</td></tr>
+        <tr><td>Noël à mi-janvier</td><td class="dur">2 h 15</td></tr>
+        <tr><td>Fin janvier</td><td class="dur">ski</td></tr>
+        <tr><td>Février</td><td class="dur">2 h 15 → 2 h 45</td></tr>
+        <tr><td>6 mars</td><td class="dur">3 h</td></tr>
+        <tr class="hl"><td>13 mars</td><td class="dur">3 h 15 à 3 h 30</td></tr>
+        <tr><td>20 mars</td><td class="dur">2 h</td></tr>
+        <tr><td>27 mars</td><td class="dur">1 h 15</td></tr>
+        <tr class="hl"><td>Samedi 3 avril : Marath'Hermine</td><td class="dur">42 km</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Rendez-vous</h2>
+    <div class="box"><table>
+      <tbody>
+        <tr><td class="k">22 décembre</td><td>Retest tractions et dips (référence 8, 8, 8, 7 et 12, 12, 8, 8), poids, photos.</td></tr>
+        <tr><td class="k">11 janvier</td><td>Verdict de la prise de muscle : +0,7 à +1 kg attendu.</td></tr>
+        <tr><td class="k">Mi-avril</td><td>75 kg, tractions 4 × 6 à +5 kg, dips 4 × 8 à +15 kg. Début de la sèche.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</div>
+</body>
+</html>
