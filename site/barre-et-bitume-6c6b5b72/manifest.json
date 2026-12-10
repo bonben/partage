@@ -1,6 +1,6 @@
 {
-  "name": "Barre et bitume",
-  "short_name": "Barre et bitume",
+  "name": "Barre et sentier",
+  "short_name": "Barre et sentier",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
