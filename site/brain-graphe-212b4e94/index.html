@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-<meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BRAIN — Broader Artificial Intelligence | IMT Atlantique &amp; Lab-STICC</title>
@@ -11,6 +10,7 @@
   <meta name="keywords"
     content="BRAIN, Broader Artificial Intelligence, IMT Atlantique, Lab-STICC, artificial intelligence, machine learning, deep learning, representation learning, few-shot learning, foundation models, EEG, signal processing, Brest">
   <meta name="author" content="BRAIN Research Team">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#fcfcfc">
   <link rel="canonical" href="https://brain.bzh/">
 
@@ -1355,6 +1355,10 @@ h2 em {
   pointer-events: none;
 }
 
+.supervision-reveal {
+  pointer-events: none;
+}
+
 .supervision-caption {
   fill: var(--ink);
   stroke: var(--paper);
@@ -1363,7 +1367,6 @@ h2 em {
   paint-order: stroke;
   font-size: 15px;
   font-weight: 700;
-  pointer-events: none;
 }
 
 .supervision-role {
@@ -2162,6 +2165,24 @@ body {
   font-weight: 600;
 }
 
+.alumni-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alumni-identity .person-avatar {
+  width: 28px;
+  height: 28px;
+}
+
+.person-card.is-discovery-target,
+.alumni-item.is-discovery-target {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 @media (max-width: 700px) {
   .alumni-list {
     grid-template-columns: 1fr;
@@ -2175,7 +2196,7 @@ body {
 }
 
 </style>
-  
+
 
 
   <!-- Structured Data (JSON-LD) for Search Engines -->
@@ -2235,7 +2256,7 @@ body {
   <a class="skip" href="#main">Skip to content</a>
     <div class="header-shell">
     <header class="site-header wrap">
-      <a class="wordmark" href="https://brain.bzh/" aria-label="BRAIN home"><img class="brain-logo"
+      <a class="wordmark" href="/" aria-label="BRAIN home"><img class="brain-logo"
           src="https://brain.bzh/assets/img/brain-logo.svg" alt=""><span>BRAIN<span
             class="wordmark-dot">.</span></span></a><div class="institution-logos"><a class="institution-logo" href="https://www.imt-atlantique.fr/en"
         aria-label="IMT Atlantique"><img src="https://brain.bzh/assets/img/imt-atlantique.svg"
@@ -2277,7 +2298,7 @@ body {
       </div>
       <div class="hero-art">
         <svg class="network-art" viewBox="0 0 440 400" fill="none" role="img" tabindex="0"
-          aria-label="Team network. Select a portrait for profile links, or hover over a small dot to discover a PhD student or alum and their BRAIN supervisors. Use the arrow keys to explore and Escape to clear.">
+          aria-label="Team network. Select a portrait for profile links. Hover over a small dot to discover a PhD student or alum and their BRAIN supervisors, then select it to jump to their profile. Use the arrow keys to explore, Enter to select, and Escape to clear.">
           <defs>
             <clipPath id="clip-node-outer">
               <circle cx="0" cy="0" r="20" />
@@ -2408,12 +2429,15 @@ body {
               </g>
             </g>
             <g class="network-node" data-discovery data-x="170" data-y="303" transform="translate(170 303)" aria-hidden="true">
+              <circle r="18" fill="transparent" />
               <circle class="node-dot" r="5.5" />
             </g>
             <g class="network-node" data-discovery data-x="130" data-y="299" transform="translate(130 299)" aria-hidden="true">
+              <circle r="18" fill="transparent" />
               <circle class="node-dot" r="5.5" />
             </g>
             <g class="network-node" data-discovery data-x="143" data-y="347" transform="translate(143 347)" aria-hidden="true">
+              <circle r="18" fill="transparent" />
               <circle class="node-dot" r="5.5" />
             </g>
             <g class="network-node" data-x="212" data-y="95" data-name="Vincent Gripon"
@@ -2433,98 +2457,171 @@ body {
               </g>
             </g>
           </g>
-          <text class="supervision-caption" text-anchor="middle" aria-hidden="true" visibility="hidden">
-            <tspan class="supervision-name" x="0" y="19"></tspan>
-            <tspan class="supervision-role" x="0" y="32"></tspan>
-          </text>
+          <g class="supervision-reveal" aria-hidden="true" visibility="hidden">
+            <image class="supervision-photo" x="-20" y="-20" width="40" height="40"
+              preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
+            <text class="supervision-caption" text-anchor="middle">
+              <tspan class="supervision-name" x="0" y="19"></tspan>
+              <tspan class="supervision-role" x="0" y="32"></tspan>
+            </text>
+          </g>
         </svg>
         <div class="supervision-announcement" role="status"></div>
-        
-        
-        
+
+
+
         <template id="network-candidates">
-          
+
             <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-ismail-amessegher"
+              data-avatar="https://brain.bzh/assets/img/people/ismail-amessegher.jpg"
               data-role="PhD student">Ismail Amessegher</span>
-          
+
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-reda-bensaid"
+              data-avatar="https://brain.bzh/assets/img/people/reda-bensaid.png"
               data-role="PhD student">Réda Bensaid</span>
-          
+
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Axel Marmoret&quot;,&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-kaiteng-jiang"
+              data-avatar="https://brain.bzh/assets/img/people/kaiteng-jiang.jpg"
               data-role="PhD student">Kaiteng Jiang</span>
-          
+
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Axel Marmoret&quot;]"
+              data-profile="person-lucie-jean-labadye"
+              data-avatar="./assets/img/people/lucie-jean-labadye.webp"
               data-role="PhD student">Lucie Jean-Labadye</span>
-          
+
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Axel Marmoret&quot;,&quot;Bastien Pasdeloup&quot;]"
+              data-profile="person-jonathan-lys"
+              data-avatar="https://brain.bzh/assets/img/people/jonathan-lys.jpg"
               data-role="PhD student">Jonathan Lys</span>
-          
-            <span data-supervisors="[&quot;Bastien Pasdeloup&quot;]"
-              data-role="PhD student">Joshua Rivera</span>
-          
-            <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Bastien Pasdeloup&quot;]"
-              data-role="PhD student">Nolan Sisouphanthong</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="PhD student">Alexandre Thouvenot</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Aymane Abdali</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Ala Aboudib</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Raphael Baena</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Bastien Pasdeloup&quot;]"
-              data-role="Alum">Yassir Bendou</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Bartosz Boguslawski</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Myriam Bontonou</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Ghouthi Boukli Hacene</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Robin Danilo</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Bastien Pasdeloup&quot;]"
-              data-role="Alum">Yassine El Ouahidi</span>
-          
-            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
-              data-role="Alum">Lucas Grativol</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Yuqing Hu</span>
-          
-            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
-              data-role="Alum">Karl La Grassa</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Raphael Lafargue</span>
-          
-            <span data-supervisors="[&quot;Giulia Lioi&quot;,&quot;Nicolas Farrugia&quot;]"
-              data-role="Alum">Alix Lamouroux</span>
-          
-            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
-              data-role="Alum">Carlos Lassance</span>
-          
-            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
-              data-role="Alum">Hugo Le Blevec</span>
-          
-            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
-              data-role="Alum">Timotée Ly-Manson</span>
-          
+
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Mathieu Léonardon&quot;]"
-              data-role="Alum">Hugo Tessier</span>
-          
+              data-profile="person-jeremy-morlier"
+              data-avatar="./assets/img/people/jeremy-morlier.png"
+              data-role="PhD student">Jérémy Morlier</span>
+
+            <span data-supervisors="[&quot;Bastien Pasdeloup&quot;]"
+              data-profile="person-joshua-rivera"
+              data-avatar="https://brain.bzh/assets/img/people/joshua-rivera.jpg"
+              data-role="PhD student">Joshua Rivera</span>
+
+            <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Bastien Pasdeloup&quot;]"
+              data-profile="person-nolan-sisouphanthong"
+              data-avatar="https://brain.bzh/assets/img/people/nolan-sisouphanthong.jpeg"
+              data-role="PhD student">Nolan Sisouphanthong</span>
+
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-alexandre-thouvenot"
+
+              data-role="PhD student">Alexandre Thouvenot</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-aymane-abdali"
+
+              data-role="Alum">Aymane Abdali</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-ala-aboudib"
+              data-avatar="./assets/img/people/ala-aboudib.jpg"
+              data-role="Alum">Ala Aboudib</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-raphael-baena"
+              data-avatar="./assets/img/people/raphael-baena.jpg"
+              data-role="Alum">Raphael Baena</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Bastien Pasdeloup&quot;]"
+              data-profile="person-yassir-bendou"
+              data-avatar="./assets/img/people/yassir-bendou.jpg"
+              data-role="Alum">Yassir Bendou</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-bartosz-boguslawski"
+
+              data-role="Alum">Bartosz Boguslawski</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-myriam-bontonou"
+              data-avatar="./assets/img/people/myriam-bontonou.jpg"
+              data-role="Alum">Myriam Bontonou</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-ghouthi-boukli-hacene"
+              data-avatar="./assets/img/people/ghouthi-boukli-hacene.jpg"
+              data-role="Alum">Ghouthi Boukli Hacene</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-robin-danilo"
+
+              data-role="Alum">Robin Danilo</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Bastien Pasdeloup&quot;]"
+              data-profile="person-yassine-el-ouahidi"
+              data-avatar="./assets/img/people/yassine-el-ouahidi.jpg"
+              data-role="Alum">Yassine El Ouahidi</span>
+
+            <span data-supervisors="[&quot;Nicolas Farrugia&quot;]"
+              data-profile="person-maelle-freteault"
+              data-avatar="./assets/img/people/maelle-freteault.jpg"
+              data-role="Alum">Maëlle Freteault</span>
+
+            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-lucas-grativol"
+
+              data-role="Alum">Lucas Grativol</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-yuqing-hu"
+              data-avatar="./assets/img/people/yuqing-hu.jpg"
+              data-role="Alum">Yuqing Hu</span>
+
+            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-karl-la-grassa"
+
+              data-role="Alum">Karl La Grassa</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-raphael-lafargue"
+              data-avatar="./assets/img/people/raphael-lafargue.jpg"
+              data-role="Alum">Raphael Lafargue</span>
+
+            <span data-supervisors="[&quot;Giulia Lioi&quot;,&quot;Nicolas Farrugia&quot;]"
+              data-profile="person-alix-lamouroux"
+
+              data-role="Alum">Alix Lamouroux</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-carlos-lassance"
+              data-avatar="./assets/img/people/carlos-lassance.jpg"
+              data-role="Alum">Carlos Lassance</span>
+
+            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-hugo-le-blevec"
+              data-avatar="./assets/img/people/hugo-le-blevec.jpg"
+              data-role="Alum">Hugo Le Blevec</span>
+
+            <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-timotee-ly-manson"
+
+              data-role="Alum">Timotée Ly-Manson</span>
+
+            <span data-supervisors="[&quot;Nicolas Farrugia&quot;]"
+              data-profile="person-ilyass-moummad"
+              data-avatar="./assets/img/people/ilyass-moummad.jpg"
+              data-role="Alum">Ilyass Moummad</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Mathieu Léonardon&quot;]"
+              data-profile="person-hugo-tessier"
+              data-avatar="./assets/img/people/hugo-tessier.jpg"
+              data-role="Alum">Hugo Tessier</span>
+
+            <span data-supervisors="[&quot;Vincent Gripon&quot;]"
+              data-profile="person-jean-charles-vialatte"
+
               data-role="Alum">Jean-Charles Vialatte</span>
-          
+
         </template>
       </div>
     </section>
@@ -2673,23 +2770,24 @@ body {
           <h2>People</h2>
         </div>
         <div class="section-content">
-          
+
           <div class="people-list" id="home-people-list">
-            
-            
-            
-            
-            <div class="person-card"
+
+
+
+
+            <div class="person-card" id="person-nicolas-farrugia" tabindex="-1"
               data-member-group="permanent">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/nicolas-farrugia.jpg" alt="Nicolas Farrugia"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Nicolas Farrugia</span>
                   <div class="person-actions">
-                    
+
                     <a class="person-icon-link" href="https://nicofarr.github.io" target="_blank" rel="noopener noreferrer"
                       title="Website of Nicolas Farrugia"
                       aria-label="Personal website of Nicolas Farrugia">
@@ -2699,8 +2797,8 @@ body {
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                       </svg>
                     </a>
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=IO4nLK4AAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Nicolas Farrugia"
                       aria-label="Google Scholar profile for Nicolas Farrugia">
@@ -2710,7 +2808,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Nicolas%20Farrugia"
                       title="Publications by Nicolas Farrugia"
                       aria-label="Publications by Nicolas Farrugia">
@@ -2725,24 +2823,25 @@ body {
                     </a>
                   </div>
                 </div>
-                
+
                 <small>Full professor · HDR</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-vincent-gripon" tabindex="-1"
               data-member-group="permanent">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/vincent-gripon.jpg" alt="Vincent Gripon"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Vincent Gripon</span>
                   <div class="person-actions">
-                    
+
                     <a class="person-icon-link" href="https://vincent-gripon.com" target="_blank" rel="noopener noreferrer"
                       title="Website of Vincent Gripon"
                       aria-label="Personal website of Vincent Gripon">
@@ -2752,8 +2851,8 @@ body {
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                       </svg>
                     </a>
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=n3IKEqgAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Vincent Gripon"
                       aria-label="Google Scholar profile for Vincent Gripon">
@@ -2763,7 +2862,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Vincent%20Gripon"
                       title="Publications by Vincent Gripon"
                       aria-label="Publications by Vincent Gripon">
@@ -2778,25 +2877,26 @@ body {
                     </a>
                   </div>
                 </div>
-                
+
                 <small>Full professor · HDR · Team lead</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-giulia-lioi" tabindex="-1"
               data-member-group="permanent">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/giulia-lioi.jpg" alt="Giulia Lioi"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Giulia Lioi</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=mx2AqLYAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Giulia Lioi"
                       aria-label="Google Scholar profile for Giulia Lioi">
@@ -2806,7 +2906,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Giulia%20Lioi"
                       title="Publications by Giulia Lioi"
                       aria-label="Publications by Giulia Lioi">
@@ -2821,24 +2921,25 @@ body {
                     </a>
                   </div>
                 </div>
-                
+
                 <small>Associate professor</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-mathieu-leonardon" tabindex="-1"
               data-member-group="permanent">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/mathieu-leonardon.jpg" alt="Mathieu Léonardon"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Mathieu Léonardon</span>
                   <div class="person-actions">
-                    
+
                     <a class="person-icon-link" href="https://www.mathieuleonardon.com" target="_blank" rel="noopener noreferrer"
                       title="Website of Mathieu Léonardon"
                       aria-label="Personal website of Mathieu Léonardon">
@@ -2848,8 +2949,8 @@ body {
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                       </svg>
                     </a>
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=ZqWCKuwAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Mathieu Léonardon"
                       aria-label="Google Scholar profile for Mathieu Léonardon">
@@ -2859,7 +2960,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Mathieu%20L%C3%A9onardon"
                       title="Publications by Mathieu Léonardon"
                       aria-label="Publications by Mathieu Léonardon">
@@ -2874,24 +2975,25 @@ body {
                     </a>
                   </div>
                 </div>
-                
+
                 <small>Associate professor · HDR</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-axel-marmoret" tabindex="-1"
               data-member-group="permanent">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/axel-marmoret.jpg" alt="Axel Marmoret"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Axel Marmoret</span>
                   <div class="person-actions">
-                    
+
                     <a class="person-icon-link" href="https://ax-le.github.io" target="_blank" rel="noopener noreferrer"
                       title="Website of Axel Marmoret"
                       aria-label="Personal website of Axel Marmoret">
@@ -2901,8 +3003,8 @@ body {
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                       </svg>
                     </a>
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=2PRDe3oAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Axel Marmoret"
                       aria-label="Google Scholar profile for Axel Marmoret">
@@ -2912,7 +3014,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Axel%20Marmoret"
                       title="Publications by Axel Marmoret"
                       aria-label="Publications by Axel Marmoret">
@@ -2927,24 +3029,25 @@ body {
                     </a>
                   </div>
                 </div>
-                
+
                 <small>Associate professor</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-bastien-pasdeloup" tabindex="-1"
               data-member-group="permanent">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/bastien-pasdeloup.jpg" alt="Bastien Pasdeloup"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Bastien Pasdeloup</span>
                   <div class="person-actions">
-                    
+
                     <a class="person-icon-link" href="https://bastienpasdeloup.github.io" target="_blank" rel="noopener noreferrer"
                       title="Website of Bastien Pasdeloup"
                       aria-label="Personal website of Bastien Pasdeloup">
@@ -2954,8 +3057,8 @@ body {
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                       </svg>
                     </a>
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=dKOgoG4AAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Bastien Pasdeloup"
                       aria-label="Google Scholar profile for Bastien Pasdeloup">
@@ -2965,7 +3068,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Bastien%20Pasdeloup"
                       title="Publications by Bastien Pasdeloup"
                       aria-label="Publications by Bastien Pasdeloup">
@@ -2980,27 +3083,28 @@ body {
                     </a>
                   </div>
                 </div>
-                
+
                 <small>Associate professor · HDR</small>
-                
+
               </div>
             </div>
-            
-            
-            
-            
-            
-            <div class="person-card"
+
+
+
+
+
+            <div class="person-card" id="person-venkatesh-subramani" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/venkatesh-subramani.jpg" alt="Venkatesh Subramani"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Venkatesh Subramani</span>
                   <div class="person-actions">
-                    
+
                     <a class="person-icon-link" href="https://venkateshness.github.io" target="_blank" rel="noopener noreferrer"
                       title="Website of Venkatesh Subramani"
                       aria-label="Personal website of Venkatesh Subramani">
@@ -3010,8 +3114,8 @@ body {
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                       </svg>
                     </a>
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=4aZ_rOIAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Venkatesh Subramani"
                       aria-label="Google Scholar profile for Venkatesh Subramani">
@@ -3021,7 +3125,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Venkatesh%20Subramani"
                       title="Publications by Venkatesh Subramani"
                       aria-label="Publications by Venkatesh Subramani">
@@ -3036,31 +3140,32 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>Postdoctoral researcher</small>
-                
+
               </div>
             </div>
-            
-            
-            
-            
-            
-            <div class="person-card"
+
+
+
+
+
+            <div class="person-card" id="person-ismail-amessegher" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/ismail-amessegher.jpg" alt="Ismail Amessegher"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Ismail Amessegher</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Ismail%20Amessegher"
                       title="Publications by Ismail Amessegher"
                       aria-label="Publications by Ismail Amessegher">
@@ -3075,28 +3180,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-reda-bensaid" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/reda-bensaid.png" alt="Réda Bensaid"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Réda Bensaid</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=InQw64sAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Réda Bensaid"
                       aria-label="Google Scholar profile for Réda Bensaid">
@@ -3106,7 +3212,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#R%C3%A9da%20Bensaid"
                       title="Publications by Réda Bensaid"
                       aria-label="Publications by Réda Bensaid">
@@ -3121,28 +3227,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-lucas-benoit" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/lucas-benoit.jpg" alt="Lucas Benoit"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Lucas Benoit</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=WvgNCFEAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Lucas Benoit"
                       aria-label="Google Scholar profile for Lucas Benoit">
@@ -3152,7 +3259,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Lucas%20Benoit"
                       title="Publications by Lucas Benoit"
                       aria-label="Publications by Lucas Benoit">
@@ -3167,28 +3274,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-philippe-forest" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/philippe-forest.jpg" alt="Philippe Forest"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Philippe Forest</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Philippe%20Forest"
                       title="Publications by Philippe Forest"
                       aria-label="Publications by Philippe Forest">
@@ -3203,28 +3311,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-baptiste-hilaire" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/baptiste-hilaire.jpg" alt="Baptiste Hilaire"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Baptiste Hilaire</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=FI9X9R4AAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Baptiste Hilaire"
                       aria-label="Google Scholar profile for Baptiste Hilaire">
@@ -3234,7 +3343,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Baptiste%20Hilaire"
                       title="Publications by Baptiste Hilaire"
                       aria-label="Publications by Baptiste Hilaire">
@@ -3249,28 +3358,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-kaiteng-jiang" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/kaiteng-jiang.jpg" alt="Kaiteng Jiang"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Kaiteng Jiang</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Kaiteng%20Jiang"
                       title="Publications by Kaiteng Jiang"
                       aria-label="Publications by Kaiteng Jiang">
@@ -3285,28 +3395,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-tevchhorpoan-khieu" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/tevchhorpoan-khieu.jpeg" alt="Tévchhorpoan Khieu"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Tévchhorpoan Khieu</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#T%C3%A9vchhorpoan%20Khieu"
                       title="Publications by Tévchhorpoan Khieu"
                       aria-label="Publications by Tévchhorpoan Khieu">
@@ -3321,28 +3432,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-lucie-jean-labadye" tabindex="-1"
               data-member-group="researchers">
-              
-              <img class="person-avatar" src="https://brain.bzh/assets/img/people/lucie-jean-labadye.svg" alt="Lucie Jean-Labadye"
+
+
+              <img class="person-avatar" src="./assets/img/people/lucie-jean-labadye.webp" alt="Lucie Jean-Labadye"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Lucie Jean-Labadye</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Lucie%20Jean-Labadye"
                       title="Publications by Lucie Jean-Labadye"
                       aria-label="Publications by Lucie Jean-Labadye">
@@ -3357,28 +3469,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-elise-lagarde" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/elise-lagarde.jpeg" alt="Elise Lagarde"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Elise Lagarde</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Elise%20Lagarde"
                       title="Publications by Elise Lagarde"
                       aria-label="Publications by Elise Lagarde">
@@ -3393,28 +3506,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-jonathan-lys" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/jonathan-lys.jpg" alt="Jonathan Lys"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Jonathan Lys</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=heUq7WEAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Jonathan Lys"
                       aria-label="Google Scholar profile for Jonathan Lys">
@@ -3424,7 +3538,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Jonathan%20Lys"
                       title="Publications by Jonathan Lys"
                       aria-label="Publications by Jonathan Lys">
@@ -3439,28 +3553,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-jeremy-morlier" tabindex="-1"
               data-member-group="researchers">
-              
-              <img class="person-avatar" src="https://brain.bzh/assets/img/people/jeremy-morlier.svg" alt="Jérémy Morlier"
+
+
+              <img class="person-avatar" src="./assets/img/people/jeremy-morlier.png" alt="Jérémy Morlier"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Jérémy Morlier</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=oWRu5csAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Jérémy Morlier"
                       aria-label="Google Scholar profile for Jérémy Morlier">
@@ -3470,7 +3585,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#J%C3%A9r%C3%A9my%20Morlier"
                       title="Publications by Jérémy Morlier"
                       aria-label="Publications by Jérémy Morlier">
@@ -3485,28 +3600,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-joshua-rivera" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/joshua-rivera.jpg" alt="Joshua Rivera"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Joshua Rivera</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://scholar.google.com/citations?user=Ta024bgAAAAJ" target="_blank" rel="noopener noreferrer"
                       title="Google Scholar — Joshua Rivera"
                       aria-label="Google Scholar profile for Joshua Rivera">
@@ -3516,7 +3632,7 @@ body {
                         <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
                       </svg>
                     </a>
-                    
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Joshua%20Rivera"
                       title="Publications by Joshua Rivera"
                       aria-label="Publications by Joshua Rivera">
@@ -3531,28 +3647,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-nolan-sisouphanthong" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/nolan-sisouphanthong.jpeg" alt="Nolan Sisouphanthong"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Nolan Sisouphanthong</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Nolan%20Sisouphanthong"
                       title="Publications by Nolan Sisouphanthong"
                       aria-label="Publications by Nolan Sisouphanthong">
@@ -3567,28 +3684,29 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
-            <div class="person-card"
+
+
+            <div class="person-card" id="person-alexandre-thouvenot" tabindex="-1"
               data-member-group="researchers">
-              
+
+
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/alexandre-thouvenot.svg" alt="Alexandre Thouvenot"
                 width="48" height="48" loading="lazy">
-              
+
               <div class="person-info">
                 <div class="person-name-row">
                   <span class="person-name">Alexandre Thouvenot</span>
                   <div class="person-actions">
-                    
-                    
+
+
                     <a class="person-icon-link" href="https://brain.bzh/publications/#Alexandre%20Thouvenot"
                       title="Publications by Alexandre Thouvenot"
                       aria-label="Publications by Alexandre Thouvenot">
@@ -3603,240 +3721,306 @@ body {
                     </a>
                   </div>
                 </div>
-                
-                
-                
-                
+
+
+
+
                 <small>PhD student</small>
-                
+
               </div>
             </div>
-            
-            
+
+
           </div>
           <h3 class="alumni-title">Alumni</h3>
           <ul class="alumni-list">
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Aymane Abdali <small>PhD 2025</small></span>
+
+            <li class="alumni-item" id="person-aymane-abdali" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Aymane Abdali <small>PhD 2025</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/aymane-abdali-0a84a714a/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Aymane Abdali" aria-label="LinkedIn profile of Aymane Abdali"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=QsG2A04AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Aymane Abdali" aria-label="Google Scholar profile for Aymane Abdali"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Aymane%20Abdali" title="Publications by Aymane Abdali" aria-label="Publications by Aymane Abdali"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Ala Aboudib <small>PhD 2016</small></span>
+
+            <li class="alumni-item" id="person-ala-aboudib" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/ala-aboudib.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Ala Aboudib <small>PhD 2016</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/ala-aboudib/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Ala Aboudib" aria-label="LinkedIn profile of Ala Aboudib"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.fr/citations?user=bUzrnk4AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Ala Aboudib" aria-label="Google Scholar profile for Ala Aboudib"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
-                
+
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Raphael Baena <small>PhD 2023</small></span>
+
+            <li class="alumni-item" id="person-raphael-baena" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/raphael-baena.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Raphael Baena <small>PhD 2023</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/raphael-baena/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Raphael Baena" aria-label="LinkedIn profile of Raphael Baena"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=8MU98WQAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Raphael Baena" aria-label="Google Scholar profile for Raphael Baena"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Raphael%20Baena" title="Publications by Raphael Baena" aria-label="Publications by Raphael Baena"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Yassir Bendou <small>PhD 2024</small></span>
+
+            <li class="alumni-item" id="person-yassir-bendou" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/yassir-bendou.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Yassir Bendou <small>PhD 2024</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/yassir-bendou/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Yassir Bendou" aria-label="LinkedIn profile of Yassir Bendou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=Hfzg6rcAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Yassir Bendou" aria-label="Google Scholar profile for Yassir Bendou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Yassir%20Bendou" title="Publications by Yassir Bendou" aria-label="Publications by Yassir Bendou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Bartosz Boguslawski</span>
+
+            <li class="alumni-item" id="person-bartosz-boguslawski" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Bartosz Boguslawski</span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/bartoszboguslawski/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Bartosz Boguslawski" aria-label="LinkedIn profile of Bartosz Boguslawski"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
-                
+
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Bartosz%20Boguslawski" title="Publications by Bartosz Boguslawski" aria-label="Publications by Bartosz Boguslawski"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Myriam Bontonou <small>PhD 2021</small></span>
+
+            <li class="alumni-item" id="person-myriam-bontonou" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/myriam-bontonou.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Myriam Bontonou <small>PhD 2021</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/myriam-bontonou-187159165/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Myriam Bontonou" aria-label="LinkedIn profile of Myriam Bontonou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=2fL-XtoAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Myriam Bontonou" aria-label="Google Scholar profile for Myriam Bontonou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Myriam%20Bontonou" title="Publications by Myriam Bontonou" aria-label="Publications by Myriam Bontonou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Ghouthi Boukli Hacene <small>PhD 2019</small></span>
+
+            <li class="alumni-item" id="person-ghouthi-boukli-hacene" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/ghouthi-boukli-hacene.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Ghouthi Boukli Hacene <small>PhD 2019</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/ghouthi-boukli-hacene-ba566a6a" target="_blank" rel="noopener noreferrer" title="LinkedIn of Ghouthi Boukli Hacene" aria-label="LinkedIn profile of Ghouthi Boukli Hacene"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=FwjpGsgAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Ghouthi Boukli Hacene" aria-label="Google Scholar profile for Ghouthi Boukli Hacene"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Ghouthi%20Boukli%20Hacene" title="Publications by Ghouthi Boukli Hacene" aria-label="Publications by Ghouthi Boukli Hacene"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Robin Danilo <small>PhD 2018</small></span>
+
+            <li class="alumni-item" id="person-robin-danilo" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Robin Danilo <small>PhD 2018</small></span>
+              </span>
               <span class="person-actions">
-                
-                
-                
-                
+
+
+
+
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Yassine El Ouahidi <small>PhD 2025</small></span>
+
+            <li class="alumni-item" id="person-yassine-el-ouahidi" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/yassine-el-ouahidi.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Yassine El Ouahidi <small>PhD 2025</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/elouahidi-y/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Yassine El Ouahidi" aria-label="LinkedIn profile of Yassine El Ouahidi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=BGZsbNgAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Yassine El Ouahidi" aria-label="Google Scholar profile for Yassine El Ouahidi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Yassine%20El%20Ouahidi" title="Publications by Yassine El Ouahidi" aria-label="Publications by Yassine El Ouahidi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Maëlle Freteault <small>PhD 2025</small></span>
+
+            <li class="alumni-item" id="person-maelle-freteault" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/maelle-freteault.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Maëlle Freteault <small>PhD 2025</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/maelle-freteault-49336b61/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Maëlle Freteault" aria-label="LinkedIn profile of Maëlle Freteault"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
-                
-                
+
+
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Lucas Grativol <small>PhD 2024</small></span>
+
+            <li class="alumni-item" id="person-lucas-grativol" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Lucas Grativol <small>PhD 2024</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/lucas-grativol-ribeiro/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Lucas Grativol" aria-label="LinkedIn profile of Lucas Grativol"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=Pf65x3EAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Lucas Grativol" aria-label="Google Scholar profile for Lucas Grativol"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Lucas%20Grativol" title="Publications by Lucas Grativol" aria-label="Publications by Lucas Grativol"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Yuqing Hu <small>PhD 2022</small></span>
+
+            <li class="alumni-item" id="person-yuqing-hu" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/yuqing-hu.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Yuqing Hu <small>PhD 2022</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/yuqing-hu/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Yuqing Hu" aria-label="LinkedIn profile of Yuqing Hu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=3iJVyFMAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Yuqing Hu" aria-label="Google Scholar profile for Yuqing Hu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Yuqing%20Hu" title="Publications by Yuqing Hu" aria-label="Publications by Yuqing Hu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Karl La Grassa <small>PhD 2026</small></span>
+
+            <li class="alumni-item" id="person-karl-la-grassa" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Karl La Grassa <small>PhD 2026</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/klagrassa/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Karl La Grassa" aria-label="LinkedIn profile of Karl La Grassa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
-                
+
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Karl%20La%20Grassa" title="Publications by Karl La Grassa" aria-label="Publications by Karl La Grassa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Raphael Lafargue <small>PhD 2024</small></span>
+
+            <li class="alumni-item" id="person-raphael-lafargue" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/raphael-lafargue.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Raphael Lafargue <small>PhD 2024</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/rapha%C3%ABl-lafargue-0a33431b9/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Raphael Lafargue" aria-label="LinkedIn profile of Raphael Lafargue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=SbgHbt8AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Raphael Lafargue" aria-label="Google Scholar profile for Raphael Lafargue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Raphael%20Lafargue" title="Publications by Raphael Lafargue" aria-label="Publications by Raphael Lafargue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Alix Lamouroux <small>PhD 2025</small></span>
+
+            <li class="alumni-item" id="person-alix-lamouroux" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Alix Lamouroux <small>PhD 2025</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/alix-lamouroux/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Alix Lamouroux" aria-label="LinkedIn profile of Alix Lamouroux"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=EowoUcYAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Alix Lamouroux" aria-label="Google Scholar profile for Alix Lamouroux"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Alix%20Lamouroux" title="Publications by Alix Lamouroux" aria-label="Publications by Alix Lamouroux"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Benoit Larras</span>
+
+            <li class="alumni-item" id="person-benoit-larras" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/benoit-larras.png" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Benoit Larras</span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/benoit-larras-12ba09b2/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Benoit Larras" aria-label="LinkedIn profile of Benoit Larras"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.fr/citations?user=3d-q-rwAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Benoit Larras" aria-label="Google Scholar profile for Benoit Larras"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
-                
+
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Carlos Lassance <small>PhD 2020</small></span>
+
+            <li class="alumni-item" id="person-carlos-lassance" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/carlos-lassance.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Carlos Lassance <small>PhD 2020</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/carlos-lassance-596b225a/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Carlos Lassance" aria-label="LinkedIn profile of Carlos Lassance"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.fr/citations?user=UnUYWp0AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Carlos Lassance" aria-label="Google Scholar profile for Carlos Lassance"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Carlos%20Lassance" title="Publications by Carlos Lassance" aria-label="Publications by Carlos Lassance"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Hugo Le Blevec <small>PhD 2024</small></span>
+
+            <li class="alumni-item" id="person-hugo-le-blevec" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/hugo-le-blevec.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Hugo Le Blevec <small>PhD 2024</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/hugo-le-blevec/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Hugo Le Blevec" aria-label="LinkedIn profile of Hugo Le Blevec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=GJwQip0AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Hugo Le Blevec" aria-label="Google Scholar profile for Hugo Le Blevec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Hugo%20Le%20Blevec" title="Publications by Hugo Le Blevec" aria-label="Publications by Hugo Le Blevec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Timotée Ly-Manson <small>PhD 2026</small></span>
+
+            <li class="alumni-item" id="person-timotee-ly-manson" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Timotée Ly-Manson <small>PhD 2026</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/timot%C3%A9e-ly-manson-3a3267155/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Timotée Ly-Manson" aria-label="LinkedIn profile of Timotée Ly-Manson"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
-                
+
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Timot%C3%A9e%20Ly-Manson" title="Publications by Timotée Ly-Manson" aria-label="Publications by Timotée Ly-Manson"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Ilyass Moummad <small>PhD 2024</small></span>
+
+            <li class="alumni-item" id="person-ilyass-moummad" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/ilyass-moummad.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Ilyass Moummad <small>PhD 2024</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/ilyass-moummad/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Ilyass Moummad" aria-label="LinkedIn profile of Ilyass Moummad"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=2hA2XZcAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Ilyass Moummad" aria-label="Google Scholar profile for Ilyass Moummad"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Ilyass%20Moummad" title="Publications by Ilyass Moummad" aria-label="Publications by Ilyass Moummad"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Hugo Tessier <small>PhD 2023</small></span>
+
+            <li class="alumni-item" id="person-hugo-tessier" tabindex="-1">
+              <span class="alumni-identity">
+                <img class="person-avatar" src="./assets/img/people/hugo-tessier.jpg" alt="" width="28" height="28" loading="lazy">
+                <span class="alumni-name">Hugo Tessier <small>PhD 2023</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/hugo-tessier-602aab200/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Hugo Tessier" aria-label="LinkedIn profile of Hugo Tessier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=RiBJSEQAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Hugo Tessier" aria-label="Google Scholar profile for Hugo Tessier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Hugo%20Tessier" title="Publications by Hugo Tessier" aria-label="Publications by Hugo Tessier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
-            <li class="alumni-item">
-              <span class="alumni-name">Jean-Charles Vialatte <small>PhD 2018</small></span>
+
+            <li class="alumni-item" id="person-jean-charles-vialatte" tabindex="-1">
+              <span class="alumni-identity">
+
+                <span class="alumni-name">Jean-Charles Vialatte <small>PhD 2018</small></span>
+              </span>
               <span class="person-actions">
-                
+
                 <a class="person-icon-link" href="https://www.linkedin.com/in/jean-charles-vialatte-5719aa94/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Jean-Charles Vialatte" aria-label="LinkedIn profile of Jean-Charles Vialatte"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
                 <a class="person-icon-link" href="https://scholar.google.com/citations?user=D_pgupUAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Jean-Charles Vialatte" aria-label="Google Scholar profile for Jean-Charles Vialatte"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
                 <a class="person-icon-link" href="https://brain.bzh/publications/#Jean-Charles%20Vialatte" title="Publications by Jean-Charles Vialatte" aria-label="Publications by Jean-Charles Vialatte"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
               </span>
             </li>
-            
+
           </ul>
         </div>
       </div>
@@ -3876,7 +4060,7 @@ body {
       </div>
     </section>
   </main>
-    <footer class="wrap footer"><a class="wordmark" href="https://brain.bzh/"><img class="brain-logo"
+    <footer class="wrap footer"><a class="wordmark" href="/"><img class="brain-logo"
         src="https://brain.bzh/assets/img/brain-logo.svg" alt=""><span>BRAIN<span
           class="wordmark-dot">.</span></span></a>
     <p>BRoader Artificial INtelligence<br>IMT Atlantique · Lab-STICC · Brest, France</p><a href="#top">Back to top ↑</a>
@@ -3931,9 +4115,11 @@ body {
   if (svg) {
     const pulseGroup = svg.querySelector('.network-pulses');
     const supervisionLinks = svg.querySelector('.supervision-links');
-    const supervisionCaption = svg.querySelector('.supervision-caption');
-    const supervisionName = supervisionCaption.querySelector('.supervision-name');
-    const supervisionRole = supervisionCaption.querySelector('.supervision-role');
+    const supervisionReveal = svg.querySelector('.supervision-reveal');
+    const supervisionPhoto = supervisionReveal.querySelector('.supervision-photo');
+    const supervisionCaption = supervisionReveal.querySelector('.supervision-caption');
+    const supervisionName = supervisionReveal.querySelector('.supervision-name');
+    const supervisionRole = supervisionReveal.querySelector('.supervision-role');
     const supervisionAnnouncement = document.querySelector('.supervision-announcement');
     const svgNamespace = 'http://www.w3.org/2000/svg';
 
@@ -3963,9 +4149,11 @@ body {
       .map((element) => ({
         name: element.textContent,
         role: element.dataset.role,
+        avatar: element.dataset.avatar,
+        profile: document.getElementById(element.dataset.profile),
         supervisors: JSON.parse(element.dataset.supervisors).map((name) => nodesByName.get(name)).filter(Boolean),
       }))
-      .filter((person) => person.supervisors.length > 0);
+      .filter((person) => person.profile && person.supervisors.length > 0);
     const edges = [...svg.querySelectorAll('.network-edges line')].map((element) => ({
       element,
       from: Number(element.dataset.from),
@@ -3999,11 +4187,13 @@ body {
     let isVisible = true;
     let lastCandidate = -1;
     let revealedLinks = [];
+    let highlightedProfile;
+    let highlightTimeout;
 
     function updateDiscovery(node) {
       revealedLinks = [];
       supervisionLinks.replaceChildren();
-      supervisionCaption.setAttribute('visibility', 'hidden');
+      supervisionReveal.setAttribute('visibility', 'hidden');
       supervisionAnnouncement.textContent = '';
       if (!node?.discovery || !candidates.length) return;
 
@@ -4020,6 +4210,12 @@ body {
       });
       supervisionName.textContent = person.name;
       supervisionRole.textContent = `${person.role} · BRAIN supervision`;
+      if (person.avatar) {
+        supervisionPhoto.setAttribute('href', person.avatar);
+      } else {
+        supervisionPhoto.removeAttribute('href');
+      }
+      supervisionCaption.setAttribute('transform', person.avatar ? 'translate(0 11)' : '');
       const supervisorNames = person.supervisors.map((supervisor) => supervisor.name).join(', ');
       supervisionAnnouncement.textContent = `${person.name}, ${person.role}. BRAIN supervision: ${supervisorNames}.`;
     }
@@ -4084,8 +4280,8 @@ body {
       revealedLinks.forEach(({ element, from, to }) => positionLine(element, from, to));
       if (revealedLinks.length) {
         const node = nodes[active];
-        supervisionCaption.setAttribute('transform', `translate(${node.px.toFixed(2)} ${node.py.toFixed(2)})`);
-        supervisionCaption.setAttribute('visibility', 'visible');
+        supervisionReveal.setAttribute('transform', `translate(${node.px.toFixed(2)} ${node.py.toFixed(2)})`);
+        supervisionReveal.setAttribute('visibility', 'visible');
       }
 
       // Animate signal pulses along edges
@@ -4204,8 +4400,26 @@ body {
       }
     }
 
+    function showDiscoveredProfile(profile) {
+      clearTimeout(highlightTimeout);
+      highlightedProfile?.classList.remove('is-discovery-target');
+      highlightedProfile = profile;
+      profile.classList.add('is-discovery-target');
+      setActive(-1);
+      profile.focus({ preventScroll: true });
+      profile.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
+      highlightTimeout = setTimeout(() => {
+        profile.classList.remove('is-discovery-target');
+        highlightedProfile = null;
+      }, 2400);
+    }
+
     function activate(node, index, fromKeyboard) {
-      if (memberLinks(node).length) {
+      if (node.discovery) {
+        setActive(index);
+        const person = candidates[lastCandidate];
+        if (person) showDiscoveredProfile(person.profile);
+      } else if (memberLinks(node).length) {
         setActive(index);
         openMenu(node, fromKeyboard);
       } else if (node.href) {
