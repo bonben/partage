@@ -1062,6 +1062,21 @@ h2 em {
   transition: transform .25s ease, border-color .25s ease;
 }
 
+.person-avatar-crop {
+  position: relative;
+  overflow: hidden;
+}
+
+.person-avatar-crop img {
+  position: absolute;
+  /* Frame the central 112 × 112 area of the 200 × 145 source. */
+  width: 178.57%;
+  max-width: none;
+  height: auto;
+  left: -32.14%;
+  top: -13.39%;
+}
+
 .person-card:hover .person-avatar {
   transform: scale(1.06);
   border-color: #087e96;
@@ -1355,10 +1370,6 @@ h2 em {
   pointer-events: none;
 }
 
-.supervision-reveal {
-  pointer-events: none;
-}
-
 .supervision-caption {
   fill: var(--ink);
   stroke: var(--paper);
@@ -1367,6 +1378,7 @@ h2 em {
   paint-order: stroke;
   font-size: 15px;
   font-weight: 700;
+  pointer-events: none;
 }
 
 .supervision-role {
@@ -2165,17 +2177,6 @@ body {
   font-weight: 600;
 }
 
-.alumni-identity {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.alumni-identity .person-avatar {
-  width: 28px;
-  height: 28px;
-}
-
 .person-card.is-discovery-target,
 .alumni-item.is-discovery-target {
   outline: 2px solid var(--accent);
@@ -2457,14 +2458,10 @@ body {
               </g>
             </g>
           </g>
-          <g class="supervision-reveal" aria-hidden="true" visibility="hidden">
-            <image class="supervision-photo" x="-20" y="-20" width="40" height="40"
-              preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-node-outer)" />
-            <text class="supervision-caption" text-anchor="middle">
-              <tspan class="supervision-name" x="0" y="19"></tspan>
-              <tspan class="supervision-role" x="0" y="32"></tspan>
-            </text>
-          </g>
+          <text class="supervision-caption" text-anchor="middle" aria-hidden="true" visibility="hidden">
+            <tspan class="supervision-name" x="0" y="19"></tspan>
+            <tspan class="supervision-role" x="0" y="32"></tspan>
+          </text>
         </svg>
         <div class="supervision-announcement" role="status"></div>
 
@@ -2474,152 +2471,122 @@ body {
 
             <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
               data-profile="person-ismail-amessegher"
-              data-avatar="https://brain.bzh/assets/img/people/ismail-amessegher.jpg"
               data-role="PhD student">Ismail Amessegher</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-reda-bensaid"
-              data-avatar="https://brain.bzh/assets/img/people/reda-bensaid.png"
               data-role="PhD student">Réda Bensaid</span>
 
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Axel Marmoret&quot;,&quot;Mathieu Léonardon&quot;]"
               data-profile="person-kaiteng-jiang"
-              data-avatar="https://brain.bzh/assets/img/people/kaiteng-jiang.jpg"
               data-role="PhD student">Kaiteng Jiang</span>
 
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Axel Marmoret&quot;]"
               data-profile="person-lucie-jean-labadye"
-              data-avatar="./assets/img/people/lucie-jean-labadye.webp"
               data-role="PhD student">Lucie Jean-Labadye</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Axel Marmoret&quot;,&quot;Bastien Pasdeloup&quot;]"
               data-profile="person-jonathan-lys"
-              data-avatar="https://brain.bzh/assets/img/people/jonathan-lys.jpg"
               data-role="PhD student">Jonathan Lys</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Mathieu Léonardon&quot;]"
               data-profile="person-jeremy-morlier"
-              data-avatar="./assets/img/people/jeremy-morlier.png"
               data-role="PhD student">Jérémy Morlier</span>
 
             <span data-supervisors="[&quot;Bastien Pasdeloup&quot;]"
               data-profile="person-joshua-rivera"
-              data-avatar="https://brain.bzh/assets/img/people/joshua-rivera.jpg"
               data-role="PhD student">Joshua Rivera</span>
 
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;,&quot;Bastien Pasdeloup&quot;]"
               data-profile="person-nolan-sisouphanthong"
-              data-avatar="https://brain.bzh/assets/img/people/nolan-sisouphanthong.jpeg"
               data-role="PhD student">Nolan Sisouphanthong</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-alexandre-thouvenot"
-
               data-role="PhD student">Alexandre Thouvenot</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-aymane-abdali"
-
               data-role="Alum">Aymane Abdali</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-ala-aboudib"
-              data-avatar="./assets/img/people/ala-aboudib.jpg"
               data-role="Alum">Ala Aboudib</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-raphael-baena"
-              data-avatar="./assets/img/people/raphael-baena.jpg"
               data-role="Alum">Raphael Baena</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Bastien Pasdeloup&quot;]"
               data-profile="person-yassir-bendou"
-              data-avatar="./assets/img/people/yassir-bendou.jpg"
               data-role="Alum">Yassir Bendou</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-bartosz-boguslawski"
-
               data-role="Alum">Bartosz Boguslawski</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-myriam-bontonou"
-              data-avatar="./assets/img/people/myriam-bontonou.jpg"
               data-role="Alum">Myriam Bontonou</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-ghouthi-boukli-hacene"
-              data-avatar="./assets/img/people/ghouthi-boukli-hacene.jpg"
               data-role="Alum">Ghouthi Boukli Hacene</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-robin-danilo"
-
               data-role="Alum">Robin Danilo</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Bastien Pasdeloup&quot;]"
               data-profile="person-yassine-el-ouahidi"
-              data-avatar="./assets/img/people/yassine-el-ouahidi.jpg"
               data-role="Alum">Yassine El Ouahidi</span>
 
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;]"
               data-profile="person-maelle-freteault"
-              data-avatar="./assets/img/people/maelle-freteault.jpg"
               data-role="Alum">Maëlle Freteault</span>
 
             <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
               data-profile="person-lucas-grativol"
-
               data-role="Alum">Lucas Grativol</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-yuqing-hu"
-              data-avatar="./assets/img/people/yuqing-hu.jpg"
               data-role="Alum">Yuqing Hu</span>
 
             <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
               data-profile="person-karl-la-grassa"
-
               data-role="Alum">Karl La Grassa</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-raphael-lafargue"
-              data-avatar="./assets/img/people/raphael-lafargue.jpg"
               data-role="Alum">Raphael Lafargue</span>
 
             <span data-supervisors="[&quot;Giulia Lioi&quot;,&quot;Nicolas Farrugia&quot;]"
               data-profile="person-alix-lamouroux"
-
               data-role="Alum">Alix Lamouroux</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-carlos-lassance"
-              data-avatar="./assets/img/people/carlos-lassance.jpg"
               data-role="Alum">Carlos Lassance</span>
 
             <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
               data-profile="person-hugo-le-blevec"
-              data-avatar="./assets/img/people/hugo-le-blevec.jpg"
               data-role="Alum">Hugo Le Blevec</span>
 
             <span data-supervisors="[&quot;Mathieu Léonardon&quot;]"
               data-profile="person-timotee-ly-manson"
-
               data-role="Alum">Timotée Ly-Manson</span>
 
             <span data-supervisors="[&quot;Nicolas Farrugia&quot;]"
               data-profile="person-ilyass-moummad"
-              data-avatar="./assets/img/people/ilyass-moummad.jpg"
               data-role="Alum">Ilyass Moummad</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;,&quot;Mathieu Léonardon&quot;]"
               data-profile="person-hugo-tessier"
-              data-avatar="./assets/img/people/hugo-tessier.jpg"
               data-role="Alum">Hugo Tessier</span>
 
             <span data-supervisors="[&quot;Vincent Gripon&quot;]"
               data-profile="person-jean-charles-vialatte"
-
               data-role="Alum">Jean-Charles Vialatte</span>
 
         </template>
@@ -2779,7 +2746,6 @@ body {
             <div class="person-card" id="person-nicolas-farrugia" tabindex="-1"
               data-member-group="permanent">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/nicolas-farrugia.jpg" alt="Nicolas Farrugia"
                 width="48" height="48" loading="lazy">
 
@@ -2832,7 +2798,6 @@ body {
 
             <div class="person-card" id="person-vincent-gripon" tabindex="-1"
               data-member-group="permanent">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/vincent-gripon.jpg" alt="Vincent Gripon"
                 width="48" height="48" loading="lazy">
@@ -2887,7 +2852,6 @@ body {
             <div class="person-card" id="person-giulia-lioi" tabindex="-1"
               data-member-group="permanent">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/giulia-lioi.jpg" alt="Giulia Lioi"
                 width="48" height="48" loading="lazy">
 
@@ -2930,7 +2894,6 @@ body {
 
             <div class="person-card" id="person-mathieu-leonardon" tabindex="-1"
               data-member-group="permanent">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/mathieu-leonardon.jpg" alt="Mathieu Léonardon"
                 width="48" height="48" loading="lazy">
@@ -2985,7 +2948,6 @@ body {
             <div class="person-card" id="person-axel-marmoret" tabindex="-1"
               data-member-group="permanent">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/axel-marmoret.jpg" alt="Axel Marmoret"
                 width="48" height="48" loading="lazy">
 
@@ -3038,7 +3000,6 @@ body {
 
             <div class="person-card" id="person-bastien-pasdeloup" tabindex="-1"
               data-member-group="permanent">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/bastien-pasdeloup.jpg" alt="Bastien Pasdeloup"
                 width="48" height="48" loading="lazy">
@@ -3095,7 +3056,6 @@ body {
 
             <div class="person-card" id="person-venkatesh-subramani" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/venkatesh-subramani.jpg" alt="Venkatesh Subramani"
                 width="48" height="48" loading="lazy">
@@ -3156,7 +3116,6 @@ body {
             <div class="person-card" id="person-ismail-amessegher" tabindex="-1"
               data-member-group="researchers">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/ismail-amessegher.jpg" alt="Ismail Amessegher"
                 width="48" height="48" loading="lazy">
 
@@ -3192,7 +3151,6 @@ body {
 
             <div class="person-card" id="person-reda-bensaid" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/reda-bensaid.png" alt="Réda Bensaid"
                 width="48" height="48" loading="lazy">
@@ -3240,7 +3198,6 @@ body {
             <div class="person-card" id="person-lucas-benoit" tabindex="-1"
               data-member-group="researchers">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/lucas-benoit.jpg" alt="Lucas Benoit"
                 width="48" height="48" loading="lazy">
 
@@ -3287,7 +3244,6 @@ body {
             <div class="person-card" id="person-philippe-forest" tabindex="-1"
               data-member-group="researchers">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/philippe-forest.jpg" alt="Philippe Forest"
                 width="48" height="48" loading="lazy">
 
@@ -3323,7 +3279,6 @@ body {
 
             <div class="person-card" id="person-baptiste-hilaire" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/baptiste-hilaire.jpg" alt="Baptiste Hilaire"
                 width="48" height="48" loading="lazy">
@@ -3371,7 +3326,6 @@ body {
             <div class="person-card" id="person-kaiteng-jiang" tabindex="-1"
               data-member-group="researchers">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/kaiteng-jiang.jpg" alt="Kaiteng Jiang"
                 width="48" height="48" loading="lazy">
 
@@ -3407,7 +3361,6 @@ body {
 
             <div class="person-card" id="person-tevchhorpoan-khieu" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/tevchhorpoan-khieu.jpeg" alt="Tévchhorpoan Khieu"
                 width="48" height="48" loading="lazy">
@@ -3445,8 +3398,7 @@ body {
             <div class="person-card" id="person-lucie-jean-labadye" tabindex="-1"
               data-member-group="researchers">
 
-
-              <img class="person-avatar" src="./assets/img/people/lucie-jean-labadye.webp" alt="Lucie Jean-Labadye"
+              <img class="person-avatar" src="https://brain.bzh/assets/img/people/lucie-jean-labadye.svg" alt="Lucie Jean-Labadye"
                 width="48" height="48" loading="lazy">
 
               <div class="person-info">
@@ -3481,7 +3433,6 @@ body {
 
             <div class="person-card" id="person-elise-lagarde" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/elise-lagarde.jpeg" alt="Elise Lagarde"
                 width="48" height="48" loading="lazy">
@@ -3518,7 +3469,6 @@ body {
 
             <div class="person-card" id="person-jonathan-lys" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/jonathan-lys.jpg" alt="Jonathan Lys"
                 width="48" height="48" loading="lazy">
@@ -3566,9 +3516,10 @@ body {
             <div class="person-card" id="person-jeremy-morlier" tabindex="-1"
               data-member-group="researchers">
 
-
-              <img class="person-avatar" src="./assets/img/people/jeremy-morlier.png" alt="Jérémy Morlier"
-                width="48" height="48" loading="lazy">
+              <span class="person-avatar person-avatar-crop">
+                <img src="./assets/img/people/jeremy-morlier.png" alt="Jérémy Morlier"
+                  width="200" height="145" loading="lazy">
+              </span>
 
               <div class="person-info">
                 <div class="person-name-row">
@@ -3612,7 +3563,6 @@ body {
 
             <div class="person-card" id="person-joshua-rivera" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/joshua-rivera.jpg" alt="Joshua Rivera"
                 width="48" height="48" loading="lazy">
@@ -3660,7 +3610,6 @@ body {
             <div class="person-card" id="person-nolan-sisouphanthong" tabindex="-1"
               data-member-group="researchers">
 
-
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/nolan-sisouphanthong.jpeg" alt="Nolan Sisouphanthong"
                 width="48" height="48" loading="lazy">
 
@@ -3696,7 +3645,6 @@ body {
 
             <div class="person-card" id="person-alexandre-thouvenot" tabindex="-1"
               data-member-group="researchers">
-
 
               <img class="person-avatar" src="https://brain.bzh/assets/img/people/alexandre-thouvenot.svg" alt="Alexandre Thouvenot"
                 width="48" height="48" loading="lazy">
@@ -3736,10 +3684,7 @@ body {
           <ul class="alumni-list">
 
             <li class="alumni-item" id="person-aymane-abdali" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Aymane Abdali <small>PhD 2025</small></span>
-              </span>
+              <span class="alumni-name">Aymane Abdali <small>PhD 2025</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/aymane-abdali-0a84a714a/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Aymane Abdali" aria-label="LinkedIn profile of Aymane Abdali"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3749,10 +3694,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-ala-aboudib" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/ala-aboudib.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Ala Aboudib <small>PhD 2016</small></span>
-              </span>
+              <span class="alumni-name">Ala Aboudib <small>PhD 2016</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/ala-aboudib/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Ala Aboudib" aria-label="LinkedIn profile of Ala Aboudib"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3762,10 +3704,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-raphael-baena" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/raphael-baena.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Raphael Baena <small>PhD 2023</small></span>
-              </span>
+              <span class="alumni-name">Raphael Baena <small>PhD 2023</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/raphael-baena/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Raphael Baena" aria-label="LinkedIn profile of Raphael Baena"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3775,10 +3714,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-yassir-bendou" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/yassir-bendou.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Yassir Bendou <small>PhD 2024</small></span>
-              </span>
+              <span class="alumni-name">Yassir Bendou <small>PhD 2024</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/yassir-bendou/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Yassir Bendou" aria-label="LinkedIn profile of Yassir Bendou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3788,10 +3724,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-bartosz-boguslawski" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Bartosz Boguslawski</span>
-              </span>
+              <span class="alumni-name">Bartosz Boguslawski</span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/bartoszboguslawski/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Bartosz Boguslawski" aria-label="LinkedIn profile of Bartosz Boguslawski"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3801,10 +3734,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-myriam-bontonou" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/myriam-bontonou.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Myriam Bontonou <small>PhD 2021</small></span>
-              </span>
+              <span class="alumni-name">Myriam Bontonou <small>PhD 2021</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/myriam-bontonou-187159165/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Myriam Bontonou" aria-label="LinkedIn profile of Myriam Bontonou"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3814,10 +3744,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-ghouthi-boukli-hacene" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/ghouthi-boukli-hacene.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Ghouthi Boukli Hacene <small>PhD 2019</small></span>
-              </span>
+              <span class="alumni-name">Ghouthi Boukli Hacene <small>PhD 2019</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/ghouthi-boukli-hacene-ba566a6a" target="_blank" rel="noopener noreferrer" title="LinkedIn of Ghouthi Boukli Hacene" aria-label="LinkedIn profile of Ghouthi Boukli Hacene"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3827,10 +3754,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-robin-danilo" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Robin Danilo <small>PhD 2018</small></span>
-              </span>
+              <span class="alumni-name">Robin Danilo <small>PhD 2018</small></span>
               <span class="person-actions">
 
 
@@ -3840,10 +3764,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-yassine-el-ouahidi" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/yassine-el-ouahidi.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Yassine El Ouahidi <small>PhD 2025</small></span>
-              </span>
+              <span class="alumni-name">Yassine El Ouahidi <small>PhD 2025</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/elouahidi-y/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Yassine El Ouahidi" aria-label="LinkedIn profile of Yassine El Ouahidi"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3853,10 +3774,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-maelle-freteault" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/maelle-freteault.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Maëlle Freteault <small>PhD 2025</small></span>
-              </span>
+              <span class="alumni-name">Maëlle Freteault <small>PhD 2025</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/maelle-freteault-49336b61/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Maëlle Freteault" aria-label="LinkedIn profile of Maëlle Freteault"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3866,10 +3784,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-lucas-grativol" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Lucas Grativol <small>PhD 2024</small></span>
-              </span>
+              <span class="alumni-name">Lucas Grativol <small>PhD 2024</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/lucas-grativol-ribeiro/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Lucas Grativol" aria-label="LinkedIn profile of Lucas Grativol"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3879,10 +3794,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-yuqing-hu" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/yuqing-hu.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Yuqing Hu <small>PhD 2022</small></span>
-              </span>
+              <span class="alumni-name">Yuqing Hu <small>PhD 2022</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/yuqing-hu/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Yuqing Hu" aria-label="LinkedIn profile of Yuqing Hu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3892,10 +3804,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-karl-la-grassa" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Karl La Grassa <small>PhD 2026</small></span>
-              </span>
+              <span class="alumni-name">Karl La Grassa <small>PhD 2026</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/klagrassa/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Karl La Grassa" aria-label="LinkedIn profile of Karl La Grassa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3905,10 +3814,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-raphael-lafargue" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/raphael-lafargue.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Raphael Lafargue <small>PhD 2024</small></span>
-              </span>
+              <span class="alumni-name">Raphael Lafargue <small>PhD 2024</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/rapha%C3%ABl-lafargue-0a33431b9/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Raphael Lafargue" aria-label="LinkedIn profile of Raphael Lafargue"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3918,10 +3824,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-alix-lamouroux" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Alix Lamouroux <small>PhD 2025</small></span>
-              </span>
+              <span class="alumni-name">Alix Lamouroux <small>PhD 2025</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/alix-lamouroux/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Alix Lamouroux" aria-label="LinkedIn profile of Alix Lamouroux"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3931,10 +3834,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-benoit-larras" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/benoit-larras.png" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Benoit Larras</span>
-              </span>
+              <span class="alumni-name">Benoit Larras</span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/benoit-larras-12ba09b2/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Benoit Larras" aria-label="LinkedIn profile of Benoit Larras"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3944,10 +3844,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-carlos-lassance" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/carlos-lassance.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Carlos Lassance <small>PhD 2020</small></span>
-              </span>
+              <span class="alumni-name">Carlos Lassance <small>PhD 2020</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/carlos-lassance-596b225a/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Carlos Lassance" aria-label="LinkedIn profile of Carlos Lassance"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3957,10 +3854,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-hugo-le-blevec" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/hugo-le-blevec.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Hugo Le Blevec <small>PhD 2024</small></span>
-              </span>
+              <span class="alumni-name">Hugo Le Blevec <small>PhD 2024</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/hugo-le-blevec/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Hugo Le Blevec" aria-label="LinkedIn profile of Hugo Le Blevec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3970,10 +3864,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-timotee-ly-manson" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Timotée Ly-Manson <small>PhD 2026</small></span>
-              </span>
+              <span class="alumni-name">Timotée Ly-Manson <small>PhD 2026</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/timot%C3%A9e-ly-manson-3a3267155/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Timotée Ly-Manson" aria-label="LinkedIn profile of Timotée Ly-Manson"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3983,10 +3874,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-ilyass-moummad" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/ilyass-moummad.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Ilyass Moummad <small>PhD 2024</small></span>
-              </span>
+              <span class="alumni-name">Ilyass Moummad <small>PhD 2024</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/ilyass-moummad/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Ilyass Moummad" aria-label="LinkedIn profile of Ilyass Moummad"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -3996,10 +3884,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-hugo-tessier" tabindex="-1">
-              <span class="alumni-identity">
-                <img class="person-avatar" src="./assets/img/people/hugo-tessier.jpg" alt="" width="28" height="28" loading="lazy">
-                <span class="alumni-name">Hugo Tessier <small>PhD 2023</small></span>
-              </span>
+              <span class="alumni-name">Hugo Tessier <small>PhD 2023</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/hugo-tessier-602aab200/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Hugo Tessier" aria-label="LinkedIn profile of Hugo Tessier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -4009,10 +3894,7 @@ body {
             </li>
 
             <li class="alumni-item" id="person-jean-charles-vialatte" tabindex="-1">
-              <span class="alumni-identity">
-
-                <span class="alumni-name">Jean-Charles Vialatte <small>PhD 2018</small></span>
-              </span>
+              <span class="alumni-name">Jean-Charles Vialatte <small>PhD 2018</small></span>
               <span class="person-actions">
 
                 <a class="person-icon-link" href="https://www.linkedin.com/in/jean-charles-vialatte-5719aa94/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Jean-Charles Vialatte" aria-label="LinkedIn profile of Jean-Charles Vialatte"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
@@ -4115,11 +3997,9 @@ body {
   if (svg) {
     const pulseGroup = svg.querySelector('.network-pulses');
     const supervisionLinks = svg.querySelector('.supervision-links');
-    const supervisionReveal = svg.querySelector('.supervision-reveal');
-    const supervisionPhoto = supervisionReveal.querySelector('.supervision-photo');
-    const supervisionCaption = supervisionReveal.querySelector('.supervision-caption');
-    const supervisionName = supervisionReveal.querySelector('.supervision-name');
-    const supervisionRole = supervisionReveal.querySelector('.supervision-role');
+    const supervisionCaption = svg.querySelector('.supervision-caption');
+    const supervisionName = supervisionCaption.querySelector('.supervision-name');
+    const supervisionRole = supervisionCaption.querySelector('.supervision-role');
     const supervisionAnnouncement = document.querySelector('.supervision-announcement');
     const svgNamespace = 'http://www.w3.org/2000/svg';
 
@@ -4149,7 +4029,6 @@ body {
       .map((element) => ({
         name: element.textContent,
         role: element.dataset.role,
-        avatar: element.dataset.avatar,
         profile: document.getElementById(element.dataset.profile),
         supervisors: JSON.parse(element.dataset.supervisors).map((name) => nodesByName.get(name)).filter(Boolean),
       }))
@@ -4193,7 +4072,7 @@ body {
     function updateDiscovery(node) {
       revealedLinks = [];
       supervisionLinks.replaceChildren();
-      supervisionReveal.setAttribute('visibility', 'hidden');
+      supervisionCaption.setAttribute('visibility', 'hidden');
       supervisionAnnouncement.textContent = '';
       if (!node?.discovery || !candidates.length) return;
 
@@ -4210,12 +4089,6 @@ body {
       });
       supervisionName.textContent = person.name;
       supervisionRole.textContent = `${person.role} · BRAIN supervision`;
-      if (person.avatar) {
-        supervisionPhoto.setAttribute('href', person.avatar);
-      } else {
-        supervisionPhoto.removeAttribute('href');
-      }
-      supervisionCaption.setAttribute('transform', person.avatar ? 'translate(0 11)' : '');
       const supervisorNames = person.supervisors.map((supervisor) => supervisor.name).join(', ');
       supervisionAnnouncement.textContent = `${person.name}, ${person.role}. BRAIN supervision: ${supervisorNames}.`;
     }
@@ -4280,8 +4153,8 @@ body {
       revealedLinks.forEach(({ element, from, to }) => positionLine(element, from, to));
       if (revealedLinks.length) {
         const node = nodes[active];
-        supervisionReveal.setAttribute('transform', `translate(${node.px.toFixed(2)} ${node.py.toFixed(2)})`);
-        supervisionReveal.setAttribute('visibility', 'visible');
+        supervisionCaption.setAttribute('transform', `translate(${node.px.toFixed(2)} ${node.py.toFixed(2)})`);
+        supervisionCaption.setAttribute('visibility', 'visible');
       }
 
       // Animate signal pulses along edges
