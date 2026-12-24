@@ -39,11 +39,10 @@
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/style.css?v=2">
-  <script src="/partage/site-perso-61802917/assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/style.css?v=3">
+  <script src="/partage/site-perso-61802917/assets/site.js?v=3" defer></script>
 
-  <script src="/partage/site-perso-61802917/assets/event-camera.js?v=2" defer></script>
-  <script src="/partage/site-perso-61802917/assets/polar-demo.js?v=2" defer></script>
+  <script src="/partage/site-perso-61802917/assets/event-camera.js?v=3" defer></script>
 
   <script type="application/ld+json">
   {
@@ -178,29 +177,43 @@
             <h3>AFF3CT</h3>
             <p class="project-tagline">A Fast Forward Error Correction Toolbox</p>
             <p>Every wireless link adds noise to the message; error-correcting codes recover it. AFF3CT is an
-              open-source library and simulator (MIT license) for these codes. It decodes hundreds of megabits per
-              second on today's CPUs, fast enough to measure very low error rates and to run in real-time software
-              radios.</p>
-            <div class="polar-demo" id="polar-demo">
-              <label class="polar-slider"><span>More noise</span><input type="range" min="0" max="4" step="0.25" value="2.5"
-                  aria-label="Signal-to-noise ratio, in decibels"><span>Less noise</span></label>
-              <div class="polar-panels">
-                <figure><canvas width="128" height="64" role="img" aria-label="Image received without coding, with many wrong pixels"></canvas>
-                  <figcaption>Without coding</figcaption></figure>
-                <figure><canvas width="128" height="64" role="img" aria-label="Same image after decoding of the polar code"></canvas>
-                  <figcaption>With a polar code</figcaption></figure>
-                <div class="polar-status" aria-hidden="true"><span></span><span></span></div>
-                <figure class="polar-chart"><svg viewBox="0 0 320 172" role="img" aria-label="Bit error rate against signal-to-noise ratio: the polar code curve falls much faster than the uncoded one">
-                    <g class="ber-grid"><path d="M40 10H310" /><text x="34" y="13" text-anchor="end">1</text><path d="M40 36H310" /><text x="34" y="39" text-anchor="end">10<tspan dy='-4' font-size='7'>-1</tspan></text><path d="M40 62H310" /><text x="34" y="65" text-anchor="end">10<tspan dy='-4' font-size='7'>-2</tspan></text><path d="M40 88H310" /><text x="34" y="91" text-anchor="end">10<tspan dy='-4' font-size='7'>-3</tspan></text><path d="M40 114H310" /><text x="34" y="117" text-anchor="end">10<tspan dy='-4' font-size='7'>-4</tspan></text><path d="M40 140H310" /><text x="34" y="143" text-anchor="end">10<tspan dy='-4' font-size='7'>-5</tspan></text><text x="40" y="154" text-anchor="middle">0</text><text x="108" y="154" text-anchor="middle">1</text><text x="175" y="154" text-anchor="middle">2</text><text x="242" y="154" text-anchor="middle">3</text><text x="310" y="154" text-anchor="middle">4</text><text x="175" y="169" text-anchor="middle">E<tspan dy="2" font-size="7">b</tspan><tspan dy="-2">/N</tspan><tspan dy="2" font-size="7">0</tspan><tspan dy="-2"> (dB)</tspan></text></g>
-                    <g class="ber-cursor"><path d="M0 10V140" /></g>
-                    <polyline class="ber-uncoded" points="40.0,38.7 56.9,39.6 73.8,40.5 90.6,41.5 107.5,42.5 124.4,43.6 141.2,44.7 158.1,45.8 175.0,47.1 191.9,48.4 208.8,49.7 225.6,51.2 242.5,52.7 259.4,54.2 276.2,55.9 293.1,57.6 310.0,59.5" />
-                    <path class="ber-curve" /><g class="ber-dots"></g>
-                  </svg>
-                  <figcaption>Bit error rate at <output></output>. <b class="ber-key-uncoded">Uncoded</b>, <b class="ber-key-polar">polar</b></figcaption></figure>
-              </div>
-              <p class="project-note">Computed live in your browser: polar code (1024, 512), successive cancellation
-                decoding, Gaussian channel. Wrong pixels are in red.</p>
-            </div>
+              open-source library and simulator for these codes: polar, LDPC, turbo and others. It decodes hundreds of
+              megabits per second on a CPU, which makes very low error rates measurable. I contribute to it, in
+              particular to its polar decoders, the subject of my PhD.</p>
+            <figure>
+              <svg class="fer-curve" viewBox="0 0 420 268" role="img" aria-label="Frame error rate of a polar code against signal-to-noise ratio, simulated with AFF3CT: errors fall faster as the decoder list grows from 1 to 32">
+<clipPath id="fer-clip"><rect x="38" y="0" width="380" height="226" /></clipPath>
+<g class="fer-grid">
+<path d="M38 10H410" /><text x="30" y="14" text-anchor="end">1</text>
+<path d="M38 53H410" /><text x="30" y="57" text-anchor="end">10<tspan dy="-4" class="fer-exp">−1</tspan></text>
+<path d="M38 96H410" /><text x="30" y="100" text-anchor="end">10<tspan dy="-4" class="fer-exp">−2</tspan></text>
+<path d="M38 140H410" /><text x="30" y="144" text-anchor="end">10<tspan dy="-4" class="fer-exp">−3</tspan></text>
+<path d="M38 183H410" /><text x="30" y="187" text-anchor="end">10<tspan dy="-4" class="fer-exp">−4</tspan></text>
+<path d="M38 226H410" /><text x="30" y="230" text-anchor="end">10<tspan dy="-4" class="fer-exp">−5</tspan></text>
+<text x="38" y="243" text-anchor="middle">0.5</text>
+<text x="106" y="243" text-anchor="middle">1</text>
+<text x="173" y="243" text-anchor="middle">1.5</text>
+<text x="241" y="243" text-anchor="middle">2</text>
+<text x="309" y="243" text-anchor="middle">2.5</text>
+<text x="376" y="243" text-anchor="middle">3</text>
+<text x="224" y="262" text-anchor="middle">Signal-to-noise ratio Eb/N0 (dB)</text></g>
+<g clip-path="url(#fer-clip)">
+<g class="fer-0"><path d="M38.0 10.1C49.3 10.4 60.5 10.5 71.8 10.9C83.1 11.4 94.4 12.5 105.6 13.9C116.9 15.3 128.2 17.8 139.5 20.5C150.7 23.2 162.0 26.7 173.3 30.9C184.5 35.0 195.8 40.3 207.1 46.1C218.4 51.9 229.6 59.1 240.9 66.3C252.2 73.5 263.5 81.4 274.7 89.3C286.0 97.2 297.3 105.3 308.5 113.5C319.8 121.7 331.1 130.3 342.4 138.5C353.6 146.7 364.9 154.5 376.2 162.6C387.5 170.7 398.7 178.9 410.0 187.1" /><circle cx="38.0" cy="10.1" r="2.4" /><circle cx="71.8" cy="10.9" r="2.4" /><circle cx="105.6" cy="13.9" r="2.4" /><circle cx="139.5" cy="20.5" r="2.4" /><circle cx="173.3" cy="30.9" r="2.4" /><circle cx="207.1" cy="46.1" r="2.4" /><circle cx="240.9" cy="66.3" r="2.4" /><circle cx="274.7" cy="89.3" r="2.4" /><circle cx="308.5" cy="113.5" r="2.4" /><circle cx="342.4" cy="138.5" r="2.4" /><circle cx="376.2" cy="162.6" r="2.4" /><circle cx="410.0" cy="187.1" r="2.4" /></g>
+<g class="fer-1"><path d="M38.0 10.3C49.3 10.9 60.5 11.1 71.8 11.9C83.1 12.7 94.4 14.5 105.6 16.6C116.9 18.7 128.2 22.6 139.5 26.5C150.7 30.5 162.0 35.4 173.3 41.1C184.5 46.8 195.8 54.1 207.1 61.8C218.4 69.6 229.6 79.1 240.9 88.3C252.2 97.5 263.5 107.0 274.7 117.4C286.0 127.7 297.3 139.1 308.5 150.6C319.8 162.0 331.1 174.2 342.4 186.0" /><circle cx="38.0" cy="10.3" r="2.4" /><circle cx="71.8" cy="11.9" r="2.4" /><circle cx="105.6" cy="16.6" r="2.4" /><circle cx="139.5" cy="26.5" r="2.4" /><circle cx="173.3" cy="41.1" r="2.4" /><circle cx="207.1" cy="61.8" r="2.4" /><circle cx="240.9" cy="88.3" r="2.4" /><circle cx="274.7" cy="117.4" r="2.4" /><circle cx="308.5" cy="150.6" r="2.4" /><circle cx="342.4" cy="186.0" r="2.4" /></g>
+<g class="fer-2"><path d="M38.0 11.2C49.3 12.3 60.5 13.0 71.8 14.4C83.1 15.9 94.4 18.5 105.6 21.7C116.9 24.9 128.2 30.4 139.5 35.9C150.7 41.3 162.0 48.1 173.3 55.5C184.5 62.9 195.8 71.7 207.1 80.9C218.4 90.0 229.6 100.5 240.9 111.1C252.2 121.7 263.5 132.7 274.7 144.6C286.0 156.5 297.3 170.2 308.5 182.8C319.8 195.4 331.1 207.9 342.4 220.4" /><circle cx="38.0" cy="11.2" r="2.4" /><circle cx="71.8" cy="14.4" r="2.4" /><circle cx="105.6" cy="21.7" r="2.4" /><circle cx="139.5" cy="35.9" r="2.4" /><circle cx="173.3" cy="55.5" r="2.4" /><circle cx="207.1" cy="80.9" r="2.4" /><circle cx="240.9" cy="111.1" r="2.4" /><circle cx="274.7" cy="144.6" r="2.4" /><circle cx="308.5" cy="182.8" r="2.4" /><circle cx="342.4" cy="220.4" r="2.4" /></g>
+<g class="fer-3"><path d="M38.0 12.3C49.3 13.9 60.5 14.8 71.8 17.0C83.1 19.1 94.4 23.0 105.6 27.4C116.9 31.8 128.2 38.9 139.5 45.5C150.7 52.1 162.0 59.0 173.3 67.4C184.5 75.9 195.8 86.8 207.1 97.1C218.4 107.3 229.6 117.8 240.9 129.0C252.2 140.2 263.5 152.5 274.7 164.6C286.0 176.7 297.3 189.2 308.5 201.5" /><circle cx="38.0" cy="12.3" r="2.4" /><circle cx="71.8" cy="17.0" r="2.4" /><circle cx="105.6" cy="27.4" r="2.4" /><circle cx="139.5" cy="45.5" r="2.4" /><circle cx="173.3" cy="67.4" r="2.4" /><circle cx="207.1" cy="97.1" r="2.4" /><circle cx="240.9" cy="129.0" r="2.4" /><circle cx="274.7" cy="164.6" r="2.4" /><circle cx="308.5" cy="201.5" r="2.4" /></g>
+<g class="fer-4"><path d="M38.0 14.3C49.3 16.7 60.5 18.3 71.8 21.6C83.1 24.9 94.4 31.2 105.6 37.1C116.9 43.0 128.2 49.8 139.5 57.8C150.7 65.7 162.0 76.0 173.3 86.1C184.5 96.2 195.8 107.2 207.1 118.6C218.4 129.9 229.6 141.6 240.9 154.5C252.2 167.3 263.5 182.8 274.7 196.2C286.0 209.6 297.3 222.0 308.5 234.8" /><circle cx="38.0" cy="14.3" r="2.4" /><circle cx="71.8" cy="21.6" r="2.4" /><circle cx="105.6" cy="37.1" r="2.4" /><circle cx="139.5" cy="57.8" r="2.4" /><circle cx="173.3" cy="86.1" r="2.4" /><circle cx="207.1" cy="118.6" r="2.4" /><circle cx="240.9" cy="154.5" r="2.4" /><circle cx="274.7" cy="196.2" r="2.4" /><circle cx="308.5" cy="234.8" r="2.4" /></g>
+</g><g class="fer-legend"><text x="52" y="123" class="fer-legend-title">Decoder list size</text>
+<g class="fer-0"><path d="M52 139h20" /><circle cx="62" cy="139" r="2.4" /></g><text x="79" y="143">1 (SC)</text>
+<g class="fer-1"><path d="M52 156h20" /><circle cx="62" cy="156" r="2.4" /></g><text x="79" y="160">2</text>
+<g class="fer-2"><path d="M52 173h20" /><circle cx="62" cy="173" r="2.4" /></g><text x="79" y="177">4</text>
+<g class="fer-3"><path d="M52 190h20" /><circle cx="62" cy="190" r="2.4" /></g><text x="79" y="194">8</text>
+<g class="fer-4"><path d="M52 207h20" /><circle cx="62" cy="207" r="2.4" /></g><text x="79" y="211">32</text>
+</g></svg>
+
+              <figcaption>Frame error rate of a (2048, 1024) polar code: the longer the list kept by the decoder, the
+                fewer the errors. Simulated with AFF3CT.</figcaption>
+            </figure>
             <div class="project-links"><a href="https://aff3ct.github.io/">Website ↗</a><a
                 href="https://github.com/aff3ct/aff3ct">Source code ↗</a><a
                 href="https://github.com/aff3ct/aff3ct/releases/">Latest release ↗</a></div>
