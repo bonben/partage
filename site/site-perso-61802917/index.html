@@ -39,10 +39,11 @@
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/style.css">
-  <script src="/partage/site-perso-61802917/assets/site.js" defer></script>
+  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/style.css?v=2">
+  <script src="/partage/site-perso-61802917/assets/site.js?v=2" defer></script>
 
-  <script src="/partage/site-perso-61802917/assets/event-camera.js" defer></script>
+  <script src="/partage/site-perso-61802917/assets/event-camera.js?v=2" defer></script>
+  <script src="/partage/site-perso-61802917/assets/polar-demo.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -173,23 +174,38 @@
           <h2>Projects</h2>
         </div>
         <div class="section-content">
-          <article class="project-feature project-aff3ct">
-            <div class="project-copy">
-              <h3>AFF3CT</h3>
-              <p class="project-tagline">A Fast Forward Error Correction Toolbox</p>
-              <p>Simulate <strong>high-throughput</strong> communication chains.</p>
-              <p class="project-summary">AFF3CT is an Open-source software (MIT license) dedicated to the Forward Error
-                Correction (FEC or channel coding) simulations. A particular emphasis is given to the simulation
-                throughput performance (hundreds of Mb/s on today's CPUs) and the portability of the code.</p>
-              <div class="project-links"><a href="https://github.com/aff3ct/aff3ct">Source code on GitHub ↗</a><a
-                  href="https://aff3ct.github.io/">Website ↗</a><a
-                  href="https://github.com/aff3ct/aff3ct/releases/">Latest release ↗</a></div>
+          <article class="project-card">
+            <h3>AFF3CT</h3>
+            <p class="project-tagline">A Fast Forward Error Correction Toolbox</p>
+            <p>Every wireless link adds noise to the message; error-correcting codes recover it. AFF3CT is an
+              open-source library and simulator (MIT license) for these codes. It decodes hundreds of megabits per
+              second on today's CPUs, fast enough to measure very low error rates and to run in real-time software
+              radios.</p>
+            <div class="polar-demo" id="polar-demo">
+              <label class="polar-slider"><span>More noise</span><input type="range" min="0" max="4" step="0.25" value="2.5"
+                  aria-label="Signal-to-noise ratio, in decibels"><span>Less noise</span></label>
+              <div class="polar-panels">
+                <figure><canvas width="128" height="64" role="img" aria-label="Image received without coding, with many wrong pixels"></canvas>
+                  <figcaption>Without coding</figcaption></figure>
+                <figure><canvas width="128" height="64" role="img" aria-label="Same image after decoding of the polar code"></canvas>
+                  <figcaption>With a polar code</figcaption></figure>
+                <div class="polar-status" aria-hidden="true"><span></span><span></span></div>
+                <figure class="polar-chart"><svg viewBox="0 0 320 172" role="img" aria-label="Bit error rate against signal-to-noise ratio: the polar code curve falls much faster than the uncoded one">
+                    <g class="ber-grid"><path d="M40 10H310" /><text x="34" y="13" text-anchor="end">1</text><path d="M40 36H310" /><text x="34" y="39" text-anchor="end">10<tspan dy='-4' font-size='7'>-1</tspan></text><path d="M40 62H310" /><text x="34" y="65" text-anchor="end">10<tspan dy='-4' font-size='7'>-2</tspan></text><path d="M40 88H310" /><text x="34" y="91" text-anchor="end">10<tspan dy='-4' font-size='7'>-3</tspan></text><path d="M40 114H310" /><text x="34" y="117" text-anchor="end">10<tspan dy='-4' font-size='7'>-4</tspan></text><path d="M40 140H310" /><text x="34" y="143" text-anchor="end">10<tspan dy='-4' font-size='7'>-5</tspan></text><text x="40" y="154" text-anchor="middle">0</text><text x="108" y="154" text-anchor="middle">1</text><text x="175" y="154" text-anchor="middle">2</text><text x="242" y="154" text-anchor="middle">3</text><text x="310" y="154" text-anchor="middle">4</text><text x="175" y="169" text-anchor="middle">E<tspan dy="2" font-size="7">b</tspan><tspan dy="-2">/N</tspan><tspan dy="2" font-size="7">0</tspan><tspan dy="-2"> (dB)</tspan></text></g>
+                    <g class="ber-cursor"><path d="M0 10V140" /></g>
+                    <polyline class="ber-uncoded" points="40.0,38.7 56.9,39.6 73.8,40.5 90.6,41.5 107.5,42.5 124.4,43.6 141.2,44.7 158.1,45.8 175.0,47.1 191.9,48.4 208.8,49.7 225.6,51.2 242.5,52.7 259.4,54.2 276.2,55.9 293.1,57.6 310.0,59.5" />
+                    <path class="ber-curve" /><g class="ber-dots"></g>
+                  </svg>
+                  <figcaption>Bit error rate at <output></output>. <b class="ber-key-uncoded">Uncoded</b>, <b class="ber-key-polar">polar</b></figcaption></figure>
+              </div>
+              <p class="project-note">Computed live in your browser: polar code (1024, 512), successive cancellation
+                decoding, Gaussian channel. Wrong pixels are in red.</p>
             </div>
-            <div class="project-media"><img src="/partage/site-perso-61802917/assets/img/projects/aff3ct.png"
-                alt="Simulation throughput of AFF3CT on several multicore CPUs" width="1453" height="931"
-                loading="lazy"></div>
+            <div class="project-links"><a href="https://aff3ct.github.io/">Website ↗</a><a
+                href="https://github.com/aff3ct/aff3ct">Source code ↗</a><a
+                href="https://github.com/aff3ct/aff3ct/releases/">Latest release ↗</a></div>
           </article>
-          <article class="project-events">
+          <article class="project-card">
             <h3>Event-based vision</h3>
             <p class="project-tagline">Low-latency object detection with event cameras, on FPGA and on drones</p>
             <p>The pixels of an event camera do not produce images: each one only reports the brightness changes it
@@ -201,7 +217,7 @@
                 aria-label="Simulation of a street scene. Left: what a standard camera sees. Right: the events, only where brightness changes: moving cars and a pedestrian."></canvas>
               <div class="event-labels" aria-hidden="true"><span>Standard camera</span><span>Event camera</span></div>
               <figcaption>Simulation. <b class="event-on">Red</b>: brighter, <b class="event-off">blue</b>: darker. Move
-                the pointer over the scene to move the camera: the still background appears.</figcaption>
+                your pointer or finger over the scene to move the camera: the still background appears.</figcaption>
             </figure>
             <div class="event-shots">
               <figure><img src="/partage/site-perso-61802917/assets/img/projects/events/drone.jpg" width="640" height="347"
@@ -214,7 +230,7 @@
                   loading="lazy" alt="Events recorded outdoors, with a detected pedestrian and a detected car">
                 <figcaption>Outdoors, pedestrian and cars</figcaption></figure>
             </div>
-            <p class="event-source">Images: Amessegher et al., <a
+            <p class="project-note">Images: Amessegher et al., <a
                 href="https://imt-atlantique.hal.science/hal-05280264">SSRR 2025</a>, <a
                 href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped and resized.</p>
             <div class="project-links"><a href="https://imt-atlantique.hal.science/hal-05280264">Paper ↗</a><a
