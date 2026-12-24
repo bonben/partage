@@ -1,0 +1,4979 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications · Mathieu Léonardon</title>
+  <meta name="description" content="All my publications, refreshed weekly from HAL.">
+  <link rel="canonical" href="https://bonben.github.io/partage/site-perso-61802917/publications/">
+    <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/partage/site-perso-61802917/assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/partage/site-perso-61802917/assets/img/apple-touch-icon.png">
+
+  <!-- Styles & Scripts -->
+  <script>
+    (() => {
+      const stored = localStorage.getItem('theme');
+      const setting = stored === 'dark' || stored === 'light' ? stored : 'system';
+      const isDark =
+        setting === 'dark' ||
+        (setting === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme-setting', setting);
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/style.css">
+  <script src="/partage/site-perso-61802917/assets/site.js" defer></script>
+
+  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/publications.css">
+  <script type="module" src="/partage/site-perso-61802917/assets/js/bibsearch.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+    <div class="header-shell">
+    <header class="site-header wrap">
+      <a class="wordmark" href="/partage/site-perso-61802917/" aria-label="Home"><span>Mathieu Léonardon<span
+            class="wordmark-dot">.</span></span></a><div class="institution-logos"><a class="institution-logo" href="https://www.imt-atlantique.fr/en"
+        aria-label="IMT Atlantique"><img src="/partage/site-perso-61802917/assets/img/imt-atlantique.svg"
+          alt="IMT Atlantique"></a><a class="institution-logo lab-logo" href="https://labsticc.fr/en"
+        aria-label="Lab-STICC"><img class="logo-on-light" src="/partage/site-perso-61802917/assets/img/lab-sticc.png"
+          alt="Lab-STICC"><img class="logo-on-dark" src="/partage/site-perso-61802917/assets/img/lab-sticc-white.png" alt=""></a></div>
+      <nav aria-label="Main navigation"><a href="/partage/site-perso-61802917/#about">About</a><a href="/partage/site-perso-61802917/#projects">Projects</a><a
+          href="/partage/site-perso-61802917/publications/">Publications</a><a
+          href="/partage/site-perso-61802917/#students">Students</a><a
+          href="/partage/site-perso-61802917/#hdr">HDR</a><a
+          href="/partage/site-perso-61802917/assets/files/cv-leonardon.pdf">CV</a><button class="theme-toggle" id="theme-toggle" type="button"
+          aria-label="Toggle color theme" title="Toggle light / dark theme"><svg class="theme-icon theme-icon-moon"
+            width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg><svg class="theme-icon theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg></button></nav>
+    </header>
+  </div>
+
+  <main id="main" class="wrap page">
+    <header class="page-head">
+      <h1>Publications</h1>
+      <p class="page-lead">All my publications, refreshed weekly from HAL.</p>
+    </header>
+    <div class="pub-tools">
+  <div class="filter-row">
+    <span class="filter-label">Topics</span>
+    <div class="filter-pills">
+      <button type="button" class="filter-pill is-active" data-term="">All</button>
+      
+      <button type="button" class="filter-pill" data-term="Efficient &amp; edge AI">Efficient &amp; edge AI</button>
+      
+      <button type="button" class="filter-pill" data-term="Channel coding">Channel coding</button>
+      
+      <button type="button" class="filter-pill" data-term="Few-shot &amp; transfer">Few-shot &amp; transfer</button>
+      
+    </div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">Search</span>
+    <label class="sr-only" for="bibsearch">Search publications</label>
+    <input type="search" id="bibsearch" class="pub-search" spellcheck="false" autocomplete="off" placeholder="Search titles, authors, venues, years" />
+  </div>
+</div>
+
+<div class="publication-stats-bar" id="publication-stats-bar" aria-live="polite">
+  <div class="pub-count-status">
+    <span id="pub-count-text">Loading publications…</span>
+    <button type="button" class="pub-reset-btn is-hidden" id="pub-reset-btn">Reset filter ×</button>
+  </div>
+  <div class="pub-year-chart" id="pub-year-chart" aria-label="Filter publications by year"></div>
+</div>
+
+<div class="publications">
+<h2 class="bibliography">2026</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr">
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="morlier:hal-05536855" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Preprint / working paper</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">MONET: Modeling and Optimization of neural NEtwork Training from Edge to Data Centers IEEE Publication</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Jérémy
+            Morlier, <em>Mathieu
+            Leonardon</em>, and Vincent
+            Gripon<span class="bib-search-authors" hidden="">Jérémy Morlier, Mathieu Leonardon, Vincent Gripon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      Mar 2026
+    </div>
+    <div class="periodical">
+      working paper or preprint
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05536855" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05536855v1/file/TransactionsComputers-15.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">European Navigation Conference…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lagarde:hal-05596986" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Distortion-aware STAP adaptive beamforming for robust GNSS anti-jamming in high-dynamics environments</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Elise
+            Lagarde, Fabien
+            Leborgne, Sarra
+            Abedrrabba, and
+        <span class="more-authors" title="click to view 6 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '6 more authors' ? 'Norbert Dubroca, Mathieu Leonardon, Christophe Roblin, Jean-Christophe Cousin, Joan Gomes, Stephane Oriol' : '6 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">6 more authors</span>
+      <span class="bib-search-authors" hidden="">Elise Lagarde, Fabien Leborgne, Sarra Abedrrabba, Norbert Dubroca, Mathieu Leonardon, Christophe Roblin, Jean-Christophe Cousin, Joan Gomes, Stephane Oriol</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In European Navigation Conference 2026</em>,  Apr 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05596986" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f7e0e3">TMLR</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lymanson:hal-05647847" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Journal article</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Insights From a Data-and Space-Agnostic Approach to Zero-Cost Proxies</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Timotée
+            Ly-Manson, <em>Mathieu
+            Leonardon</em>, and Abdeldjalil
+            Aïssa-El-Bey<span class="bib-search-authors" hidden="">Timotée Ly-Manson, Mathieu Leonardon, Abdeldjalil Aïssa-El-Bey</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Transactions on Machine Learning Research </em>,  Jun 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05647847" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05647847v1/file/PARADIS_camera_ready.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dbeee6">ICASSP</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tsuyuki:hal-05723362" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Few-shot &amp; transfer</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Efficient Few-Shot Learning for Edge AI Via Knowledge Distillation on MobileViT</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Shuhei
+            Tsuyuki, Reda
+            Bensaid, Jérémy
+            Morlier, and
+        <span class="more-authors" title="click to view 4 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '4 more authors' ? 'Mathieu Léonardon, Naoya Onizawa, Vincent Gripon, Takahiro Hanyu' : '4 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">4 more authors</span>
+      <span class="bib-search-authors" hidden="">Shuhei Tsuyuki, Reda Bensaid, Jérémy Morlier, Mathieu Léonardon, Naoya Onizawa, Vincent Gripon, Takahiro Hanyu</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)</em>,  May 2026
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ICASSP55912.2026.11462745" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05723362" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05723362v1/file/FSL_Tohoku-4.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2025</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f9e8cd">2025 International Joint Confer…</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2504.03749" aria-label="View Input Resolution Downsizing as a Compression Technique for Vision Deep Learning Systems on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="morlier:hal-05097338" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Input Resolution Downsizing as a Compression Technique for Vision Deep Learning Systems</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Jérémy
+            Morlier, <em>Mathieu
+            Léonardon</em>, and Vincent
+            Gripon<span class="bib-search-authors" hidden="">Jérémy Morlier, Mathieu Léonardon, Vincent Gripon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2025 International Joint Conference on Neural Networks (IJCNN)</em>,  Jun 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/IJCNN64981.2025.11229265" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05097338" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">COMPSAC 2025</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2506.05435" aria-label="View Event Classification of Accelerometer Data for Industrial Package Monitoring with Embedded Deep Learning on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="renault:hal-05097386" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Event Classification of Accelerometer Data for Industrial Package Monitoring with Embedded Deep Learning</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Manon
+            Renault, Hamoud
+            Younes, Hugo
+            Tessier, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Ronan Le Roy, Bastien Pasdeloup, Mathieu Leonardon' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Manon Renault, Hamoud Younes, Hugo Tessier, Ronan Le Roy, Bastien Pasdeloup, Mathieu Leonardon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In COMPSAC 2025: IEEE 49th Annual Computers, Software, and Applications Conference</em>,  Jul 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/COMPSAC65507.2025.00225" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05097386" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05097386v2/file/IEEE-conference-template-062824.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #ece5df">International Symposium on Topi…</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2507.04734" aria-label="View Low-Latency Software Polar Encoders and Decoders for Short Blocklengths on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:hal-05120329" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Low-Latency Software Polar Encoders and Decoders for Short Blocklengths</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em>, Mohammed El Houcine
+            Ayoubi, Adrien
+            Cassagne, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Romain Tajan, Camille Leroux' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Mathieu Leonardon, Mohammed El Houcine Ayoubi, Adrien Cassagne, Romain Tajan, Camille Leroux</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In International Symposium on Topics in Coding (ISTC)</em>,  Aug 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.48550/arXiv.2507.04734" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05120329" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05120329v2/file/abstract.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">IEEE International Symposium on…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="kanda:hal-05237691" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Few-shot &amp; transfer</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Bit-Width-Aware Design Environment for Few-Shot Learning on Edge AI Hardware</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      R.
+            Kanda, Hugo
+            Le Blevec, N.
+            Onizawa, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Mathieu Leonardon, Vincent Gripon, T. Hanyu' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">R. Kanda, Hugo Le Blevec, N. Onizawa, Mathieu Leonardon, Vincent Gripon, T. Hanyu</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2025 IEEE International Symposium on Circuits and Systems (ISCAS)</em>,  May 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ISCAS56072.2025.11044227" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05237691" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05237691v1/file/ISCAS_final_submit.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">IEEE International Symposium on…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="amessegher:hal-05280264" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Towards Low-Latency Object Detection on Board Reactive Search-and-Rescue Drones</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Ismail
+            Amessegher, Arthur
+            Gaudard, Kojo Nyamekye
+            Anyinam-Boateng, and
+        <span class="more-authors" title="click to view 10 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '10 more authors' ? 'Hugo Le Blevec, Lionel Génevé, Florian Pouthier, Mathieu Leonardon, Hajer Fradi, Lucia Bergantin, Panagiotis Papadakis, Isabelle Fantoni, Jean-Philippe Diguet, Matthieu Arzel' : '10 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">10 more authors</span>
+      <span class="bib-search-authors" hidden="">Ismail Amessegher, Arthur Gaudard, Kojo Nyamekye Anyinam-Boateng, Hugo Le Blevec, Lionel Génevé, Florian Pouthier, Mathieu Leonardon, Hajer Fradi, Lucia Bergantin, Panagiotis Papadakis, Isabelle Fantoni, Jean-Philippe Diguet, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In Proceedings of the 2025 IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)</em>,  Oct 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/SSRR68451.2025.11391298" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05280264" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05280264v1/file/SSRR25_0004_FI.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr">
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="abdelnour:hal-05333771" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Report</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">AI4CODE Technical Report - Deliverable D2.2</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Charbel
+            Abdel Nour, Stefan
+            Weithoffer, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 6 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '6 more authors' ? 'Christophe Jego, Camille Leroux, Romain Tajan, Afaf Alaoui, Charly Poulliat, E. Boutillon' : '6 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">6 more authors</span>
+      <span class="bib-search-authors" hidden="">Charbel Abdel Nour, Stefan Weithoffer, Mathieu Leonardon, Christophe Jego, Camille Leroux, Romain Tajan, Afaf Alaoui, Charly Poulliat, E. Boutillon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      Oct 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05333771" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05333771v1/file/AI4CODE_WP2_Livrable_D2_2_final.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dbeee6">GRETSI2025</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="morlier:hal-05497988" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Réduction de la Résolution comme Technique de Compression pour les Systèmes d’Apprentissage Profond en Vision</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Jérémy
+            Morlier, <em>Mathieu
+            Leonardon</em>, and Vincent
+            Gripon<span class="bib-search-authors" hidden="">Jérémy Morlier, Mathieu Leonardon, Vincent Gripon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In GRETSI</em>,  Aug 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05497988" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05497988v1/file/2025_morlier1650.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f0e2f6">RSP ’25</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lagrassa:hal-05525884" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">A Prototyping Framework for P4-Programmable Traffic Managers</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Karl
+            La Grassa, André
+            Béliveau, <em>Mathieu
+            Léonardon</em>, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Jean-Pierre David, Matthieu Arzel, Yvon Savaria' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Karl La Grassa, André Béliveau, Mathieu Léonardon, Jean-Pierre David, Matthieu Arzel, Yvon Savaria</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In RSP ’25: Proceedings of the 36th International Workshop on Rapid System Prototyping</em>,  Sep 2025
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1145/3768617.3770728" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05525884" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05525884v1/file/3768617.3770728.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2024</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dbeee6">ISCAS 2024</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2404.19354" aria-label="View PEFSL: A deployment Pipeline for Embedded Few-Shot Learning on a FPGA SoC on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="grativol:hal-04559365" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Few-shot &amp; transfer</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">PEFSL: A deployment Pipeline for Embedded Few-Shot Learning on a FPGA SoC</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Lucas
+            Grativol, Lubin
+            Gauthier, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 5 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '5 more authors' ? 'Jérémy Morlier, Antoine Lavrard-Meyer, Guillaume Muller, Virginie Fresse, Matthieu Arzel' : '5 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">5 more authors</span>
+      <span class="bib-search-authors" hidden="">Lucas Grativol, Lubin Gauthier, Mathieu Leonardon, Jérémy Morlier, Antoine Lavrard-Meyer, Guillaume Muller, Virginie Fresse, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In ISCAS 2024: IEEE International Symposium on Circuits and Systems</em>,  May 2024
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ISCAS58744.2024.10557995" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04559365" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04559365v1/file/conference_101719.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #d8eef0">International Conference on Aut…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lymanson:hal-04576139" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Few-shot &amp; transfer</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Analyzing Few-Shot Neural Architecture Search in a Metric-Driven Framework</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Timotée
+            Ly-Manson, <em>Mathieu
+            Leonardon</em>, Abdeldjalil
+            Aissa El Bey, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Ghouti Boukli Hacene, Lukas Mauch' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Timotée Ly-Manson, Mathieu Leonardon, Abdeldjalil Aissa El Bey, Ghouti Boukli Hacene, Lukas Mauch</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In Proceedings of the Third International Conference on Automated Machine Learning, PMLR</em>,  Sep 2024
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-04576139" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-04576139v2/file/AutoML24_Few_shot_NAS_v1.1.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #d8eef0">EUSIPCO</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2406.14082" aria-label="View FLoCoRA: Federated Learning Compression With Low-Rank Adaptation on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="grativol:hal-04617632" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">FLoCoRA: Federated Learning Compression With Low-Rank Adaptation</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Lucas
+            Grativol, <em>Mathieu
+            Leonardon</em>, Guillaume
+            Muller, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Virginie Fresse, Matthieu Arzel' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Lucas Grativol, Mathieu Leonardon, Guillaume Muller, Virginie Fresse, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In European Signal Processing Conference (EUSIPCO), 2024 32nd</em>,  Aug 2024
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.23919/EUSIPCO63174.2024.10715461" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04617632" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04617632v1/file/main.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #d8eef0">2024 IEEE 67th International Mi…</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2602.12295" aria-label="View Design Environment of Quantization-Aware Edge AI Hardware for Few-Shot Learning on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="kanda:hal-04984380" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Few-shot &amp; transfer</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Design Environment of Quantization-Aware Edge AI Hardware for Few-Shot Learning</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      R.
+            Kanda, N.
+            Onizawa, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Vincent Gripon, T. Hanyu' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">R. Kanda, N. Onizawa, Mathieu Leonardon, Vincent Gripon, T. Hanyu</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2024 IEEE 67th International Midwest Symposium on Circuits and Systems (MWSCAS)</em>,  Aug 2024
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/MWSCAS60917.2024.10658789" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04984380" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2023</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dbeee6">GRETSI 2023</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="grativol:emse-04217775" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Compression de réseaux de neurones pour l’apprentissage fédéré</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Lucas
+            Grativol, <em>Mathieu
+            Leonardon</em>, Guillaume
+            Muller, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Virginie Fresse, Matthieu Arzel' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Lucas Grativol, Mathieu Leonardon, Guillaume Muller, Virginie Fresse, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In GRETSI 2023 : XXIXème Colloque Francophone de Traitement du Signal et des Images</em>,  Aug 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal-emse.ccsd.cnrs.fr/emse-04217775" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal-emse.ccsd.cnrs.fr/emse-04217775v1/file/2023_grativolribeiro1314.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">CVPRW 2023</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2304.09049" aria-label="View DeepGEMM: Accelerated Ultra Low-Precision Inference on CPU Architectures using Lookup Tables on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="ganji:hal-04082069" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">DeepGEMM: Accelerated Ultra Low-Precision Inference on CPU Architectures using Lookup Tables</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Darshan C
+            Ganji, Saad
+            Ashfaq, Ehsan
+            Saaboori, and
+        <span class="more-authors" title="click to view 6 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '6 more authors' ? 'Sudhakar Sah, Saptarshi Mitra, Mohammadhossein Askarihemmat, Alexander Hoffmann, Ahmed Hassanien, Mathieu Leonardon' : '6 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">6 more authors</span>
+      <span class="bib-search-authors" hidden="">Darshan C Ganji, Saad Ashfaq, Ehsan Saaboori, Sudhakar Sah, Saptarshi Mitra, Mohammadhossein Askarihemmat, Alexander Hoffmann, Ahmed Hassanien, Mathieu Leonardon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In CVPRW 2023: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops</em>,  Jun 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/CVPRW59228.2023.00491" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04082069" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04082069v1/file/2304.09049.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f9e8cd">ICECS 2023</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2310.14693" aria-label="View Federated learning compression designed for lightweight communications on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="grativol:hal-04251969" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Federated learning compression designed for lightweight communications</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Lucas
+            Grativol, <em>Mathieu
+            Leonardon</em>, Guillaume
+            Muller, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Virginie Fresse, Matthieu Arzel' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Lucas Grativol, Mathieu Leonardon, Guillaume Muller, Virginie Fresse, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In ICECS 2023: IEEE 30th International Conference on Electronics, Circuits and Systems</em>,  Dec 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ICECS58634.2023.10382717" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04251969" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04251969v1/file/kvkztxwdstzqdybrpdyqspfqhjmtrwpt.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr">
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="grativol:hal-04251991" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Poster</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Compression Study on Federated Learning</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Lucas
+            Grativol, <em>Mathieu
+            Leonardon</em>, Guillaume
+            Muller, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Virginie Fresse, Matthieu Arzel' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Lucas Grativol, Mathieu Leonardon, Guillaume Muller, Virginie Fresse, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      May 2023
+    </div>
+    <div class="periodical">
+      Poster
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04251991" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04251991v1/file/Poster_GdR_ISIS.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f9e8cd">ICECS 2023</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leblevec:hal-04262138" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Pipelined Architecture for a Semantic Segmentation Neural Network on FPGA</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Le Blevec, <em>Mathieu
+            Léonardon</em>, Hugo
+            Tessier, and
+        <span class="more-authors" title="click to view 1 more author" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '1 more author' ? 'Matthieu Arzel' : '1 more author';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">1 more author</span>
+      <span class="bib-search-authors" hidden="">Hugo Le Blevec, Mathieu Léonardon, Hugo Tessier, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In ICECS 2023: IEEE 30th International Conference on Electronics, Circuits and Systems</em>,  Dec 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ICECS58634.2023.10382715" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04262138" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04262138v2/file/resnet-unet_new_ack.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">29° Colloque sur le traitement…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leblevec:hal-04705594" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Co-conception d’un réseau de neurones convolutif de segmentation sémantique et de son architecture matérielle</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Le Blevec, <em>Mathieu
+            Leonardon</em>, Hugo
+            Tessier, and
+        <span class="more-authors" title="click to view 1 more author" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '1 more author' ? 'Matthieu Arzel' : '1 more author';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">1 more author</span>
+      <span class="bib-search-authors" hidden="">Hugo Le Blevec, Mathieu Leonardon, Hugo Tessier, Matthieu Arzel</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 29\textdegree Colloque sur le traitement du signal et des images</em>,  Aug 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-04705594" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-04705594v1/file/2023_leblevec1203.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr">
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lebidan:hal-05333751" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Report</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">AI4CODE Technical Report - Deliverable D2.1</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Raphaël
+            Le Bidan, Charbel Abdel
+            Nour, Elsa
+            Dupraz, and
+        <span class="more-authors" title="click to view 14 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '14 more authors' ? 'Mathieu Leonardon, Catherine Douillard, Ahmad Ismail, Valentin Savin, Valerian Mannoni, Joachim Rosseel, Christophe Jego, Camille Leroux, Romain Tajan, Afaf Alaoui, Charly Poulliat, Iryna Andriyanova, Inbar Fijalkow, E. Boutillon' : '14 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">14 more authors</span>
+      <span class="bib-search-authors" hidden="">Raphaël Le Bidan, Charbel Abdel Nour, Elsa Dupraz, Mathieu Leonardon, Catherine Douillard, Ahmad Ismail, Valentin Savin, Valerian Mannoni, Joachim Rosseel, Christophe Jego, Camille Leroux, Romain Tajan, Afaf Alaoui, Charly Poulliat, Iryna Andriyanova, Inbar Fijalkow, E. Boutillon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      Apr 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05333751" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-05333751v1/file/AI4CODE_WP2_Livrable_D2_1_final.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dcecfb">29ème Colloque Francophone de T…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="lymanson:hal-05543597" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Few-shot &amp; transfer</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Understanding Few-Shot Neural Architecture Search with Zero-Cost Proxies</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Timotée
+            Ly-Manson, <em>Mathieu
+            Leonardon</em>, and Abdeldjalil
+            Aïssa-El-Bey<span class="bib-search-authors" hidden="">Timotée Ly-Manson, Mathieu Leonardon, Abdeldjalil Aïssa-El-Bey</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 29ème Colloque Francophone de Traitement du Signal et des Images (GRETSI 2023)</em>,  Aug 2023
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05543597" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05543597v1/file/2023_lymanson1237.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2022</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f9e8cd">IEEE Transactions on Very Large…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="alhajali:hal-03659297" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Journal article</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">MOL-based In-Memory Computing of Binary Neural Networks</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Khaled
+            Alhaj Ali, Amer
+            Baghdadi, Elsa
+            Dupraz, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Mathieu Léonardon, Mostafa Rizk, Jean-Philippe Diguet' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Khaled Alhaj Ali, Amer Baghdadi, Elsa Dupraz, Mathieu Léonardon, Mostafa Rizk, Jean-Philippe Diguet</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>IEEE Transactions on Very Large Scale Integration (VLSI) Systems</em>,  Jul 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/TVLSI.2022.3163233" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-03659297" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://imt-atlantique.hal.science/hal-03659297v1/file/TVLSI_arXiv_version.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #ece5df">Journal of Imaging</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tessier:hal-03675138" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Journal article</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Rethinking Weight Decay for Efficient Neural Network Pruning</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Tessier, Vincent
+            Gripon, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Matthieu Arzel, Thomas Hannagan, David Bertrand' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Hugo Tessier, Vincent Gripon, Mathieu Leonardon, Matthieu Arzel, Thomas Hannagan, David Bertrand</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Journal of Imaging</em>,  Mar 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.3390/jimaging8030064" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03675138" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03675138v1/file/jimaging-08-00064.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dbeee6">GRETSI 2022</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tessier:hal-03695958" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Élagage de réseaux profond de neurones par dégradation sélective des pondérations</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Tessier, Vincent
+            Gripon, <em>Mathieu
+            Léonardon</em>, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Matthieu Arzel, Thomas Hannagan, David Bertrand' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Hugo Tessier, Vincent Gripon, Mathieu Léonardon, Matthieu Arzel, Thomas Hannagan, David Bertrand</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In GRETSI 2022 : 28ème colloque du Groupement de Recherche en Traitement du Signal et des Images</em>,  Sep 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03695958" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03695958v1/file/swd_paper.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #ece5df">ICML</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tessier:hal-03706472" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Investigating the Not-So-Obvious Effects of Structured Pruning</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Tessier, Vincent
+            Gripon, <em>Mathieu
+            Léonardon</em>, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Matthieu Arzel, David Bertrand, Thomas Hannagan' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Hugo Tessier, Vincent Gripon, Mathieu Léonardon, Matthieu Arzel, David Bertrand, Thomas Hannagan</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In ICML 2022 - Hardware-aware efficient training (HAET)</em>,  Jul 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03706472" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03706472v1/file/ICML_2022.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f0e2f6">SiPS 2022</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2206.06247" aria-label="View Leveraging Structured Pruning of Convolutional Neural Networks on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tessier:hal-03767634" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Leveraging Structured Pruning of Convolutional Neural Networks</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Tessier, Vincent
+            Gripon, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Matthieu Arzel, David Bertrand, Thomas Hannagan' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Hugo Tessier, Vincent Gripon, Mathieu Leonardon, Matthieu Arzel, David Bertrand, Thomas Hannagan</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2022 IEEE Workshop on Signal Processing Systems (SiPS)</em>,  Nov 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/SiPS55645.2022.9919253" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03767634" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f0e2f6">SYSINT 2022</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2206.06255" aria-label="View Energy Consumption Analysis of pruned Semantic Segmentation Networks on an Embedded GPU on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="tessier:hal-03767636" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Energy Consumption Analysis of pruned Semantic Segmentation Networks on an Embedded GPU</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hugo
+            Tessier, Vincent
+            Gripon, <em>Mathieu
+            Léonardon</em>, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Matthieu Arzel, David Bertrand, Thomas Hannagan' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Hugo Tessier, Vincent Gripon, Mathieu Léonardon, Matthieu Arzel, David Bertrand, Thomas Hannagan</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In International Conference on System-Integrated Intelligence</em>,  Sep 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1007/978-3-031-16281-7_52" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03767636" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f0e2f6">SYSINT 2022</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="younes:hal-03850858" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Inter-Operability of Compression Techniques for Efficient Deployment of CNNs on Microcontrollers</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Hamoud
+            Younes, Hugo
+            Le Blevec, <em>Mathieu
+            Léonardon</em>, and
+        <span class="more-authors" title="click to view 1 more author" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '1 more author' ? 'Vincent Gripon' : '1 more author';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">1 more author</span>
+      <span class="bib-search-authors" hidden="">Hamoud Younes, Hugo Le Blevec, Mathieu Léonardon, Vincent Gripon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In Advances in System-Integrated Intelligence</em>,  Sep 2022
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1007/978-3-031-16281-7_51" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03850858" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03850858v1/file/SysInt_IMT.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2021</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #ece5df">ISTC 2021</span>
+        <a class="badge arxiv-badge rounded w-100" href="https://arxiv.org/abs/2105.04922" aria-label="View Using Deep Neural Networks to Predict and Improve the Performance of Polar Codes on arXiv">arXiv ↗</a>
+      
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:hal-03291030" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Using Deep Neural Networks to Predict and Improve the Performance of Polar Codes</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em>  and Vincent
+            Gripon<span class="bib-search-authors" hidden="">Mathieu Leonardon, Vincent Gripon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In ISTC 2021: 11th IEEE International Symposium on Topics in Coding</em>,  Aug 2021
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ISTC49272.2021.9594059" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03291030" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03291030v1/file/Using_Deep_Neural_Networks_to_Predict_and_Improve_the_Performance_of_Polar_Codes.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">The 11th IEEE International Sym…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="cassagne:hal-03336450" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">A Flexible and Portable Real-time DVB-S2 Transceiver using Multicore and SIMD CPUs</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Adrien
+            Cassagne, <em>Mathieu
+            Leonardon</em>, Romain
+            Tajan, and
+        <span class="more-authors" title="click to view 4 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '4 more authors' ? 'Camille Leroux, Christophe Jégo, Olivier Aumage, Denis Barthou' : '4 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">4 more authors</span>
+      <span class="bib-search-authors" hidden="">Adrien Cassagne, Mathieu Leonardon, Romain Tajan, Camille Leroux, Christophe Jégo, Olivier Aumage, Denis Barthou</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In The 11th IEEE International Symposium on Topics in Coding (ISTC 2021)</em>,  Aug 2021
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ISTC49272.2021.9594063" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03336450" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03336450v2/file/article.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2019</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #d8eef0">IEEE Access</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="ghaffari:hal-01977885" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Journal article</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Toward High-Performance Implementation of 5G SCMA Algorithms</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Alireza
+            Ghaffari, <em>Mathieu
+            Leonardon</em>, Adrien
+            Cassagne, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Camille Leroux, Yvon Savaria' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Alireza Ghaffari, Mathieu Leonardon, Adrien Cassagne, Camille Leroux, Yvon Savaria</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>IEEE Access</em>,  Jan 2019
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ACCESS.2019.2891597" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-01977885" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-01977885v1/file/Ghaffari2019%20-%20Toward%20High%20Performance%20Implementation%20of%205G%20SCMA%20Algorithms.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f9e8cd">Journal of Signal Processing Sy…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:hal-01987848" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Journal article</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Fast and Flexible Software Polar List Decoders</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em>, Adrien
+            Cassagne, Camille
+            Leroux, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'Christophe Jego, Louis-Philippe Hamelin, Yvon Savaria' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Mathieu Leonardon, Adrien Cassagne, Camille Leroux, Christophe Jego, Louis-Philippe Hamelin, Yvon Savaria</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>Journal of Signal Processing Systems</em>,  Jan 2019
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1007/s11265-018-1430-3" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://inria.hal.science/hal-01987848" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://inria.hal.science/hal-01987848v1/file/Leonardon2017%20-%20Fast%20and%20Flexible%20Software%20Polar%20List%20Decoders.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">SoftwareX</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="cassagne:hal-02358306" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Journal article</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">AFF3CT: A Fast Forward Error Correction Toolbox!</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Adrien
+            Cassagne, Olivier
+            Hartmann, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 9 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '9 more authors' ? 'Kun He, Camille Leroux, Romain Tajan, Olivier Aumage, Denis Barthou, Thibaud Tonnellier, Vincent Pignoly, Bertrand Le Gal, Christophe Jego' : '9 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">9 more authors</span>
+      <span class="bib-search-authors" hidden="">Adrien Cassagne, Olivier Hartmann, Mathieu Leonardon, Kun He, Camille Leroux, Romain Tajan, Olivier Aumage, Denis Barthou, Thibaud Tonnellier, Vincent Pignoly, Bertrand Le Gal, Christophe Jego</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>SoftwareX</em>,  Jul 2019
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1016/j.softx.2019.100345" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://inria.hal.science/hal-02358306" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://inria.hal.science/hal-02358306v1/file/Cassagne2019a%20-%20AFF3CT%3A%20A%20Fast%20Forward%20Error%20Correction%20Toolbox.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #dbeee6">GRETSI</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:hal-05560302" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Décodeurs de codes polaires déclenchés par transfert de donnée</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em>, Camille
+            Leroux, Pekka
+            Jääskeläinen, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Christophe Jego, Yvon Savaria' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Mathieu Leonardon, Camille Leroux, Pekka Jääskeläinen, Christophe Jego, Yvon Savaria</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In GRETSI</em>,  Aug 2019
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-05560302" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-05560302v1/file/2019_leonardon501.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2018</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #e6ead2">IEEE International Symposium on…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:hal-01978830" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Custom Low Power Processor for Polar Decoding</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em>, Camille
+            Leroux, David
+            Binet, and
+        <span class="more-authors" title="click to view 3 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '3 more authors' ? 'J. M Pierre Langlois, Christophe Jego, Yvon Savaria' : '3 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">3 more authors</span>
+      <span class="bib-search-authors" hidden="">Mathieu Leonardon, Camille Leroux, David Binet, J. M Pierre Langlois, Christophe Jego, Yvon Savaria</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2018 IEEE International Symposium on Circuits and Systems (ISCAS)</em>,  May 2018
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-01978830" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-01978830v1/file/Leonardon2018a%20-%20Custom%20Low%20Power%20Processor%20for%20Polar%20Decoding.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f0e2f6">2018 IEEE 10th International Sy…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:hal-03291077" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Transport Triggered Polar Decoders</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em>, Camille
+            Leroux, Pekka
+            Jaaskelainen, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Christophe Jego, Yvon Savaria' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Mathieu Leonardon, Camille Leroux, Pekka Jaaskelainen, Christophe Jego, Yvon Savaria</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2018 IEEE 10th International Symposium on Turbo Codes &amp; Iterative Information Processing (ISTC)</em>,  Dec 2018
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/ISTC.2018.8625310" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03291077" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-03291077v1/file/main.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr">
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="leonardon:tel-01997553" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Thesis</span>
+      
+        
+        <span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Décodage de codes polaires sur des architectures programmables</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      <em>Mathieu
+            Leonardon</em><span class="bib-search-authors" hidden="">Mathieu Leonardon</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      Dec 2018
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.70675/1b9d5b26zc702z468azbe1az71d3aa9c4cd5" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://theses.hal.science/tel-01997553" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://theses.hal.science/tel-01997553v1/file/LEONARDON_MATHIEU_2018.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+<h2 class="bibliography">2017</h2>
+<ol class="bibliography"><li><div class="row">
+  
+    <div class="col col-sm-2 abbr">
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="cassagne:hal-01965629" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Poster</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">AFF3CT : Un environnement de simulation pour le codage de canal</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Adrien
+            Cassagne, <em>Mathieu
+            Leonardon</em>, Olivier
+            Hartmann, and
+        <span class="more-authors" title="click to view 9 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '9 more authors' ? 'Thibaud Tonnellier, Guillaume Delbergue, Valentin Giraud, Camille Leroux, Romain Tajan, Bertrand Le Gal, Christophe Jego, Olivier Aumage, Denis Barthou' : '9 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">9 more authors</span>
+      <span class="bib-search-authors" hidden="">Adrien Cassagne, Mathieu Leonardon, Olivier Hartmann, Thibaud Tonnellier, Guillaume Delbergue, Valentin Giraud, Camille Leroux, Romain Tajan, Bertrand Le Gal, Christophe Jego, Olivier Aumage, Denis Barthou</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      Jun 2017
+    </div>
+    <div class="periodical">
+      Poster
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.13140/RG.2.2.13492.91520" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-01965629" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-01965629v1/file/Cassagne2017%20-%20AFF3CT%20_%20Un%20environnement%20de%20simulation%20pour%20le%20codage%20de%20canal.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #f9e8cd">The 20th International Workshop…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="cassagne:hal-01965633" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span><span class="publication-theme">Channel coding</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Fast Simulation and Prototyping with AFF3CT</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Adrien
+            Cassagne, Olivier
+            Hartmann, <em>Mathieu
+            Leonardon</em>, and
+        <span class="more-authors" title="click to view 8 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '8 more authors' ? 'Thibaud Tonnellier, Guillaume Delbergue, Camille Leroux, Romain Tajan, Bertrand Le Gal, Christophe Jego, Olivier Aumage, Denis Barthou' : '8 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">8 more authors</span>
+      <span class="bib-search-authors" hidden="">Adrien Cassagne, Olivier Hartmann, Mathieu Leonardon, Thibaud Tonnellier, Guillaume Delbergue, Camille Leroux, Romain Tajan, Bertrand Le Gal, Christophe Jego, Olivier Aumage, Denis Barthou</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In The 20th International Workshop on Signal Processing Systems (SiPS 2017)</em>,  Oct 2017
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.13140/RG.2.2.10295.42409/1" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-01965633" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+        
+          <a href="https://hal.science/hal-01965633v1/file/Cassagne2017a%20-%20Fast%20Simulation%20and%20Prototyping%20with%20AFF3CT%20%5Babstract%5D.pdf" class="btn btn-sm z-depth-0" role="button">PDF</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li>
+<li><div class="row">
+  
+    <div class="col col-sm-2 abbr"><span class="badge rounded w-100" style="background-color: #d8eef0">2017 15th IEEE International Ne…</span>
+      
+    </div>
+  
+
+  <!-- Entry bib key -->
+  <div id="ghaffari:hal-03762203" class="col-sm-8">
+    <div class="publication-labels">
+      
+      <span class="publication-type">Conference / event</span>
+      
+        
+        <span class="publication-theme">Efficient &amp; edge AI</span>
+      
+    </div>
+    <!-- Title -->
+    <div class="title">Improving performance of SCMA MPA decoders using estimation of conditional probabilities</div>
+    <!-- Author -->
+    <div class="author">
+      
+
+      
+      Alireza
+            Ghaffari, <em>Mathieu
+            Leonardon</em>, Yvon
+            Savaria, and
+        <span class="more-authors" title="click to view 2 more authors" onclick="
+              var element = this;
+              element.setAttribute('title', '');
+              var more_authors_text = element.textContent == '2 more authors' ? 'Christophe Jego, Camille Leroux' : '2 more authors';
+              var cursorPosition = 0;
+              var textAdder = setInterval(function(){
+                element.innerHTML = more_authors_text.substring(0, cursorPosition + 1);
+                if (++cursorPosition == more_authors_text.length){
+                  clearInterval(textAdder);
+                }
+            }, '10');
+          ">2 more authors</span>
+      <span class="bib-search-authors" hidden="">Alireza Ghaffari, Mathieu Leonardon, Yvon Savaria, Christophe Jego, Camille Leroux</span>
+      
+    </div>
+
+    <!-- Journal/Book title and date -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="periodical">
+      <em>In 2017 15th IEEE International New Circuits and Systems Conference (NEWCAS)</em>,  Jun 2017
+    </div>
+    <div class="periodical">
+      
+    </div>
+
+    <!-- Links/Buttons -->
+    <div class="links">
+      
+      
+      
+        <a href="https://doi.org/10.1109/NEWCAS.2017.8010095" class="btn btn-sm z-depth-0" role="button">DOI</a>
+      
+      
+      
+      
+        
+          <a href="https://hal.science/hal-03762203" class="btn btn-sm z-depth-0" role="button">HTML</a>
+        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    
+      
+      
+
+      
+      
+
+      
+      
+
+      
+      
+      
+    
+
+    
+
+    
+
+    
+
+    
+  </div>
+</div>
+</li></ol>
+</div>
+
+<p class="pub-note">Topics are assigned automatically from HAL titles, keywords and abstracts.</p>
+
+  </main>
+    <footer class="wrap footer"><a class="wordmark" href="/partage/site-perso-61802917/"><span>Mathieu Léonardon<span
+          class="wordmark-dot">.</span></span></a>
+    <p>IMT Atlantique · Lab-STICC · <a href="https://brain.bzh">BRAIN team</a><br>Brest, France</p><a href="#top">Back to top ↑</a>
+  </footer>
+
+</body>
+</html>

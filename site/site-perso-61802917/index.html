@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathieu Léonardon | Associate Professor, IMT Atlantique &amp; Lab-STICC</title>
+  <meta name="description"
+    content="Mathieu Léonardon, Associate Professor in Electronics at IMT Atlantique (Brest, France). Hardware and software implementations of signal processing and AI algorithms.">
+  <meta name="keywords" content="Mathieu Léonardon, efficient deep learning, embedded AI, FPGA, channel coding, polar codes, AFF3CT, IMT Atlantique">
+  <meta name="author" content="Mathieu Léonardon">
+  
+  <meta name="theme-color" content="#fcfcfc">
+  <link rel="canonical" href="https://bonben.github.io/partage/site-perso-61802917/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Mathieu Léonardon">
+  <meta property="og:title" content="Mathieu Léonardon, Associate Professor at IMT Atlantique">
+  <meta property="og:description"
+    content="Hardware and software implementations of signal processing and AI algorithms.">
+  <meta property="og:url" content="https://bonben.github.io/partage/site-perso-61802917/">
+  <meta property="og:image" content="https://bonben.github.io/partage/site-perso-61802917/assets/img/mathieu-leonardon.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+
+    <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/partage/site-perso-61802917/assets/img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/partage/site-perso-61802917/assets/img/apple-touch-icon.png">
+
+  <!-- Styles & Scripts -->
+  <script>
+    (() => {
+      const stored = localStorage.getItem('theme');
+      const setting = stored === 'dark' || stored === 'light' ? stored : 'system';
+      const isDark =
+        setting === 'dark' ||
+        (setting === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme-setting', setting);
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="/partage/site-perso-61802917/assets/style.css">
+  <script src="/partage/site-perso-61802917/assets/site.js" defer></script>
+
+  <script src="/partage/site-perso-61802917/assets/event-camera.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://bonben.github.io/partage/site-perso-61802917/#person",
+    "name": "Mathieu Léonardon",
+    "jobTitle": "Associate Professor in Electronics",
+    "url": "https://bonben.github.io/partage/site-perso-61802917/",
+    "image": "https://bonben.github.io/partage/site-perso-61802917/assets/img/mathieu-leonardon.jpg",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "IMT Atlantique",
+      "url": "https://www.imt-atlantique.fr"
+    },
+    "memberOf": [
+      { "@type": "ResearchOrganization", "name": "Lab-STICC", "url": "https://labsticc.fr" },
+      { "@type": "ResearchOrganization", "name": "BRAIN", "url": "https://brain.bzh" }
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=ZqWCKuwAAAAJ",
+      "https://github.com/bonben",
+      "https://www.researchgate.net/profile/Mathieu_Leonardon",
+      "https://cv.hal.science/mathieu-leonardon"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+    <div class="header-shell">
+    <header class="site-header wrap">
+      <a class="wordmark" href="/partage/site-perso-61802917/" aria-label="Home"><span>Mathieu Léonardon<span
+            class="wordmark-dot">.</span></span></a><div class="institution-logos"><a class="institution-logo" href="https://www.imt-atlantique.fr/en"
+        aria-label="IMT Atlantique"><img src="/partage/site-perso-61802917/assets/img/imt-atlantique.svg"
+          alt="IMT Atlantique"></a><a class="institution-logo lab-logo" href="https://labsticc.fr/en"
+        aria-label="Lab-STICC"><img class="logo-on-light" src="/partage/site-perso-61802917/assets/img/lab-sticc.png"
+          alt="Lab-STICC"><img class="logo-on-dark" src="/partage/site-perso-61802917/assets/img/lab-sticc-white.png" alt=""></a></div>
+      <nav aria-label="Main navigation"><a href="/partage/site-perso-61802917/#about">About</a><a href="/partage/site-perso-61802917/#projects">Projects</a><a
+          href="/partage/site-perso-61802917/publications/">Publications</a><a
+          href="/partage/site-perso-61802917/#students">Students</a><a
+          href="/partage/site-perso-61802917/#hdr">HDR</a><a
+          href="/partage/site-perso-61802917/assets/files/cv-leonardon.pdf">CV</a><button class="theme-toggle" id="theme-toggle" type="button"
+          aria-label="Toggle color theme" title="Toggle light / dark theme"><svg class="theme-icon theme-icon-moon"
+            width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg><svg class="theme-icon theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg></button></nav>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="hero hero-person wrap" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Associate Professor in Electronics · HDR</p>
+        <h1 class="hero-title"><span>Mathieu</span><span>Léonardon</span></h1>
+        <p class="hero-intro">My research interests include software and hardware implementations of signal processing
+          and AI algorithms.</p>
+        <p class="hero-affiliation"><a href="https://www.imt-atlantique.fr/en">IMT Atlantique</a> ·
+          <a href="https://labsticc.fr/en">Lab-STICC</a> · <a href="https://brain.bzh">BRAIN team</a> · Brest, France</p>
+        <div class="hero-actions"><a class="button" href="#publications">Selected work <span
+              aria-hidden="true">↘</span></a><a class="text-link" href="/partage/site-perso-61802917/publications/">All
+            publications <span aria-hidden="true">↗</span></a><a class="text-link" href="/partage/site-perso-61802917/assets/files/cv-leonardon.pdf">Curriculum vitae <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-portrait">
+        <img src="/partage/site-perso-61802917/assets/img/mathieu-leonardon.jpg" alt="Portrait of Mathieu Léonardon"
+          width="720" height="960">
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT -->
+    <section class="about section wrap reveal-section" id="about">
+      <div class="section-side">
+        <h2>Biography</h2>
+      </div>
+      <div class="section-content">
+        <p class="section-lead">I conduct research at the IMT Atlantique in Brest on hardware and software
+          implementations of signal processing and AI algorithms. I teach computer engineering and digital
+          electronics.</p>
+        <p>My PhD thesis focused on the implementation of polar codes decoders. I proposed the fastest software
+          implementation of the Adaptive SC List decoding algorithm to date. This implementation is integrated in the
+          <a href="https://aff3ct.github.io">AFF3CT</a> toolbox to which I actively contribute.</p>
+        <p>I currently focus on efficient hardware and software implementations of Neural Networks, aiming at low
+          latency and energy efficiency, through multiple industrial collaborations, and as the coordinator of a JCJC
+          ANR project, <a
+            href="https://www.imt-atlantique.fr/fr/recherche-innovation/collaborer/projet/proprunn">ProPruNN</a>. I was
+          also part of the organizing committee of the <a href="https://sips2026.org">IEEE International Workshop on
+            Signal Processing Systems (SiPS 2026)</a>, held in Bordeaux in November 2026.</p>
+        <div class="themes facts">
+          <article class="theme-card">
+            <h3>Interests</h3>
+            <ul>
+              <li>Neural Networks Compression</li>
+              <li>Embedded Electronics</li>
+              <li>Channel Coding</li>
+              <li>HPC</li>
+            </ul>
+          </article>
+          <article class="theme-card">
+            <h3>Education</h3>
+            <ul>
+              <li>HDR, Université de Bretagne Occidentale <small>2026</small></li>
+              <li>PhD in Electronics, Polytechnique Montréal <small>2018</small></li>
+              <li>PhD in Electronics, University of Bordeaux <small>2018</small></li>
+              <li>MEng in Embedded Electronics, Enseirb-Matmeca, Bordeaux INP <small>2015</small></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PROJECTS -->
+    <section class="projects-section reveal-section" id="projects">
+      <div class="wrap section">
+        <div class="section-side">
+          <h2>Projects</h2>
+        </div>
+        <div class="section-content">
+          <article class="project-feature project-aff3ct">
+            <div class="project-copy">
+              <h3>AFF3CT</h3>
+              <p class="project-tagline">A Fast Forward Error Correction Toolbox</p>
+              <p>Simulate <strong>high-throughput</strong> communication chains.</p>
+              <p class="project-summary">AFF3CT is an Open-source software (MIT license) dedicated to the Forward Error
+                Correction (FEC or channel coding) simulations. A particular emphasis is given to the simulation
+                throughput performance (hundreds of Mb/s on today's CPUs) and the portability of the code.</p>
+              <div class="project-links"><a href="https://github.com/aff3ct/aff3ct">Source code on GitHub ↗</a><a
+                  href="https://aff3ct.github.io/">Website ↗</a><a
+                  href="https://github.com/aff3ct/aff3ct/releases/">Latest release ↗</a></div>
+            </div>
+            <div class="project-media"><img src="/partage/site-perso-61802917/assets/img/projects/aff3ct.png"
+                alt="Simulation throughput of AFF3CT on several multicore CPUs" width="1453" height="931"
+                loading="lazy"></div>
+          </article>
+          <article class="project-events">
+            <h3>Event-based vision</h3>
+            <p class="project-tagline">Low-latency object detection with event cameras, on FPGA and on drones</p>
+            <p>The pixels of an event camera do not produce images: each one only reports the brightness changes it
+              sees, as they happen. With Ismail Amessegher, Matthieu Arzel and Jean-Philippe Diguet, we design neural
+              networks and hardware architectures that detect people and vehicles from these events, in less than 20 ms
+              on an FPGA.</p>
+            <figure class="event-demo">
+              <canvas id="event-camera" width="640" height="180" role="img"
+                aria-label="Simulation of a street scene. Left: what a standard camera sees. Right: the events, only where brightness changes: moving cars and a pedestrian."></canvas>
+              <div class="event-labels" aria-hidden="true"><span>Standard camera</span><span>Event camera</span></div>
+              <figcaption>Simulation. <b class="event-on">Red</b>: brighter, <b class="event-off">blue</b>: darker. Move
+                the pointer over the scene to move the camera: the still background appears.</figcaption>
+            </figure>
+            <div class="event-shots">
+              <figure><img src="/partage/site-perso-61802917/assets/img/projects/events/drone.jpg" width="640" height="347"
+                  loading="lazy" alt="Drone prototype carrying an event camera and an embedded GPU board">
+                <figcaption>Drone prototype</figcaption></figure>
+              <figure><img src="/partage/site-perso-61802917/assets/img/projects/events/indoor.jpg" width="640" height="360"
+                  loading="lazy" alt="Events seen from the drone above toy cars, with a detected vehicle">
+                <figcaption>In flight, above toy cars</figcaption></figure>
+              <figure><img src="/partage/site-perso-61802917/assets/img/projects/events/outdoor.jpg" width="640" height="360"
+                  loading="lazy" alt="Events recorded outdoors, with a detected pedestrian and a detected car">
+                <figcaption>Outdoors, pedestrian and cars</figcaption></figure>
+            </div>
+            <p class="event-source">Images: Amessegher et al., <a
+                href="https://imt-atlantique.hal.science/hal-05280264">SSRR 2025</a>, <a
+                href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped and resized.</p>
+            <div class="project-links"><a href="https://imt-atlantique.hal.science/hal-05280264">Paper ↗</a><a
+                href="https://youtu.be/OiB0UMzM5M4">Video ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / SELECTED WORK -->
+    <section class="work-section reveal-section" id="publications">
+      <div class="wrap section">
+        <div class="section-side">
+          <h2>Selected publications</h2>
+          <a class="text-link" href="/partage/site-perso-61802917/publications/">All publications <span
+              aria-hidden="true">↗</span></a>
+        </div>
+        <div class="section-content papers">
+          <article class="paper">
+            <div class="paper-meta"><span class="venue-pill">TMLR 2026</span></div>
+            <h3><a href="https://imt-atlantique.hal.science/hal-05647847">Insights From a Data- and Space-Agnostic
+                Approach to Zero-Cost Proxies <span aria-hidden="true">↗</span></a></h3>
+            <p>Disentangling architectural topology from input data in zero-cost Neural Architecture Search proxies to
+              enable rapid hardware-aware model discovery.</p>
+            <p class="authors">Timotée Ly-Manson, Mathieu Léonardon, Abdeldjalil Aïssa-El-Bey</p>
+            <div class="paper-links"><a
+                href="https://imt-atlantique.hal.science/hal-05647847v1/file/PARADIS_camera_ready.pdf">PDF ↗</a><a
+                href="https://imt-atlantique.hal.science/hal-05647847">HAL ↗</a></div>
+          </article>
+          <article class="paper">
+            <div class="paper-meta"><span class="venue-pill">SSRR 2025</span></div>
+            <h3><a href="https://imt-atlantique.hal.science/hal-05280264">Towards Low-Latency Object Detection on Board
+                Reactive Search-and-Rescue Drones <span aria-hidden="true">↗</span></a></h3>
+            <p>A YOLO-based detector for RGB and event cameras, and its implementation on FPGA on board drones, in less
+              than 20 ms.</p>
+            <p class="authors">Ismail Amessegher, Arthur Gaudard, Kojo Nyamekye Anyinam-Boateng, Hugo Le Blevec, Lionel
+              Génevé, Florian Pouthier, Mathieu Léonardon, Hajer Fradi, Lucia Bergantin, Panagiotis Papadakis, Isabelle
+              Fantoni, Jean-Philippe Diguet, Matthieu Arzel</p>
+            <div class="paper-links"><a href="https://doi.org/10.1109/SSRR68451.2025.11391298">Paper ↗</a><a
+                href="https://imt-atlantique.hal.science/hal-05280264">HAL ↗</a><a
+                href="https://youtu.be/OiB0UMzM5M4">Video ↗</a></div>
+          </article>
+          <article class="paper">
+            <div class="paper-meta"><span class="venue-pill">JOURNAL OF IMAGING 2022</span></div>
+            <h3><a href="https://hal.science/hal-03675138">Rethinking Weight Decay for Efficient Neural Network
+                Pruning <span aria-hidden="true">↗</span></a></h3>
+            <p>Selective Weight Decay: pruning a network continuously during training through a targeted
+              regularization of the weights to be removed.</p>
+            <p class="authors">Hugo Tessier, Vincent Gripon, Mathieu Léonardon, Matthieu Arzel, Thomas Hannagan, David
+              Bertrand</p>
+            <div class="paper-links"><a href="https://doi.org/10.3390/jimaging8030064">Paper ↗</a><a
+                href="https://hal.science/hal-03675138">HAL ↗</a></div>
+          </article>
+          <article class="paper">
+            <div class="paper-meta"><span class="venue-pill">SOFTWAREX 2019</span></div>
+            <h3><a href="https://inria.hal.science/hal-02358306">AFF3CT: A Fast Forward Error Correction Toolbox! <span
+                  aria-hidden="true">↗</span></a></h3>
+            <p>The reference article of the AFF3CT toolbox: fast simulation and software implementation of forward
+              error correction codes.</p>
+            <p class="authors">Adrien Cassagne, Olivier Hartmann, Mathieu Léonardon, Kun He, Camille Leroux, Romain
+              Tajan, Olivier Aumage, Denis Barthou, Thibaud Tonnellier, Vincent Pignoly, Bertrand Le Gal, Christophe
+              Jégo</p>
+            <div class="paper-links"><a href="https://doi.org/10.1016/j.softx.2019.100345">Paper ↗</a><a
+                href="https://github.com/aff3ct/aff3ct">Code ↗</a></div>
+          </article>
+          <article class="paper">
+            <div class="paper-meta"><span class="venue-pill">JSPS 2019</span></div>
+            <h3><a href="https://inria.hal.science/hal-01987848">Fast and Flexible Software Polar List Decoders <span
+                  aria-hidden="true">↗</span></a></h3>
+            <p>Generic, flexible and fast software implementations of Successive Cancellation List decoders for polar
+              codes, including the adaptive variant.</p>
+            <p class="authors">Mathieu Léonardon, Adrien Cassagne, Camille Leroux, Christophe Jégo, Louis-Philippe
+              Hamelin, Yvon Savaria</p>
+            <div class="paper-links"><a href="https://doi.org/10.1007/s11265-018-1430-3">Paper ↗</a><a
+                href="https://inria.hal.science/hal-01987848">HAL ↗</a></div>
+          </article>
+          <article class="paper">
+            <div class="paper-meta"><span class="venue-pill">ISTC 2018</span></div>
+            <h3><a href="https://hal.science/hal-03291077">Transport Triggered Polar Decoders <span
+                  aria-hidden="true">↗</span></a></h3>
+            <p>A programmable processor based on the Transport Triggered Architecture, specialized for the decoding of
+              polar codes.</p>
+            <p class="authors">Mathieu Léonardon, Camille Leroux, Pekka Jääskeläinen, Christophe Jégo, Yvon Savaria</p>
+            <div class="paper-links"><a href="https://hal.science/hal-03291077">HAL ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / PHD STUDENTS -->
+    <section class="people-section reveal-section" id="students">
+      <div class="wrap section">
+        <div class="section-side">
+          <h2>Supervision</h2>
+        </div>
+        <div class="section-content">
+          <h3 class="phd-title">PhD students</h3>
+          <ul class="phd-list">
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Tévchhorpoan Khieu <small>since 2026</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/s445237" target="_blank" rel="noopener noreferrer" title="Thesis of Tévchhorpoan Khieu on theses.fr" aria-label="Thesis of Tévchhorpoan Khieu on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  
+                  
+                </span>
+              </div>
+              <p class="phd-thesis">Architecture matérielle à précision mixte efficace pour réseau Transformer quantifiés en faible précision</p>
+              
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Arthur Gaudard <small>since 2026</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/s432898" target="_blank" rel="noopener noreferrer" title="Thesis of Arthur Gaudard on theses.fr" aria-label="Thesis of Arthur Gaudard on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  
+                  
+                </span>
+              </div>
+              <p class="phd-thesis">Conception conjointe de couches d&#39;attention de LLM et de leur accélérateur matériel</p>
+              <p class="phd-with">PEPR IA CAMELIA (ANR) · with Matthieu Arzel</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Kaiteng Jiang <small>since 2025</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/s422020" target="_blank" rel="noopener noreferrer" title="Thesis of Kaiteng Jiang on theses.fr" aria-label="Thesis of Kaiteng Jiang on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  
+                  
+                </span>
+              </div>
+              <p class="phd-thesis">Synthèse et édition musicale pour jeux vidéo avec ressources limitées</p>
+              <p class="phd-with">Sony (SEED COFUND) · with Nicolas Farrugia and Axel Marmoret</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Elise Lagarde <small>since 2025</small></span>
+                <span class="person-actions">
+                  
+                  
+                  
+                </span>
+              </div>
+              
+              <p class="phd-with">CIFRE with Arkane · with Télécom Paris</p>
+            </li>
+            
+          </ul>
+          <h3 class="phd-title">Former PhD students</h3>
+          <ul class="phd-list">
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Ismail Amessegher <small>PhD 2026</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/2026IMTA0571" target="_blank" rel="noopener noreferrer" title="Thesis of Ismail Amessegher on theses.fr" aria-label="Thesis of Ismail Amessegher on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  
+                  
+                </span>
+              </div>
+              <p class="phd-thesis">Co-conception de modèles profonds de détection d&#39;objet et d&#39;architectures FPGA pour la vision événementielle embarquée à très faible latence</p>
+              <p class="phd-with">with Matthieu Arzel and Jean-Philippe Diguet</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Jérémy Morlier <small>PhD 2026</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/2026IMTA0561" target="_blank" rel="noopener noreferrer" title="Thesis of Jérémy Morlier on theses.fr" aria-label="Thesis of Jérémy Morlier on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  
+                  <a class="person-icon-link" href="https://scholar.google.com/citations?user=oWRu5csAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Jérémy Morlier" aria-label="Google Scholar profile for Jérémy Morlier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
+                </span>
+              </div>
+              <p class="phd-thesis">Co design de réseaux de neurones et de leur architecture : une approche comparée</p>
+              <p class="phd-with">ANR JCJC ProPruNN · with Vincent Gripon</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Karl La Grassa <small>PhD 2026</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/2026IMTA0538" target="_blank" rel="noopener noreferrer" title="Thesis of Karl La Grassa on theses.fr" aria-label="Thesis of Karl La Grassa on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  <a class="person-icon-link" href="https://www.linkedin.com/in/klagrassa/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Karl La Grassa" aria-label="LinkedIn profile of Karl La Grassa"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
+                  
+                </span>
+              </div>
+              <p class="phd-thesis">Du langage au matériel : une gestion de trafic flexible en P4</p>
+              <p class="phd-with">Joint PhD with Polytechnique Montréal · with Matthieu Arzel and Jean Pierre David</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Timotée Ly-Manson <small>PhD 2026</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/s363966" target="_blank" rel="noopener noreferrer" title="Thesis of Timotée Ly-Manson on theses.fr" aria-label="Thesis of Timotée Ly-Manson on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  <a class="person-icon-link" href="https://www.linkedin.com/in/timot%C3%A9e-ly-manson-3a3267155/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Timotée Ly-Manson" aria-label="LinkedIn profile of Timotée Ly-Manson"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
+                  
+                </span>
+              </div>
+              <p class="phd-thesis">Approches Frugales pour la Recherche Automatique d&#39;Architectures Neuronales</p>
+              <p class="phd-with">with Abdeldjalil Aïssa-El-Bey · collaboration with Sony Stuttgart</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Hugo Le Blevec <small>PhD 2024</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/2024IMTA0445" target="_blank" rel="noopener noreferrer" title="Thesis of Hugo Le Blevec on theses.fr" aria-label="Thesis of Hugo Le Blevec on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  <a class="person-icon-link" href="https://www.linkedin.com/in/hugo-le-blevec/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Hugo Le Blevec" aria-label="LinkedIn profile of Hugo Le Blevec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
+                  <a class="person-icon-link" href="https://scholar.google.com/citations?user=GJwQip0AAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Hugo Le Blevec" aria-label="Google Scholar profile for Hugo Le Blevec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
+                </span>
+              </div>
+              <p class="phd-thesis">Joint design of deep neural networks and FPGA dataflow architectures for semantic segmentation in autonomous vehicles</p>
+              <p class="phd-with">with Matthieu Arzel</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Lucas Grativol Ribeiro <small>PhD 2024</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/2024IMTA0444" target="_blank" rel="noopener noreferrer" title="Thesis of Lucas Grativol Ribeiro on theses.fr" aria-label="Thesis of Lucas Grativol Ribeiro on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  <a class="person-icon-link" href="https://www.linkedin.com/in/lucas-grativol-ribeiro/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Lucas Grativol Ribeiro" aria-label="LinkedIn profile of Lucas Grativol Ribeiro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
+                  <a class="person-icon-link" href="https://scholar.google.com/citations?user=Pf65x3EAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Lucas Grativol Ribeiro" aria-label="Google Scholar profile for Lucas Grativol Ribeiro"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
+                </span>
+              </div>
+              <p class="phd-thesis">Neural network compression in the context of federated learning and edge devices</p>
+              <p class="phd-with">with Matthieu Arzel, Virginie Fresse (Télécom Saint-Étienne) and Guillaume Muller (Mines Saint-Étienne)</p>
+            </li>
+            
+            <li class="phd-item">
+              <div class="phd-head">
+                <span class="phd-name">Hugo Tessier <small>PhD 2023</small></span>
+                <span class="person-actions">
+                  <a class="person-icon-link" href="https://theses.fr/2023IMTA0350" target="_blank" rel="noopener noreferrer" title="Thesis of Hugo Tessier on theses.fr" aria-label="Thesis of Hugo Tessier on theses.fr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /><line x1="10" y1="9" x2="8" y2="9" /></svg></a>
+                  <a class="person-icon-link" href="https://www.linkedin.com/in/hugo-tessier-602aab200/" target="_blank" rel="noopener noreferrer" title="LinkedIn of Hugo Tessier" aria-label="LinkedIn profile of Hugo Tessier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg></a>
+                  <a class="person-icon-link" href="https://scholar.google.com/citations?user=RiBJSEQAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar of Hugo Tessier" aria-label="Google Scholar profile for Hugo Tessier"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" /></svg></a>
+                </span>
+              </div>
+              <p class="phd-thesis">Convolutional neural networks pruning and its application to embedded vision systems</p>
+              <p class="phd-with">CIFRE with Stellantis · with Vincent Gripon and Matthieu Arzel</p>
+            </li>
+            
+          </ul>
+          <h3 class="phd-title">Former postdocs and engineers</h3>
+          <ul class="phd-list">
+            
+            <li class="phd-item">
+              <span class="phd-name"><a href="https://www.linkedin.com/in/hugo-le-blevec/">Hugo Le Blevec</a> <small>2024-2025</small></span>
+              <p class="phd-with">Postdoc</p>
+            </li>
+            
+            <li class="phd-item">
+              <span class="phd-name"><a href="https://www.linkedin.com/in/manon-renault-pro/">Manon Renault</a> <small>2024-2025</small></span>
+              <p class="phd-with">Research engineer · with Bastien Pasdeloup</p>
+            </li>
+            
+            <li class="phd-item">
+              <span class="phd-name"><a href="https://www.linkedin.com/in/hugo-tessier-602aab200/">Hugo Tessier</a> <small>2023</small></span>
+              <p class="phd-with">Postdoc</p>
+            </li>
+            
+            <li class="phd-item">
+              <span class="phd-name"><a href="https://www.linkedin.com/in/hamoud-younes-phd-7b53891ab/">Hamoud Younes</a> <small>2022-2023</small></span>
+              <p class="phd-with">Postdoc · GoodFloow</p>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / HDR -->
+    <section class="hdr-section reveal-section" id="hdr">
+      <div class="wrap section">
+        <div class="section-side">
+          <h2>Habilitation</h2>
+        </div>
+        <div class="section-content">
+          <p class="section-lead">Sobriety through Co-design in Deep Learning and Digital Communications</p>
+          <p>Habilitation à Diriger des Recherches, Université de Bretagne Occidentale, 2026. The manuscript covers
+            my work on digital communication algorithms on programmable architectures (polar decoders, AFF3CT), on deep
+            learning for embedded targets (compression, FPGA and microcontroller deployment), and my research
+            perspectives on automated hardware-software co-design.</p>
+          <p class="hdr-jury">Reviewers: Bertrand Le Gal, Frédéric Pétrot, Andrea Pinna. Examiners: Steven Derrien,
+            Catherine Dezan.</p>
+          <div class="contact-links hdr-links">
+            <a class="contact-card-link" href="#hdr">
+              <span class="contact-link-title">Manuscript <span>↗</span></span>
+              <small>PDF · 99 pages</small>
+            </a>
+            <a class="contact-card-link" href="#hdr">
+              <span class="contact-link-title">Defense slides <span>↗</span></span>
+              <small>PDF · 49 slides</small>
+            </a>
+            <a class="contact-card-link"
+              href="https://docs.google.com/presentation/d/1PBiYn2xJk4mEfsnavS9WU6-o0LrNpfpolS3k-idKrOc/edit?usp=sharing">
+              <span class="contact-link-title">Slides online <span>↗</span></span>
+              <small>Google Slides</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / CONTACT -->
+    <section class="contact reveal-section" id="connect">
+      <div class="contact-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" fill="none" preserveAspectRatio="none">
+          <path d="M0 96 C 320 24, 640 148, 960 76 C 1180 28, 1320 92, 1440 64" stroke="currentColor" stroke-width="1.5"
+            stroke-opacity="0.18" />
+          <path d="M0 124 C 380 56, 720 156, 1080 88 C 1260 54, 1360 110, 1440 92" stroke="currentColor"
+            stroke-width="1" stroke-opacity="0.12" stroke-dasharray="4 6" />
+        </svg>
+      </div>
+      <div class="wrap contact-inner">
+        <div>
+          <h2>Contact</h2>
+        </div>
+        <div>
+          <p>IMT Atlantique, 655 Avenue du Technopôle, 29280 Plouzané, France.<br>Enter Building K2 and take the stairs
+            to Office K2 216A. Phone: +33 2 29 00 13 84.</p>
+          <div class="contact-links">
+            <a class="contact-card-link" href="mailto:mathieu.leonardon@imt-atlantique.fr">
+              <span class="contact-link-title">Email <span>↗</span></span>
+              <small>mathieu.leonardon@imt-atlantique.fr</small>
+            </a>
+            <a class="contact-card-link" href="/partage/site-perso-61802917/assets/files/cv-leonardon.pdf">
+              <span class="contact-link-title">Curriculum vitae <span>↗</span></span>
+              <small>PDF · <object><a href="/partage/site-perso-61802917/assets/files/cv-leonardon-fr.pdf">version française</a></object></small>
+            </a>
+            <a class="contact-card-link" href="https://scholar.google.com/citations?user=ZqWCKuwAAAAJ&amp;hl=en">
+              <span class="contact-link-title">Google Scholar <span>↗</span></span>
+              <small>Citations</small>
+            </a>
+            <a class="contact-card-link" href="https://github.com/bonben">
+              <span class="contact-link-title">GitHub <span>↗</span></span>
+              <small>Open-source code</small>
+            </a>
+            <a class="contact-card-link" href="https://www.researchgate.net/profile/Mathieu_Leonardon">
+              <span class="contact-link-title">ResearchGate <span>↗</span></span>
+              <small>Profile</small>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+    <footer class="wrap footer"><a class="wordmark" href="/partage/site-perso-61802917/"><span>Mathieu Léonardon<span
+          class="wordmark-dot">.</span></span></a>
+    <p>IMT Atlantique · Lab-STICC · <a href="https://brain.bzh">BRAIN team</a><br>Brest, France</p><a href="#top">Back to top ↑</a>
+  </footer>
+
+</body>
+
+</html>
