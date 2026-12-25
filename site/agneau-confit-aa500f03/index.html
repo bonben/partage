@@ -42,6 +42,8 @@ input[type=time]{font:inherit;font-weight:600;color:inherit;background:var(--fon
 .etapes label{display:flex;justify-content:space-between;flex-direction:row-reverse;gap:1rem;cursor:pointer;padding:.2rem 0}
 .etapes input{width:1.6rem;height:1.6rem;margin:0;flex:none;accent-color:var(--olive)}
 .etapes li:has(input:checked){opacity:.5}
+.sauce{margin-top:1.5rem}
+.intro{max-width:39rem;margin:0 0 1.25rem;color:var(--doux)}
 .ecran{display:flex;align-items:center;gap:.7rem;margin:1.25rem 0 0;padding:.4rem 0;cursor:pointer}
 .ecran input{width:1.6rem;height:1.6rem;margin:0;flex:none;accent-color:var(--olive)}
 [hidden]{display:none!important}
@@ -100,7 +102,17 @@ a{color:var(--olive)}
 <li><h3><label><input type="checkbox"><span>Couvrir <span class="t">après 4 h</span></span></label></h3><p>Poser une feuille d'aluminium sur la viande, sans la sceller. Toutes les heures, relever un côté (attention à la vapeur), arroser avec le jus du fond à la cuillère, puis rabattre.</p></li>
 <li><h3><label><input type="checkbox"><span>Ajouter l'ail <span class="t">après 5 h</span></span></label></h3><p>Laver les gousses, garder leur peau et les répartir autour des épaules. Il reste 2 heures.</p></li>
 <li><h3><label><input type="checkbox"><span>Vérifier</span></label></h3><p>C'est prêt quand une simple cuillère suffit à détacher la viande.</p></li>
-</ol></section>
+</ol>
+<h2 class="sauce">Sauce</h2>
+<p class="intro">Avec le jus de cuisson, pendant que la viande repose sous l'aluminium. Environ 15 minutes.</p>
+<ol class="etapes">
+<li><h3><label><input type="checkbox"><span>Filtrer et dégraisser</span></label></h3><p>Retirer le thym et le romarin, passer le jus dans une casserole et garder les légumes. Laisser reposer 5 minutes, puis enlever le gras à la louche.</p></li>
+<li><h3><label><input type="checkbox"><span>Lier avec l'ail</span></label></h3><p>Presser une dizaine de gousses confites hors de leur peau et les écraser dans le jus.</p></li>
+<li><h3><label><input type="checkbox"><span>Réduire</span></label></h3><p>Laisser bouillir à feu vif <span class="t">5 à 10 min</span>, jusqu'à ce que la sauce nappe la cuillère.</p></li>
+<li><h3><label><input type="checkbox"><span>Finir</span></label></h3><p>Goûter, saler seulement maintenant, puis ajouter une noix de beurre hors du feu.</p></li>
+</ol>
+<p class="intro"><b>Trop liquide :</b> mixer une louche d'oignons et de carottes dedans. <b>Pas assez de jus :</b> déglacer le fond du plat avec un verre d'eau chaude ou de bouillon. <b>Trop acide :</b> une petite cuillère de miel.</p>
+</section>
 </div>
 <section class="notes"><h2>À savoir</h2>
 <p><b>Surveiller le jus.</b> Un lecteur du site a fini avec un plat sec. Si le fond s'assèche, ajouter un peu d'eau chaude ou de bouillon et couvrir plus tôt (conseil ajouté ici, absent de la recette d'origine).</p>
@@ -108,7 +120,7 @@ a{color:var(--olive)}
 <p><b>À boire.</b> Un rouge, bordeaux ou bourgogne.</p>
 </section>
 </main>
-<footer>D'après la recette <a href="https://www.cuisineaz.com/recettes/epaule-d-agneau-confite-51938.aspx">Épaule d'agneau confite</a> de CuisineAZ (1 épaule, 6 personnes), reformulée et doublée ; temps de préparation rallongé.</footer>
+<footer>D'après la recette <a href="https://www.cuisineaz.com/recettes/epaule-d-agneau-confite-51938.aspx">Épaule d'agneau confite</a> de CuisineAZ (1 épaule, 6 personnes), reformulée et doublée ; temps de préparation rallongé, sauce ajoutée.</footer>
 <script>
 const cle='recette-agneau-confit',h=document.getElementById('h'),cases=[...document.querySelectorAll('.ing input,.etapes input')];
 function horaires(){if(!h.value)return;const[a,b]=h.value.split(':').map(Number);
