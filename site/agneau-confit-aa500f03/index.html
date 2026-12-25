@@ -37,13 +37,19 @@ input[type=time]{font:inherit;font-weight:600;color:inherit;background:var(--fon
 .etapes li{counter-increment:e;position:relative;padding:0 0 1.6rem 3.25rem}
 .etapes li::before{content:counter(e);position:absolute;left:0;top:-.3rem;font:2.1rem/1.2 Georgia,serif;color:var(--olive)}
 .etapes h3{font-size:1.125rem;margin:0 0 .2rem}
+.etapes label{display:flex;justify-content:space-between;flex-direction:row-reverse;gap:1rem;cursor:pointer;padding:.2rem 0}
+.etapes input{width:1.6rem;height:1.6rem;margin:0;flex:none;accent-color:var(--olive)}
+.etapes li:has(input:checked){opacity:.5}
+.ecran{display:flex;align-items:center;gap:.7rem;margin:1.25rem 0 0;padding:.4rem 0;cursor:pointer}
+.ecran input{width:1.6rem;height:1.6rem;margin:0;flex:none;accent-color:var(--olive)}
+[hidden]{display:none!important}
 .etapes p{margin:0;max-width:36rem}
 .t{color:var(--piment);font-weight:600;white-space:nowrap}
 .notes{background:var(--ail);border-radius:.75rem;padding:1.5rem;margin-bottom:2.5rem}
 .notes p{max-width:46rem;margin:0 0 .75rem}.notes p:last-child{margin:0}
 footer{padding-bottom:3rem;color:var(--doux);font-size:.95rem}
 a{color:var(--olive)}
-@media(max-width:46rem){header{padding-top:2rem}.cols{grid-template-columns:1fr;gap:2.25rem;margin:2.25rem 0}.ing{position:static}
+@media(max-width:46rem){body{font-size:1.2rem}.ing label{padding:.7rem 0}.ing input{width:1.6rem;height:1.6rem;margin:0}.etapes li{padding-left:2.5rem}.etapes h3{font-size:1.25rem}header{padding-top:2rem}.cols{grid-template-columns:1fr;gap:2.25rem;margin:2.25rem 0}.ing{position:static}
 .plan ol{grid-template-columns:1fr;gap:0}.plan li{border-top:0;border-left:4px solid var(--olive);padding:.4rem 0 .4rem 1rem;display:grid;grid-template-columns:4.75rem 1fr;align-items:baseline}.plan small{grid-column:2}}
 @media print{:root{--fond:#fff;--carte:#fff;--encre:#000;--doux:#444}body{font-size:10.5pt}h1{font-size:28pt}header{padding-top:0}.cols{grid-template-columns:12rem 1fr;gap:1.5rem;margin:1.25rem 0}.ing{position:static}.etapes li{padding-bottom:.7rem;break-inside:avoid}}
 </style>
@@ -53,6 +59,7 @@ a{color:var(--olive)}
 <h1>Épaule d'agneau confite</h1>
 <p>Sept heures à four doux sur un lit d'oignons et de carottes, jusqu'à ce que la viande se coupe à la cuillère.</p>
 <ul class="faits"><li><b>6</b> personnes</li><li><b>15 min</b> de préparation</li><li><b>7 h</b> de cuisson</li><li>Four à <b>150 °C</b>, puis <b>120 °C</b></li></ul>
+<label class="ecran" hidden><input type="checkbox" id="ecran"><span>Garder l'écran allumé</span></label>
 </header>
 <main>
 <section class="plan" aria-label="Horaires">
@@ -79,15 +86,15 @@ a{color:var(--olive)}
 <li><label><input type="checkbox"><span>Huile d'olive, sel, poivre</span></label></li>
 </ul></section>
 <section><h2>Préparation</h2><ol class="etapes">
-<li><h3>Chauffer le four</h3><p>Le régler sur <span class="t">150 °C</span> (thermostat 5).</p></li>
-<li><h3>Préparer le lit de légumes</h3><p>Éplucher oignons et carottes, les couper en gros morceaux et en tapisser un plat à bords hauts. Poser dessus le thym et le romarin.</p></li>
-<li><h3>Assaisonner la viande</h3><p>Frotter l'épaule avec le sel, le poivre, la coriandre et le piment en insistant bien, puis l'enduire d'huile d'olive.</p></li>
-<li><h3>Faire dorer</h3><p>Saisir les deux faces à feu vif dans une cocotte légèrement huilée. Retourner la viande sans la piquer, puis l'installer sur les légumes.</p></li>
-<li><h3>Déglacer</h3><p>Verser le vin blanc dans la cocotte encore sur feu vif et gratter les sucs. Napper l'épaule de ce jus, avec un dernier filet d'huile.</p></li>
-<li><h3>Enfourner pour 7 heures</h3><p>Placer le plat à mi-hauteur et descendre tout de suite à <span class="t">120 °C</span> (thermostat 4). Arroser de jus <span class="t">toutes les heures</span>, jusqu'au bout.</p></li>
-<li><h3>Couvrir <span class="t">après 4 h</span></h3><p>Protéger la viande avec du papier aluminium, à soulever pour chaque arrosage.</p></li>
-<li><h3>Ajouter l'ail <span class="t">après 5 h</span></h3><p>Laver les gousses, garder leur peau et les répartir autour de l'épaule. Il reste 2 heures.</p></li>
-<li><h3>Vérifier</h3><p>C'est prêt quand une simple cuillère suffit à détacher la viande.</p></li>
+<li><h3><label><input type="checkbox"><span>Chauffer le four</span></label></h3><p>Le régler sur <span class="t">150 °C</span> (thermostat 5).</p></li>
+<li><h3><label><input type="checkbox"><span>Préparer le lit de légumes</span></label></h3><p>Éplucher oignons et carottes, les couper en gros morceaux et en tapisser un plat à bords hauts. Poser dessus le thym et le romarin.</p></li>
+<li><h3><label><input type="checkbox"><span>Assaisonner la viande</span></label></h3><p>Frotter l'épaule avec le sel, le poivre, la coriandre et le piment en insistant bien, puis l'enduire d'huile d'olive.</p></li>
+<li><h3><label><input type="checkbox"><span>Faire dorer</span></label></h3><p>Saisir les deux faces à feu vif dans une cocotte légèrement huilée. Retourner la viande sans la piquer, puis l'installer sur les légumes.</p></li>
+<li><h3><label><input type="checkbox"><span>Déglacer</span></label></h3><p>Verser le vin blanc dans la cocotte encore sur feu vif et gratter les sucs. Napper l'épaule de ce jus, avec un dernier filet d'huile.</p></li>
+<li><h3><label><input type="checkbox"><span>Enfourner pour 7 heures</span></label></h3><p>Placer le plat à mi-hauteur et descendre tout de suite à <span class="t">120 °C</span> (thermostat 4). Arroser de jus <span class="t">toutes les heures</span>, jusqu'au bout.</p></li>
+<li><h3><label><input type="checkbox"><span>Couvrir <span class="t">après 4 h</span></span></label></h3><p>Protéger la viande avec du papier aluminium, à soulever pour chaque arrosage.</p></li>
+<li><h3><label><input type="checkbox"><span>Ajouter l'ail <span class="t">après 5 h</span></span></label></h3><p>Laver les gousses, garder leur peau et les répartir autour de l'épaule. Il reste 2 heures.</p></li>
+<li><h3><label><input type="checkbox"><span>Vérifier</span></label></h3><p>C'est prêt quand une simple cuillère suffit à détacher la viande.</p></li>
 </ol></section>
 </div>
 <section class="notes"><h2>À savoir</h2>
@@ -98,9 +105,19 @@ a{color:var(--olive)}
 </main>
 <footer>D'après la recette <a href="https://www.cuisineaz.com/recettes/epaule-d-agneau-confite-51938.aspx">Épaule d'agneau confite</a> de CuisineAZ, reformulée.</footer>
 <script>
-const h=document.getElementById('h');
-h.addEventListener('input',()=>{if(!h.value)return;const[a,b]=h.value.split(':').map(Number);
-document.querySelectorAll('time[data-m]').forEach(t=>{const m=(a*60+b-t.dataset.m+1440)%1440;t.textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')})});
+const cle='recette-agneau-confit',h=document.getElementById('h'),cases=[...document.querySelectorAll('.ing input,.etapes input')];
+function horaires(){if(!h.value)return;const[a,b]=h.value.split(':').map(Number);
+document.querySelectorAll('time[data-m]').forEach(t=>{const m=(a*60+b-t.dataset.m+1440)%1440;t.textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')})}
+function garder(){try{localStorage.setItem(cle,JSON.stringify({h:h.value,c:cases.map(x=>x.checked)}))}catch(e){}}
+try{const e=JSON.parse(localStorage.getItem(cle));if(e){if(e.h)h.value=e.h;cases.forEach((x,i)=>x.checked=!!e.c[i])}}catch(e){}
+horaires();
+h.addEventListener('input',()=>{horaires();garder()});
+cases.forEach(x=>x.addEventListener('change',garder));
+const ec=document.getElementById('ecran');
+if('wakeLock' in navigator){ec.closest('label').hidden=false;let v=null;
+const allumer=async()=>{try{v=await navigator.wakeLock.request('screen');if(!ec.checked)v.release()}catch(e){ec.checked=false}};
+ec.addEventListener('change',()=>{if(ec.checked)allumer();else if(v)v.release()});
+document.addEventListener('visibilitychange',()=>{if(ec.checked&&document.visibilityState==='visible')allumer()})}
 </script>
 </body>
 </html>
