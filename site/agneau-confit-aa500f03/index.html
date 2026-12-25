@@ -12,6 +12,8 @@
 body{margin:0;background:var(--fond);color:var(--encre);font:1.125rem/1.6 system-ui,sans-serif}
 main,header,footer{max-width:62rem;margin:auto;padding:0 1.25rem}
 header{padding-top:3rem;padding-bottom:1.75rem}
+header{display:grid;grid-template-columns:1fr 17rem;gap:3rem;align-items:center}
+header img{width:100%;height:auto;border-radius:.75rem;display:block}
 h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(2.5rem,8vw,4.5rem);margin:0 0 1rem;letter-spacing:-.02em}
 h2{font-size:1.75rem;margin:0 0 1rem}
@@ -49,17 +51,20 @@ input[type=time]{font:inherit;font-weight:600;color:inherit;background:var(--fon
 .notes p{max-width:46rem;margin:0 0 .75rem}.notes p:last-child{margin:0}
 footer{padding-bottom:3rem;color:var(--doux);font-size:.95rem}
 a{color:var(--olive)}
-@media(max-width:46rem){body{font-size:1.2rem}.ing label{padding:.7rem 0}.ing input{width:1.6rem;height:1.6rem;margin:0}.etapes li{padding-left:2.5rem}.etapes h3{font-size:1.25rem}header{padding-top:2rem}.cols{grid-template-columns:1fr;gap:2.25rem;margin:2.25rem 0}.ing{position:static}
+@media(max-width:46rem){header{grid-template-columns:1fr;gap:1.25rem}header img{aspect-ratio:1;object-fit:cover;object-position:50% 15%}body{font-size:1.2rem}.ing label{padding:.7rem 0}.ing input{width:1.6rem;height:1.6rem;margin:0}.etapes li{padding-left:2.5rem}.etapes h3{font-size:1.25rem}header{padding-top:2rem}.cols{grid-template-columns:1fr;gap:2.25rem;margin:2.25rem 0}.ing{position:static}
 .plan ol{grid-template-columns:1fr;gap:0}.plan li{border-top:0;border-left:4px solid var(--olive);padding:.4rem 0 .4rem 1rem;display:grid;grid-template-columns:4.75rem 1fr;align-items:baseline}.plan small{grid-column:2}}
-@media print{:root{--fond:#fff;--carte:#fff;--encre:#000;--doux:#444}body{font-size:10.5pt}h1{font-size:28pt}header{padding-top:0}.cols{grid-template-columns:12rem 1fr;gap:1.5rem;margin:1.25rem 0}.ing{position:static}.etapes li{padding-bottom:.7rem;break-inside:avoid}}
+@media print{header img{display:none}:root{--fond:#fff;--carte:#fff;--encre:#000;--doux:#444}body{font-size:10.5pt}h1{font-size:28pt}header{padding-top:0}.cols{grid-template-columns:12rem 1fr;gap:1.5rem;margin:1.25rem 0}.ing{position:static}.etapes li{padding-bottom:.7rem;break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
+<div>
 <h1>Épaule d'agneau confite</h1>
 <p>Sept heures à four doux sur un lit d'oignons et de carottes, jusqu'à ce que la viande se coupe à la cuillère.</p>
 <ul class="faits"><li><b>2</b> épaules, <b>12</b> personnes</li><li><b>45 min</b> de préparation</li><li><b>7 h</b> de cuisson</li><li>Four à <b>150 °C</b>, puis <b>120 °C</b></li></ul>
 <label class="ecran" hidden><input type="checkbox" id="ecran"><span>Garder l'écran allumé</span></label>
+</div>
+<img src="photo.jpg" width="900" height="1200" alt="Le cuisinier, tout sourire, en tablier à taches de vache">
 </header>
 <main>
 <section class="plan" aria-label="Horaires">
