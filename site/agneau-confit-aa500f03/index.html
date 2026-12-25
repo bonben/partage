@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Épaule d'agneau confite</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;--fond:#f3f5ee;--carte:#fff;--encre:#20281c;--doux:#5a6552;--trait:#d3dac8;--olive:#4c6430;--piment:#b3321f;--ail:#e5ead9}
+@media(prefers-color-scheme:dark){:root{--fond:#171c14;--carte:#20271c;--encre:#e9eee0;--doux:#a9b49e;--trait:#3a4433;--olive:#a9c581;--piment:#f08a70;--ail:#2d3726}}
+body{margin:0;background:var(--fond);color:var(--encre);font:1.125rem/1.6 system-ui,sans-serif}
+main,header,footer{max-width:62rem;margin:auto;padding:0 1.25rem}
+header{padding-top:3rem;padding-bottom:1.75rem}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.5rem,8vw,4.5rem);margin:0 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.75rem;margin:0 0 1rem}
+header p{max-width:38rem;margin:0 0 1.25rem;color:var(--doux)}
+.faits{display:flex;flex-wrap:wrap;gap:.4rem 1.75rem;margin:0;padding:0;list-style:none}
+.faits b{color:var(--olive)}
+.plan{background:var(--carte);border:1px solid var(--trait);border-radius:.75rem;padding:1.5rem}
+.plan label{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+input[type=time]{font:inherit;font-weight:600;color:inherit;background:var(--fond);border:1px solid var(--doux);border-radius:.4rem;padding:.3rem .6rem}
+.plan ol{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.plan li{border-top:4px solid var(--olive);padding-top:.6rem;line-height:1.35;font-size:1rem}
+.plan li:last-child{border-color:var(--piment)}
+.plan time{display:block;font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.plan small{display:block;font-size:.9rem;color:var(--doux)}
+.cols{display:grid;grid-template-columns:17rem 1fr;gap:3rem;margin:3rem 0;align-items:start}
+.ing{position:sticky;top:1.25rem}
+.ing ul{list-style:none;margin:0;padding:0}
+.ing li{border-bottom:1px solid var(--trait)}
+.ing label{display:flex;gap:.7rem;padding:.45rem 0;cursor:pointer;line-height:1.4}
+.ing input{width:1.15rem;height:1.15rem;margin:.2rem 0 0;accent-color:var(--olive);flex:none}
+.ing input:checked+span{text-decoration:line-through;color:var(--doux)}
+.etapes{list-style:none;margin:0;padding:0;counter-reset:e}
+.etapes li{counter-increment:e;position:relative;padding:0 0 1.6rem 3.25rem}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:-.3rem;font:2.1rem/1.2 Georgia,serif;color:var(--olive)}
+.etapes h3{font-size:1.125rem;margin:0 0 .2rem}
+.etapes p{margin:0;max-width:36rem}
+.t{color:var(--piment);font-weight:600;white-space:nowrap}
+.notes{background:var(--ail);border-radius:.75rem;padding:1.5rem;margin-bottom:2.5rem}
+.notes p{max-width:46rem;margin:0 0 .75rem}.notes p:last-child{margin:0}
+footer{padding-bottom:3rem;color:var(--doux);font-size:.95rem}
+a{color:var(--olive)}
+@media(max-width:46rem){header{padding-top:2rem}.cols{grid-template-columns:1fr;gap:2.25rem;margin:2.25rem 0}.ing{position:static}
+.plan ol{grid-template-columns:1fr;gap:0}.plan li{border-top:0;border-left:4px solid var(--olive);padding:.4rem 0 .4rem 1rem;display:grid;grid-template-columns:4.75rem 1fr;align-items:baseline}.plan small{grid-column:2}}
+@media print{:root{--fond:#fff;--carte:#fff;--encre:#000;--doux:#444}body{font-size:10.5pt}h1{font-size:28pt}header{padding-top:0}.cols{grid-template-columns:12rem 1fr;gap:1.5rem;margin:1.25rem 0}.ing{position:static}.etapes li{padding-bottom:.7rem;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Épaule d'agneau confite</h1>
+<p>Sept heures à four doux sur un lit d'oignons et de carottes, jusqu'à ce que la viande se coupe à la cuillère.</p>
+<ul class="faits"><li><b>6</b> personnes</li><li><b>15 min</b> de préparation</li><li><b>7 h</b> de cuisson</li><li>Four à <b>150 °C</b>, puis <b>120 °C</b></li></ul>
+</header>
+<main>
+<section class="plan" aria-label="Horaires">
+<label>Je veux que ce soit cuit à <input type="time" id="h" value="20:00"></label>
+<ol>
+<li><time data-m="435">12:45</time><span>Commencer<small>four à 150 °C</small></span></li>
+<li><time data-m="420">13:00</time><span>Enfourner<small>baisser à 120 °C</small></span></li>
+<li><time data-m="180">17:00</time><span>Couvrir<small>papier aluminium</small></span></li>
+<li><time data-m="120">18:00</time><span>Ajouter l'ail<small>autour de la viande</small></span></li>
+<li><time data-m="0">20:00</time><span>Servir<small>test de la cuillère</small></span></li>
+</ol>
+</section>
+<div class="cols">
+<section class="ing"><h2>Ingrédients</h2><ul>
+<li><label><input type="checkbox"><span>1 épaule d'agneau</span></label></li>
+<li><label><input type="checkbox"><span>3 oignons</span></label></li>
+<li><label><input type="checkbox"><span>2 carottes</span></label></li>
+<li><label><input type="checkbox"><span>30 gousses d'ail</span></label></li>
+<li><label><input type="checkbox"><span>25 cl de vin blanc</span></label></li>
+<li><label><input type="checkbox"><span>4 branches de thym</span></label></li>
+<li><label><input type="checkbox"><span>2 branches de romarin</span></label></li>
+<li><label><input type="checkbox"><span>1 c. à café de coriandre</span></label></li>
+<li><label><input type="checkbox"><span>1 c. à café de piment d'Espelette</span></label></li>
+<li><label><input type="checkbox"><span>Huile d'olive, sel, poivre</span></label></li>
+</ul></section>
+<section><h2>Préparation</h2><ol class="etapes">
+<li><h3>Chauffer le four</h3><p>Le régler sur <span class="t">150 °C</span> (thermostat 5).</p></li>
+<li><h3>Préparer le lit de légumes</h3><p>Éplucher oignons et carottes, les couper en gros morceaux et en tapisser un plat à bords hauts. Poser dessus le thym et le romarin.</p></li>
+<li><h3>Assaisonner la viande</h3><p>Frotter l'épaule avec le sel, le poivre, la coriandre et le piment en insistant bien, puis l'enduire d'huile d'olive.</p></li>
+<li><h3>Faire dorer</h3><p>Saisir les deux faces à feu vif dans une cocotte légèrement huilée. Retourner la viande sans la piquer, puis l'installer sur les légumes.</p></li>
+<li><h3>Déglacer</h3><p>Verser le vin blanc dans la cocotte encore sur feu vif et gratter les sucs. Napper l'épaule de ce jus, avec un dernier filet d'huile.</p></li>
+<li><h3>Enfourner pour 7 heures</h3><p>Placer le plat à mi-hauteur et descendre tout de suite à <span class="t">120 °C</span> (thermostat 4). Arroser de jus <span class="t">toutes les heures</span>, jusqu'au bout.</p></li>
+<li><h3>Couvrir <span class="t">après 4 h</span></h3><p>Protéger la viande avec du papier aluminium, à soulever pour chaque arrosage.</p></li>
+<li><h3>Ajouter l'ail <span class="t">après 5 h</span></h3><p>Laver les gousses, garder leur peau et les répartir autour de l'épaule. Il reste 2 heures.</p></li>
+<li><h3>Vérifier</h3><p>C'est prêt quand une simple cuillère suffit à détacher la viande.</p></li>
+</ol></section>
+</div>
+<section class="notes"><h2>À savoir</h2>
+<p><b>Surveiller le jus.</b> Un lecteur du site a fini avec un plat sec. Si le fond s'assèche, ajouter un peu d'eau chaude ou de bouillon et couvrir plus tôt (conseil ajouté ici, absent de la recette d'origine).</p>
+<p><b>Varier.</b> Champignons ou pommes de terre grenaille dans le plat, une touche de miel, ou du curry parmi les épices.</p>
+<p><b>À boire.</b> Un rouge, bordeaux ou bourgogne.</p>
+</section>
+</main>
+<footer>D'après la recette <a href="https://www.cuisineaz.com/recettes/epaule-d-agneau-confite-51938.aspx">Épaule d'agneau confite</a> de CuisineAZ, reformulée.</footer>
+<script>
+const h=document.getElementById('h');
+h.addEventListener('input',()=>{if(!h.value)return;const[a,b]=h.value.split(':').map(Number);
+document.querySelectorAll('time[data-m]').forEach(t=>{const m=(a*60+b-t.dataset.m+1440)%1440;t.textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')})});
+</script>
+</body>
+</html>
